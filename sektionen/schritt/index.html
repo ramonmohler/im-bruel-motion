@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schritt – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/aufzaehlung/aufzaehlung.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="../../komponenten/icon-button/icon-button.css">
+<link rel="stylesheet" href="schritt.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Schritt" data-demo-gruppe="Sektionen" data-figma="283:10348" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/aufzaehlung/aufzaehlung.css ../../komponenten/button/button.css ../../komponenten/icon-button/icon-button.css schritt.css" data-js="" data-php="schritt.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-schritt" data-flaeche="creme-warm">
+  <div class="ib-s-schritt__inhalt">
+    <div class="ib-bild ib-s-schritt__bild" data-ib-reveal="links">
+      <img src="../../shared/img/foto/beratung-angehoerige.jpg" alt="" loading="lazy" data-ib-parallax>
+    </div>
+    <div class="ib-s-schritt__text">
+      <div class="ib-s-schritt__kopf" data-ib-reveal>
+        <span class="ib-s-schritt__nummer" aria-hidden="true">1</span>
+        <span class="ib-tag">Schritt 1 von 4</span>
+      </div>
+      <h2 class="ib-h2" data-ib-split>Beraten lassen.</h2>
+      <p class="ib-body" data-ib-reveal>Rufen Sie uns an oder schreiben Sie uns. Wir nehmen uns Zeit für Ihre Fragen zu Pflege, Kosten und Ablauf – persönlich und unverbindlich.</p>
+      <ul class="ib-liste" role="list" data-ib-stagger><li data-ib-item>Telefon 061 756 33 44</li><li data-ib-item>Kostenlos und unverbindlich</li><li data-ib-item>Gerne gemeinsam mit Ihren Angehörigen</li></ul>
+      <div data-ib-reveal>
+<a class="ib-btn" href="#">
+  <span>Beratung vereinbaren</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ib-sektion ib-s-schritt ib-s-schritt--rechts" data-flaeche="creme">
+  <div class="ib-s-schritt__inhalt">
+    <div class="ib-bild ib-s-schritt__bild" data-ib-reveal="rechts">
+      <img src="../../shared/img/foto/wohnen-pflege.jpg" alt="" loading="lazy" data-ib-parallax>
+    </div>
+    <div class="ib-s-schritt__text">
+      <div class="ib-s-schritt__kopf" data-ib-reveal>
+        <span class="ib-s-schritt__nummer" aria-hidden="true">2</span>
+        <span class="ib-tag">Schritt 2 von 4</span>
+      </div>
+      <h2 class="ib-h2" data-ib-split>Haus besichtigen.</h2>
+      <p class="ib-body" data-ib-reveal>Sehen Sie sich ein Zimmer an, lernen Sie die Wohnbereiche kennen und essen Sie mit uns im Restaurant Harfe zu Mittag.</p>
+      <ul class="ib-liste" role="list" data-ib-stagger><li data-ib-item>Zimmer und Balkon ansehen</li><li data-ib-item>Mittagessen im Restaurant Harfe</li><li data-ib-item>Fragen direkt vor Ort klären</li></ul>
+      <div data-ib-reveal>
+<a class="ib-btn" href="#">
+  <span>Besichtigung vereinbaren</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Schritt</h3>
+<p>Ein Schritt pro Sektion, mehrere Schritte = Sektion mehrmals einsetzen. Prop <code>seite</code>: <code>links</code> (Bild links, Fläche creme-warm) |
+<code>rechts</code> (<code>.ib-s-schritt--rechts</code>, Fläche creme). Button optional («Button anzeigen»).
+Schritt-Nummer = Atom 257:992, Ton Akzent: Desktop XL 64 px, Mobile L 52 px. Aufzählung = Komponente «Aufzählung» (Punkt hier 10 px wie in Figma).</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (88 %)</td><td>Bild gleitet von seiner Seite herein (Desktop x ±40, Mobile y 30)</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild-Parallax im Rahmen</td><td>an Scroll gebunden</td><td>none</td></tr><tr><td>Scroll (88 %)</td><td>Nummer + Tag, Text, Button: y 48 → 0, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen aus der Maske</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Aufzählungspunkte nacheinander</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover Button</td><td>Pfeil rückt 4 px</td><td>200 ms</td><td>ease-out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

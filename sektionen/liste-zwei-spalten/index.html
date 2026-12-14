@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liste – zwei Spalten – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/tabs/tabs.css">
+<link rel="stylesheet" href="../../komponenten/listenzeile/listenzeile.css">
+<link rel="stylesheet" href="../../komponenten/karte/karte.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="../../komponenten/icon-button/icon-button.css">
+<link rel="stylesheet" href="liste-zwei-spalten.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Liste – zwei Spalten" data-demo-gruppe="Sektionen" data-figma="283:10344" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tabs/tabs.css ../../komponenten/listenzeile/listenzeile.css ../../komponenten/karte/karte.css ../../komponenten/button/button.css ../../komponenten/icon-button/icon-button.css liste-zwei-spalten.css" data-js="" data-php="liste-zwei-spalten.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-liste2" data-flaeche="creme">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Offene Stellen</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Finden Sie Ihre Stelle.</h2>
+  </header>
+  <div class="ib-s-liste2__bereich" data-ib-tabs>
+    <div class="ib-tabs__liste" role="tablist" aria-label="Offene Stellen" data-ib-reveal>
+      <span class="ib-tabs__indikator" data-ib-tab-indikator aria-hidden="true"></span>
+      <button class="ib-tabs__tab" type="button" role="tab" id="stellen-t0" aria-controls="stellen-p0" aria-selected="true"><span class="ib-s-liste2__lang">Alle Stellen</span><span class="ib-s-liste2__kurz">Alle</span></button>
+      <button class="ib-tabs__tab" type="button" role="tab" id="stellen-t1" aria-controls="stellen-p1" aria-selected="false" tabindex="-1"><span class="ib-s-liste2__lang">Pflege</span><span class="ib-s-liste2__kurz">Pflege</span></button>
+      <button class="ib-tabs__tab" type="button" role="tab" id="stellen-t2" aria-controls="stellen-p2" aria-selected="false" tabindex="-1"><span class="ib-s-liste2__lang">Gastronomie</span><span class="ib-s-liste2__kurz">Küche</span></button>
+      <button class="ib-tabs__tab" type="button" role="tab" id="stellen-t3" aria-controls="stellen-p3" aria-selected="false" tabindex="-1"><span class="ib-s-liste2__lang">Hotellerie</span><span class="ib-s-liste2__kurz">Hotellerie</span></button>
+    </div>
+    <div class="ib-s-liste2__inhalt">
+      <div class="ib-s-liste2__spalte">
+        <div role="tabpanel" id="stellen-p0" aria-labelledby="stellen-t0">
+      <ul class="ib-listenzeilen" role="list" data-ib-stagger>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Pflegefachperson HF/FH</span><span class="ib-zeile__beschreibung">Pflege &amp; Betreuung · 60–100 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Fachperson Gesundheit EFZ</span><span class="ib-zeile__beschreibung">Pflege &amp; Betreuung · 80–100 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Mitarbeiter:in Küche</span><span class="ib-zeile__beschreibung">Gastronomie · 50–80 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Aktivierungsfachperson HF</span><span class="ib-zeile__beschreibung">Therapie &amp; Kultur · 40–60 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Mitarbeiter:in Hauswirtschaft</span><span class="ib-zeile__beschreibung">Hotellerie · 60 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+      </ul>
+        </div>
+        <div role="tabpanel" id="stellen-p1" aria-labelledby="stellen-t1" hidden>
+      <ul class="ib-listenzeilen" role="list" data-ib-stagger>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Pflegefachperson HF/FH</span><span class="ib-zeile__beschreibung">Pflege &amp; Betreuung · 60–100 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Fachperson Gesundheit EFZ</span><span class="ib-zeile__beschreibung">Pflege &amp; Betreuung · 80–100 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+      </ul>
+        </div>
+        <div role="tabpanel" id="stellen-p2" aria-labelledby="stellen-t2" hidden>
+      <ul class="ib-listenzeilen" role="list" data-ib-stagger>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Mitarbeiter:in Küche</span><span class="ib-zeile__beschreibung">Gastronomie · 50–80 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+      </ul>
+        </div>
+        <div role="tabpanel" id="stellen-p3" aria-labelledby="stellen-t3" hidden>
+      <ul class="ib-listenzeilen" role="list" data-ib-stagger>
+        <li data-ib-item><a class="ib-zeile ib-zeile--link ib-zeile--abgesetzt" href="#">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Mitarbeiter:in Hauswirtschaft</span><span class="ib-zeile__beschreibung">Hotellerie · 60 %</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+        </a></li>
+      </ul>
+        </div>
+        <div class="ib-s-liste2__button" data-ib-reveal>
+<a class="ib-btn" href="#">
+  <span>Alle offenen Stellen</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+        </div>
+      </div>
+      <div class="ib-s-liste2__spalte">
+      <ul class="ib-listenzeilen" role="list" data-ib-stagger>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Broschüre «Im Brüel»</span><span class="ib-zeile__beschreibung">Das Alterszentrum im Überblick</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Betreuungsangebote Demenz</span><span class="ib-zeile__beschreibung">Villa Theresa</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Swisscom Rufnummer-Übernahme</span><span class="ib-zeile__beschreibung">Eigene Telefonnummer mitnehmen</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Vollmacht Rufnummernportierung</span><span class="ib-zeile__beschreibung">Für Swisscom</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+      </ul>
+      </div>
+      <article class="ib-karte ib-karte--person ib-s-liste2__person" data-ib-reveal="rechts">
+        <div class="ib-bild"><img src="../../shared/img/team/maja-schroder.jpg" alt="" loading="lazy" data-ib-parallax></div>
+        <div class="ib-karte__text-gruppe">
+          <h3 class="ib-karte__name">Maja Schröder</h3>
+          <p class="ib-karte__funktion">Ansprechperson Bewerbungen</p>
+          <p class="ib-karte__zusatz"><a href="tel:+41617563344">061 756 33 44</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="ib-sektion ib-s-liste2 ib-s-liste2--einfach" data-flaeche="creme-warm">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Unterlagen</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Das brauchen Sie.</h2>
+  </header>
+  <div class="ib-s-liste2__bereich">
+    <div class="ib-s-liste2__inhalt">
+      <div class="ib-s-liste2__spalte">
+      <ul class="ib-listenzeilen" role="list" data-ib-stagger>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Anmeldeformular</span><span class="ib-zeile__beschreibung">Für die Warteliste</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Finanzabklärung (Finanzblatt)</span><span class="ib-zeile__beschreibung">Gehört zur Anmeldung</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Konditionen AZ «Im Brüel» 2026</span><span class="ib-zeile__beschreibung">Alle Tarife</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Heimfinanzierung Baselland</span><span class="ib-zeile__beschreibung">Wer was bezahlt</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+      </ul>
+      </div>
+      <div class="ib-s-liste2__spalte">
+      <ul class="ib-listenzeilen" role="list" data-ib-stagger>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Broschüre «Im Brüel»</span><span class="ib-zeile__beschreibung">Das Alterszentrum im Überblick</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Swisscom Rufnummer-Übernahme</span><span class="ib-zeile__beschreibung">Eigene Telefonnummer mitnehmen</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Vollmacht Rufnummernportierung</span><span class="ib-zeile__beschreibung">Für Swisscom</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+        <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#" download>
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Muster Vorsorgeauftrag</span><span class="ib-zeile__beschreibung">Vorsorge regeln</span></span>
+          <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+        </a></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Liste – zwei Spalten</h3>
+<p>Typ «Mit Tabs» (oben, Fläche creme): Tabs filtern Spalte 1 (Stellen; gefiltert nach der Kategorie aus der Beschreibung),
+Spalte 2 Downloads, Ansprechperson (Karte Typ Person). Typ «Einfach» (unten, Fläche creme-warm): zwei Spalten Downloads.
+Optionale Teile aus Figma (Tabs, Tab 4, Zeilen 3–5, Spalte 2, Button, Person) = im PHP einfach weglassen.
+Listenzeilen = Komponente «Listenzeile» (Stellen: Typ Link, Fläche abgesetzt · Unterlagen: Typ Download).</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Kopf: Tag/Text nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Tab-Leiste blendet ein</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Zeilen je Spalte nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Person gleitet von rechts herein, Bild mit Parallax</td><td>1 s</td><td>power3.out</td></tr><tr><td>Klick Tab</td><td>Indikator gleitet, Stellen wechseln gestaffelt</td><td>450 / 600 ms</td><td>power3.inOut / power3.out</td></tr><tr><td>Hover Zeile</td><td>Pfeil rückt 3 px (Download nach unten)</td><td>200 ms</td><td>ease-out (CSS)</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

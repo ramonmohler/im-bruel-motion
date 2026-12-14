@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schritte – Reihe mit Bild – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="../../komponenten/icon-button/icon-button.css">
+<link rel="stylesheet" href="schritte-reihe-bild.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Schritte – Reihe mit Bild" data-demo-gruppe="Sektionen" data-figma="278:8424" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/button/button.css ../../komponenten/icon-button/icon-button.css schritte-reihe-bild.css" data-js="" data-php="schritte-reihe-bild.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-schritte" data-flaeche="creme-warm">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>In 4 Schritten zum Eintritt</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>So einfach geht es.</h2>
+  </header>
+  <ol class="ib-s-schritte__liste" role="list" data-ib-stagger>
+    <li class="ib-s-schritte__schritt" data-ib-item>
+      <div class="ib-bild ib-s-schritte__bild">
+        <img src="../../shared/img/foto/beratung-angehoerige.jpg" alt="" loading="lazy" data-ib-parallax>
+        <span class="ib-s-schritte__nummer" data-ib-reveal="scale" aria-hidden="true">1</span>
+      </div>
+      <div class="ib-s-schritte__text">
+        <h3 class="ib-s-schritte__titel"><span class="ib-sr-only">Schritt 1: </span>Beraten lassen</h3>
+        <p class="ib-s-schritte__beschreibung">Rufen Sie uns an – wir nehmen uns Zeit für Ihre Fragen und Ihre Situation.</p>
+      </div>
+    </li>
+    <li class="ib-s-schritte__schritt" data-ib-item>
+      <div class="ib-bild ib-s-schritte__bild">
+        <img src="../../shared/img/foto/wohnen-pflege.jpg" alt="" loading="lazy" data-ib-parallax>
+        <span class="ib-s-schritte__nummer" data-ib-reveal="scale" aria-hidden="true">2</span>
+      </div>
+      <div class="ib-s-schritte__text">
+        <h3 class="ib-s-schritte__titel"><span class="ib-sr-only">Schritt 2: </span>Haus besichtigen</h3>
+        <p class="ib-s-schritte__beschreibung">Sie sehen sich ein Zimmer an und essen mit uns zu Mittag.</p>
+      </div>
+    </li>
+    <li class="ib-s-schritte__schritt" data-ib-item>
+      <div class="ib-bild ib-s-schritte__bild">
+        <img src="../../shared/img/foto/schritte.jpg" alt="" loading="lazy" data-ib-parallax>
+        <span class="ib-s-schritte__nummer" data-ib-reveal="scale" aria-hidden="true">3</span>
+      </div>
+      <div class="ib-s-schritte__text">
+        <h3 class="ib-s-schritte__titel"><span class="ib-sr-only">Schritt 3: </span>Anmelden</h3>
+        <p class="ib-s-schritte__beschreibung">Mit dem Anmeldeformular kommen Sie unverbindlich auf unsere Warteliste.</p>
+      </div>
+    </li>
+    <li class="ib-s-schritte__schritt" data-ib-item>
+      <div class="ib-bild ib-s-schritte__bild">
+        <img src="../../shared/img/foto/kultur-begegnung.jpg" alt="" loading="lazy" data-ib-parallax>
+        <span class="ib-s-schritte__nummer" data-ib-reveal="scale" aria-hidden="true">4</span>
+      </div>
+      <div class="ib-s-schritte__text">
+        <h3 class="ib-s-schritte__titel"><span class="ib-sr-only">Schritt 4: </span>Einziehen</h3>
+        <p class="ib-s-schritte__beschreibung">Wir planen den Eintritt gemeinsam und heissen Sie herzlich willkommen.</p>
+      </div>
+    </li>
+  </ol>
+  <div data-ib-reveal>
+<a class="ib-btn" href="#">
+  <span>Besichtigung vereinbaren</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Schritte – Reihe mit Bild</h3>
+<p>Desktop: vier Spalten (Bild 240 px hoch, Nummer 44 px oben links). Mobile: Zeilen mit Bild 104 × 104 und Nummer 32 px.
+Fläche creme-warm (wie Figma). Anzahl Schritte frei (Array <code>schritte</code>), Button optional.
+Die Schritt-Nummer ist das Figma-Atom «Schritt-Nummer» (257:992) – in Figma steht in allen vier Instanzen der Platzhalter «1», hier 1–4.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Kopf: Tag/Text nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Schritte erscheinen nacheinander, y 48 → 0 (Mobile: je Zeile beim Erreichen)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Nummer: scale 0.94 → 1, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild bewegt sich im Rahmen (Parallax, yPercent −6 → 6)</td><td>an Scroll gebunden</td><td>none</td></tr><tr><td>Scroll (88 %)</td><td>Button blendet von unten ein</td><td>1 s</td><td>power3.out</td></tr><tr><td>Hover Button</td><td>Pfeil rückt 4 px</td><td>200 ms</td><td>ease-out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

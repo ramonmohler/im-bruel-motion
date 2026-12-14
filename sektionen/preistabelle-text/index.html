@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preistabelle mit Text – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/listenzeile/listenzeile.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="../../komponenten/icon-button/icon-button.css">
+<link rel="stylesheet" href="preistabelle-text.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Preistabelle mit Text" data-demo-gruppe="Sektionen" data-figma="276:9964" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/listenzeile/listenzeile.css ../../komponenten/button/button.css ../../komponenten/icon-button/icon-button.css preistabelle-text.css" data-js="" data-php="preistabelle-text.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-preise" data-flaeche="creme">
+  <div class="ib-s-preise__inhalt">
+    <div class="ib-s-preise__text" data-ib-stagger>
+      <span class="ib-tag" data-ib-item>Weitere Kosten</span>
+      <h2 class="ib-h2" data-ib-split>Eintritt, Austritt und Pauschalen.</h2>
+      <p class="ib-body" data-ib-item>Neben dem Tagestarif fallen einige Pauschalen an. Die Vorauszahlung wird mit der Schlussrechnung verrechnet.</p>
+      <div data-ib-item>
+<a class="ib-btn" href="#">
+  <span>Zimmer &amp; Wohnen ansehen</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+      </div>
+    </div>
+    <div class="ib-s-preise__tabelle" data-ib-reveal="rechts">
+      <div class="ib-s-preise__kopfzeile" aria-hidden="true"><span>Position</span><span>CHF</span></div>
+      <ul class="ib-listenzeilen" role="list" data-ib-stagger aria-label="Eintritt, Austritt und Pauschalen (CHF)">
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Eintrittspauschale</span><span class="ib-zeile__beschreibung">Administrativer Aufwand, einmalig</span></span>
+          <span class="ib-zeile__betrag">400.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Kennzeichnung der Wäsche</span><span class="ib-zeile__beschreibung">obligatorisch, einmalig</span></span>
+          <span class="ib-zeile__betrag">80.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Vorauszahlung</span><span class="ib-zeile__beschreibung">unverzinslich, wird verrechnet</span></span>
+          <span class="ib-zeile__betrag">12’000.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Notfall-Eintritt</span><span class="ib-zeile__beschreibung">statt Eintrittspauschale, innert 3 Tagen</span></span>
+          <span class="ib-zeile__betrag">750.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Reservation bis 7 Tage</span><span class="ib-zeile__beschreibung">pro Tag, ab Bezugsbereitschaft des Zimmers</span></span>
+          <span class="ib-zeile__betrag">175.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Reservation ab 8. Tag</span><span class="ib-zeile__beschreibung">pro Tag, bis zum Eintrittstag</span></span>
+          <span class="ib-zeile__betrag">225.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Subventionsverzinsung</span><span class="ib-zeile__beschreibung">pro Tag, bei Wohnsitz ausserhalb des Kantons</span></span>
+          <span class="ib-zeile__betrag">18.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Austritt im ersten Jahr</span><span class="ib-zeile__beschreibung">einmalig, auch bei Todesfall</span></span>
+          <span class="ib-zeile__betrag">400.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Austritt ab dem 2. Jahr</span><span class="ib-zeile__beschreibung">einmalig, auch bei Todesfall</span></span>
+          <span class="ib-zeile__betrag">600.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Zimmerwechsel auf Wunsch</span><span class="ib-zeile__beschreibung">Umzugspauschale, einmalig</span></span>
+          <span class="ib-zeile__betrag">400.00</span>
+        </div>
+      </li>
+      <li data-ib-item>
+        <div class="ib-zeile ib-zeile--ohne">
+          <span class="ib-zeile__text"><span class="ib-zeile__titel">Zimmerräumung</span><span class="ib-zeile__beschreibung">pro Stunde, zzgl. Entsorgung</span></span>
+          <span class="ib-zeile__betrag">80.00</span>
+        </div>
+      </li>
+      </ul>
+      <p class="ib-s-preise__fuss">Hotellerietarif pro Person und Tag, zuzüglich Betreuung und Pflege.</p>
+    </div>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Preistabelle mit Text</h3>
+<p>Zeilen = Listenzeile Typ Preis (<code>.ib-zeile--ohne</code>). In Figma sind Zeilen 6–11, Button und Fusszeile einzeln ausblendbar →
+im PHP einfach Einträge weglassen bzw. <code>fuss</code>/<code>button</code> leer. Beträge 1:1 aus Figma (keine Zählanimation, da Tabellenwerte).
+Die Fusszeile steht in Figma zwischen Zeile 5 und 6 – hier ans Tabellenende gesetzt.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag, Text, Button nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen aus der Maske</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Tabelle gleitet von rechts herein (Mobile von unten)</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Zeilen erscheinen nacheinander</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

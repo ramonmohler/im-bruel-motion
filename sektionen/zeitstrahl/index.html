@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitstrahl – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="zeitstrahl.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Zeitstrahl" data-demo-gruppe="Sektionen" data-figma="278:10844" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css zeitstrahl.css" data-js="zeitstrahl.js" data-php="zeitstrahl.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-zeit" data-flaeche="creme-warm">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Tagesablauf</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Ein Tag, fünf Momente.</h2>
+    <p class="ib-body ib-kopf__text" data-ib-item>Klicken Sie auf eine Tageszeit – oder blättern Sie mit den Pfeilen durch den Tag.</p>
+  </header>
+  <div class="ib-s-zeit__timeline" data-ib-tabs data-ib-zeitstrahl>
+    <div class="ib-s-zeit__achse" role="tablist" aria-label="Ein Tag, fünf Momente." data-zeit-achse>
+      <span class="ib-s-zeit__spur" data-zeit-spur aria-hidden="true"><span class="ib-s-zeit__linie" data-zeit-linie style="transform: scaleX(0.25)"></span></span>
+      <button class="ib-s-zeit__stopp" type="button" role="tab" id="tagesablauf-t0" aria-controls="tagesablauf-p0" aria-selected="false" data-zustand="vergangen" tabindex="-1">
+        <span class="ib-s-zeit__punkt-zeile" aria-hidden="true"><span class="ib-s-zeit__punkt-rahmen"><span class="ib-s-zeit__punkt"></span></span></span>
+        <span class="ib-s-zeit__name"><span class="ib-s-zeit__name-lang">Morgen</span><span class="ib-s-zeit__name-kurz" aria-hidden="true">Morgen</span></span>
+        <span class="ib-s-zeit__thema">Frühstück</span>
+      </button>
+      <button class="ib-s-zeit__stopp" type="button" role="tab" id="tagesablauf-t1" aria-controls="tagesablauf-p1" aria-selected="true" data-zustand="aktiv">
+        <span class="ib-s-zeit__punkt-zeile" aria-hidden="true"><span class="ib-s-zeit__punkt-rahmen"><span class="ib-s-zeit__punkt"></span></span></span>
+        <span class="ib-s-zeit__name"><span class="ib-s-zeit__name-lang">Vormittag</span><span class="ib-s-zeit__name-kurz" aria-hidden="true">Vorm.</span></span>
+        <span class="ib-s-zeit__thema">Therapie &amp; Bewegung</span>
+      </button>
+      <button class="ib-s-zeit__stopp" type="button" role="tab" id="tagesablauf-t2" aria-controls="tagesablauf-p2" aria-selected="false" data-zustand="zukunft" tabindex="-1">
+        <span class="ib-s-zeit__punkt-zeile" aria-hidden="true"><span class="ib-s-zeit__punkt-rahmen"><span class="ib-s-zeit__punkt"></span></span></span>
+        <span class="ib-s-zeit__name"><span class="ib-s-zeit__name-lang">Mittag</span><span class="ib-s-zeit__name-kurz" aria-hidden="true">Mittag</span></span>
+        <span class="ib-s-zeit__thema">Restaurant Harfe</span>
+      </button>
+      <button class="ib-s-zeit__stopp" type="button" role="tab" id="tagesablauf-t3" aria-controls="tagesablauf-p3" aria-selected="false" data-zustand="zukunft" tabindex="-1">
+        <span class="ib-s-zeit__punkt-zeile" aria-hidden="true"><span class="ib-s-zeit__punkt-rahmen"><span class="ib-s-zeit__punkt"></span></span></span>
+        <span class="ib-s-zeit__name"><span class="ib-s-zeit__name-lang">Nachmittag</span><span class="ib-s-zeit__name-kurz" aria-hidden="true">Nachm.</span></span>
+        <span class="ib-s-zeit__thema">Kultur &amp; Tiere</span>
+      </button>
+      <button class="ib-s-zeit__stopp" type="button" role="tab" id="tagesablauf-t4" aria-controls="tagesablauf-p4" aria-selected="false" data-zustand="zukunft" tabindex="-1">
+        <span class="ib-s-zeit__punkt-zeile" aria-hidden="true"><span class="ib-s-zeit__punkt-rahmen"><span class="ib-s-zeit__punkt"></span></span></span>
+        <span class="ib-s-zeit__name"><span class="ib-s-zeit__name-lang">Abend</span><span class="ib-s-zeit__name-kurz" aria-hidden="true">Abend</span></span>
+        <span class="ib-s-zeit__thema">Schlummertrunk</span>
+      </button>
+    </div>
+    <div class="ib-s-zeit__karten" data-ib-reveal="scale">
+      <div class="ib-s-zeit__karte" role="tabpanel" id="tagesablauf-p0" aria-labelledby="tagesablauf-t0" hidden>
+        <div class="ib-bild ib-s-zeit__bild" data-ib-item><img src="../../shared/img/foto/alltag-im-haus.jpg" alt="" loading="lazy"></div>
+        <div class="ib-s-zeit__text">
+          <div class="ib-s-zeit__kopfzeile" data-ib-item>
+            <span class="ib-s-zeit__tageszeit ib-body-b">Morgen</span>
+            <span class="ib-s-zeit__zaehler">1 von 5</span>
+          </div>
+          <h3 class="ib-h2" data-ib-item>Gemütlich in den Tag.</h3>
+          <p class="ib-body" data-ib-item>Setzen Sie sich an den gedeckten Frühstückstisch und starten Sie bei einer Tasse Kaffee oder Tee und der Morgenzeitung in den Tag. Wer mag, frühstückt im Zimmer.</p>
+          <ul class="ib-s-zeit__angebote" role="list" data-ib-item><li class="ib-s-zeit__angebot">Gedeckter Frühstückstisch</li><li class="ib-s-zeit__angebot">Kaffee &amp; Morgenzeitung</li><li class="ib-s-zeit__angebot">Frühstück im Zimmer</li></ul>
+          <div class="ib-s-zeit__nav" data-ib-item>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--zurueck" type="button" data-zeit-zurueck aria-label="Zurück" disabled><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-links"/></svg></button>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--weiter" type="button" data-zeit-weiter aria-label="Weiter: Vormittag"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></button>
+            <span class="ib-s-zeit__weiter-label" aria-hidden="true">Weiter: Vormittag</span>
+          </div>
+        </div>
+      </div>
+      <div class="ib-s-zeit__karte" role="tabpanel" id="tagesablauf-p1" aria-labelledby="tagesablauf-t1">
+        <div class="ib-bild ib-s-zeit__bild" data-ib-item><img src="../../shared/img/foto/therapie-aktivierung.jpg" alt="" loading="lazy"></div>
+        <div class="ib-s-zeit__text">
+          <div class="ib-s-zeit__kopfzeile" data-ib-item>
+            <span class="ib-s-zeit__tageszeit ib-body-b">Vormittag</span>
+            <span class="ib-s-zeit__zaehler">2 von 5</span>
+          </div>
+          <h3 class="ib-h2" data-ib-item>Bewegen, denken, kreativ sein.</h3>
+          <p class="ib-body" data-ib-item>Unsere Ergo- und Aktivierungstherapeutinnen bieten ein abwechslungsreiches Programm – in der Gruppe oder direkt im Wohnbereich.</p>
+          <ul class="ib-s-zeit__angebote" role="list" data-ib-item><li class="ib-s-zeit__angebot">Denk Spiel Spass</li><li class="ib-s-zeit__angebot">Gartenwerkstatt</li><li class="ib-s-zeit__angebot">Bewegung und Sturzprävention</li></ul>
+          <div class="ib-s-zeit__nav" data-ib-item>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--zurueck" type="button" data-zeit-zurueck aria-label="Zurück"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-links"/></svg></button>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--weiter" type="button" data-zeit-weiter aria-label="Weiter: Mittag"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></button>
+            <span class="ib-s-zeit__weiter-label" aria-hidden="true">Weiter: Mittag</span>
+          </div>
+        </div>
+      </div>
+      <div class="ib-s-zeit__karte" role="tabpanel" id="tagesablauf-p2" aria-labelledby="tagesablauf-t2" hidden>
+        <div class="ib-bild ib-s-zeit__bild" data-ib-item><img src="../../shared/img/foto/warum.jpg" alt="" loading="lazy"></div>
+        <div class="ib-s-zeit__text">
+          <div class="ib-s-zeit__kopfzeile" data-ib-item>
+            <span class="ib-s-zeit__tageszeit ib-body-b">Mittag</span>
+            <span class="ib-s-zeit__zaehler">3 von 5</span>
+          </div>
+          <h3 class="ib-h2" data-ib-item>Frisch gekocht, an 7 Tagen.</h3>
+          <p class="ib-body" data-ib-item>Saisonale Menüs mit Produkten aus der Region – auch als Diät- oder Schonkost. Ihre Angehörigen essen gerne mit, im Restaurant Harfe.</p>
+          <ul class="ib-s-zeit__angebote" role="list" data-ib-item><li class="ib-s-zeit__angebot">Saisonale Menüs</li><li class="ib-s-zeit__angebot">Diät- und Schonkost</li><li class="ib-s-zeit__angebot">Angehörige willkommen</li></ul>
+          <div class="ib-s-zeit__nav" data-ib-item>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--zurueck" type="button" data-zeit-zurueck aria-label="Zurück"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-links"/></svg></button>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--weiter" type="button" data-zeit-weiter aria-label="Weiter: Nachmittag"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></button>
+            <span class="ib-s-zeit__weiter-label" aria-hidden="true">Weiter: Nachmittag</span>
+          </div>
+        </div>
+      </div>
+      <div class="ib-s-zeit__karte" role="tabpanel" id="tagesablauf-p3" aria-labelledby="tagesablauf-t3" hidden>
+        <div class="ib-bild ib-s-zeit__bild" data-ib-item><img src="../../shared/img/foto/kultur-begegnung.jpg" alt="" loading="lazy"></div>
+        <div class="ib-s-zeit__text">
+          <div class="ib-s-zeit__kopfzeile" data-ib-item>
+            <span class="ib-s-zeit__tageszeit ib-body-b">Nachmittag</span>
+            <span class="ib-s-zeit__zaehler">4 von 5</span>
+          </div>
+          <h3 class="ib-h2" data-ib-item>Kultur, Tiere und Ausflüge.</h3>
+          <p class="ib-body" data-ib-item>Konzerte, Singgruppe, Kochgruppe oder ein Besuch bei den Tieren im Streichelzoo. Im Sommer geht es zum Lamahof oder mit den Joëlettes auf Wanderung.</p>
+          <ul class="ib-s-zeit__angebote" role="list" data-ib-item><li class="ib-s-zeit__angebot">Singgruppe und Konzerte</li><li class="ib-s-zeit__angebot">Streichelzoo und Lamahof</li><li class="ib-s-zeit__angebot">Wandern mit Joëlettes</li></ul>
+          <div class="ib-s-zeit__nav" data-ib-item>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--zurueck" type="button" data-zeit-zurueck aria-label="Zurück"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-links"/></svg></button>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--weiter" type="button" data-zeit-weiter aria-label="Weiter: Abend"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></button>
+            <span class="ib-s-zeit__weiter-label" aria-hidden="true">Weiter: Abend</span>
+          </div>
+        </div>
+      </div>
+      <div class="ib-s-zeit__karte" role="tabpanel" id="tagesablauf-p4" aria-labelledby="tagesablauf-t4" hidden>
+        <div class="ib-bild ib-s-zeit__bild" data-ib-item><img src="../../shared/img/foto/pflege-rund-um-die-uhr.jpg" alt="" loading="lazy"></div>
+        <div class="ib-s-zeit__text">
+          <div class="ib-s-zeit__kopfzeile" data-ib-item>
+            <span class="ib-s-zeit__tageszeit ib-body-b">Abend</span>
+            <span class="ib-s-zeit__zaehler">5 von 5</span>
+          </div>
+          <h3 class="ib-h2" data-ib-item>Ruhig ausklingen lassen.</h3>
+          <p class="ib-body" data-ib-item>Beim Schlummertrunk wird erzählt, gesungen und diskutiert. Danach ist das Pflegeteam die ganze Nacht für Sie da.</p>
+          <ul class="ib-s-zeit__angebote" role="list" data-ib-item><li class="ib-s-zeit__angebot">Schlummertrunk</li><li class="ib-s-zeit__angebot">Pflege rund um die Uhr</li></ul>
+          <div class="ib-s-zeit__nav" data-ib-item>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--zurueck" type="button" data-zeit-zurueck aria-label="Zurück"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-links"/></svg></button>
+            <button class="ib-s-zeit__pfeil ib-s-zeit__pfeil--weiter" type="button" data-zeit-weiter aria-label="Nochmals von vorne"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></button>
+            <span class="ib-s-zeit__weiter-label" aria-hidden="true">Nochmals von vorne</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Zeitstrahl</h3>
+<p>Fünf Stopps (Array <code>stopps</code>: name, kurz, thema, bild, titel, text, angebote), Start-Stopp über <code>aktiv</code> (Figma zeigt «Vormittag»).
+Karten-Wechsel = Tabs-Logik aus ib-motion.js (<code>data-ib-tabs</code>, Pfeiltasten, Home/End). <code>zeitstrahl.js</code> ergänzt
+Punkt-Zustände, Fortschrittslinie, Zurück/Weiter und die Scroll-Animation. Mobile: Kurznamen (Vorm., Nachm.), ohne Thema.
+Mobile-Text der Kopfzeile in Figma: «Tippen Sie auf eine Tageszeit.» – als WordPress-Text anpassbar.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Kopf: Tag/Text nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (scrub, 85 % → 40 %)</td><td>Linie zeichnet sich von links nach rechts (scaleX 0 → 1)</td><td>an Scroll gebunden</td><td>none</td></tr><tr><td></td><td>Punkte ploppen auf, sobald die Linie sie erreicht (scale 0 → 1); Tageszeit + Thema blenden ein (y 12 → 0)</td><td>an Scroll gebunden</td><td>back.out(2.2) / power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Karte: scale 0.94 → 1, y 24 → 0</td><td>1 s</td><td>power3.out</td></tr><tr><td>Klick Stopp / Pfeiltaste / Weiter</td><td>Fortschrittslinie gleitet zum Stopp</td><td>600 ms</td><td>power3.inOut</td></tr><tr><td></td><td>Punkt wird aktiv: scale 1 → 2.14, Kern erscheint</td><td>450 / 300 ms</td><td>back.out / ease-out (CSS)</td></tr><tr><td></td><td>Alte Karte: Elemente y −12, ausblenden</td><td>250 ms, versetzt 40 ms</td><td>power2.in</td></tr><tr><td></td><td>Neue Karte: Elemente y 24 → 0, einblenden</td><td>600 ms, versetzt 80 ms</td><td>power3.out</td></tr><tr><td>Hover Stopp</td><td>Punkt scale 1.3</td><td>450 ms</td><td>back.out (CSS)</td></tr><tr><td>Hover Pfeil</td><td>Icon rückt 3 px in Pfeilrichtung</td><td>200 ms</td><td>ease-out</td></tr></table>
+<p>Reduzierte Bewegung: keine Scroll-Animation, Linie und Karten wechseln ohne Übergang. Figma-Schatten der Karte weggelassen (DS: keine Schatten).</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+<script src="zeitstrahl.js"></script>
+
+</body>
+</html>

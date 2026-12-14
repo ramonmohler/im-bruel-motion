@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kostenrechnung – mit Tabs – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/tabs/tabs.css">
+<link rel="stylesheet" href="../../komponenten/karte/karte.css">
+<link rel="stylesheet" href="kostenrechnung-tabs.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Kostenrechnung – mit Tabs" data-demo-gruppe="Sektionen" data-figma="278:11407" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tabs/tabs.css ../../komponenten/karte/karte.css kostenrechnung-tabs.css" data-js="" data-php="kostenrechnung-tabs.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-kostentabs" data-flaeche="creme-warm">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Tarife 2026</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>So setzt sich Ihr Tagestarif zusammen.</h2>
+  </header>
+  <div class="ib-s-kostentabs__tabs" data-ib-tabs>
+  <div class="ib-tabs__liste" role="tablist" aria-label="Tarife 2026" data-ib-reveal>
+    <span class="ib-tabs__indikator" data-ib-tab-indikator aria-hidden="true"></span>
+    <button class="ib-tabs__tab" type="button" role="tab" id="tarife-t0" aria-controls="tarife-p0" aria-selected="true"><span class="ib-s-kostentabs__lang">Daueraufenthalt</span><span class="ib-s-kostentabs__kurz">Dauer</span></button>
+    <button class="ib-tabs__tab" type="button" role="tab" id="tarife-t1" aria-controls="tarife-p1" aria-selected="false" tabindex="-1"><span class="ib-s-kostentabs__lang">Entlastungszimmer</span><span class="ib-s-kostentabs__kurz">Entlastung</span></button>
+    <button class="ib-tabs__tab" type="button" role="tab" id="tarife-t2" aria-controls="tarife-p2" aria-selected="false" tabindex="-1"><span class="ib-s-kostentabs__lang">Tageszentrum TAZ</span><span class="ib-s-kostentabs__kurz">TAZ</span></button>
+  </div>
+  <div class="ib-s-kostentabs__panel" role="tabpanel" id="tarife-p0" aria-labelledby="tarife-t0">
+    <div class="ib-s-kostentabs__uebersicht" data-ib-stagger>
+        <div class="ib-karte ib-karte--kostenteil" data-ib-item>
+          <span class="ib-tag">Hotellerie</span>
+          <h3 class="ib-karte__titel">ab CHF <span data-ib-zahl="187">187</span>.–</h3>
+          <p class="ib-karte__text">Zimmer, Mahlzeiten, Reinigung und Wäsche – je nach Zimmerkategorie</p>
+        </div>
+        <span class="ib-s-kostentabs__zeichen" data-ib-reveal="scale" aria-hidden="true">+</span>
+        <div class="ib-karte ib-karte--kostenteil" data-ib-item>
+          <span class="ib-tag">Betreuung</span>
+          <h3 class="ib-karte__titel">CHF <span data-ib-zahl="33">33</span>.–</h3>
+          <p class="ib-karte__text">Begleitung im Alltag, Aktivierung, Therapie und Kultur</p>
+        </div>
+        <span class="ib-s-kostentabs__zeichen" data-ib-reveal="scale" aria-hidden="true">+</span>
+        <div class="ib-karte ib-karte--kostenteil" data-ib-item>
+          <span class="ib-tag">Pflege</span>
+          <h3 class="ib-karte__titel">max. CHF <span data-ib-zahl="23">23</span>.–</h3>
+          <p class="ib-karte__text">Ihr Eigenanteil je nach Pflegestufe – den Rest tragen Krankenkasse und Gemeinde</p>
+        </div>
+        <span class="ib-s-kostentabs__zeichen" data-ib-reveal="scale" aria-hidden="true">=</span>
+        <div class="ib-karte ib-karte--kostenteil ib-s-kostentabs__total" data-ib-item>
+          <span class="ib-tag ib-tag--invers">Tagestarif</span>
+          <h3 class="ib-karte__titel">CHF <span data-ib-zahl="220">220</span>–<span data-ib-zahl="243">243</span>.–</h3>
+          <p class="ib-karte__text">pro Tag, Einzelzimmer</p>
+        </div>
+    </div>
+    <p class="ib-s-kostentabs__hinweis" data-ib-item>Einzelzimmer, je nach Pflegestufe (RAI 0–12). Betreuung und Pflege zusammen kosten Sie höchstens CHF 56.– pro Tag. Doppelzimmer: CHF 201.– bis 224.– pro Person. Gültig ab 1. Januar 2026.</p>
+  </div>
+  <div class="ib-s-kostentabs__panel" role="tabpanel" id="tarife-p1" aria-labelledby="tarife-t1" hidden>
+    <p class="ib-s-kostentabs__platzhalter ib-body" data-ib-item>[Platzhalter – Tarife Entlastungszimmer aus dem Tarifblatt 2026 übernehmen: Hotellerie, Betreuung, Pflege, Total]</p>
+  </div>
+  <div class="ib-s-kostentabs__panel" role="tabpanel" id="tarife-p2" aria-labelledby="tarife-t2" hidden>
+    <p class="ib-s-kostentabs__platzhalter ib-body" data-ib-item>[Platzhalter – Tarife Tageszentrum TAZ aus dem Tarifblatt 2026 übernehmen: Hotellerie, Betreuung, Pflege, Total]</p>
+  </div>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Kostenrechnung – mit Tabs</h3>
+<p>Tabs = Tabs-Komponente (Leiste hier gruen-hell wie in Figma, Mobile mit Kurzlabels). Pro Tab drei Kostenteile + Total + Hinweis.
+Alle Beträge im Tab «Daueraufenthalt» stammen aus Figma. Für «Entlastungszimmer» und «Tageszentrum TAZ» enthält Figma keine Werte → <code>[Platzhalter]</code>.
+Bereich «CHF 220–243.–» = zwei Zahlen mit je <code>data-ib-zahl</code>.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Kopf: Tag/Text nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Tab-Leiste blendet von unten ein</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Rechenzeichen: scale 0.94 → 1</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Beträge zählen von 0 hoch</td><td>1.8 s</td><td>power2.out</td></tr><tr><td>Klick Tab / Pfeiltaste</td><td>Indikator gleitet zum Tab</td><td>450 ms</td><td>power3.inOut</td></tr><tr><td></td><td>alte Karten y −12 aus, neue y 24 → 0 ein</td><td>250 / 600 ms, versetzt</td><td>power2.in / power3.out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>
