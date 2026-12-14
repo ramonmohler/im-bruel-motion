@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Footer – Figma «Desktop/Footer» (265:3174) · «Mobile/Footer» (265:3190)
+   gruen-dunkel · Logo hell · Lead · 3 Spalten (Overline gruen-hell + Body creme)
+   Bewegung: Spalten gestaffelt (data-ib-stagger), Links mit Unterstrich von links.
+   ========================================================================== */
+.ib-footer {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-2xl);
+  padding: var(--ib-raum-sektion-vertikal) max(var(--ib-raum-seitenrand), (100% - var(--ib-inhalt-max)) / 2);
+  background: var(--ib-gruen-dunkel); color: var(--ib-creme);
+}
+.ib-footer__logo img { width: 120px; }
+.ib-footer__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); }
+.ib-footer__spalten { display: grid; gap: var(--ib-abstand-xl); }
+.ib-footer__spalte { display: flex; flex-direction: column; gap: var(--ib-abstand-xs); }
+.ib-footer__spalte h2 { color: var(--ib-gruen-hell); }
+.ib-footer a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--ib-dur-ui) var(--ib-ease-out); }
+.ib-footer a:hover { background-size: 100% 1px; }
+@media (min-width: 1024px) {
+  .ib-footer { flex-direction: row; gap: var(--ib-abstand-5xl); }
+  .ib-footer__logo img { width: 152px; }
+  .ib-footer__inhalt { flex: 1; gap: var(--ib-abstand-5xl); }
+  .ib-footer__spalten { grid-template-columns: repeat(3, 1fr); gap: var(--ib-abstand-5xl); }
+}

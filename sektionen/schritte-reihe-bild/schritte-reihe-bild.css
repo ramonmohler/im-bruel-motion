@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Sektion «Schritte – Reihe mit Bild»
+   Figma: Desktop 278:8424 · Mobile 278:8466 · Wide 294:9857
+   Aufbau: Sektionskopf (Tag + H2, zentriert) → 4 Schritte (Bild mit runder
+           Schritt-Nummer, H3 + Klein-Text) → Button zentriert.
+           Desktop: 4 Spalten nebeneinander, Bild 240 px hoch.
+           Mobile:  Zeilen, Bild 104 × 104 links, Text rechts (H4 + Body).
+   Bewegung: Kopf gestaffelt + Titel aus Maske; Schritte gestaffelt
+             (data-ib-stagger), Bild mit Parallax im Rahmen, Nummer «ploppt»
+             (data-ib-reveal="scale"); Button blendet von unten ein.
+   Benötigt: tag.css, sektionskopf.css, button.css, icon-button.css
+   ========================================================================== */
+.ib-s-schritte { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
+.ib-s-schritte > .ib-kopf { width: 100%; }
+
+.ib-s-schritte__liste {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-l);
+  width: 100%; margin: 0; padding: 0; list-style: none;
+}
+.ib-s-schritte__schritt { display: flex; align-items: center; gap: var(--ib-abstand-m); }
+
+.ib-s-schritte__bild { flex: none; width: 104px; height: 104px; }
+.ib-s-schritte__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-xs); }
+.ib-s-schritte__titel { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); }
+.ib-s-schritte__beschreibung { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+
+/* Schritt-Nummer (Figma-Atom «Schritt-Nummer» 257:992, Ton Primär)
+   Mobile Grösse S = 32 px, Desktop Grösse M = 44 px; Ziffer 20/28 bold. */
+.ib-s-schritte__nummer {
+  position: absolute; z-index: 1; left: var(--ib-abstand-xs); top: var(--ib-abstand-xs);
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: var(--ib-radius-voll); background: var(--ib-gruen-hell); color: var(--ib-gruen-dunkel);
+  font-size: 1.25rem; line-height: 1.75rem; font-weight: var(--ib-bold);
+}
+
+@media (min-width: 1024px) {
+  .ib-s-schritte__liste { flex-direction: row; align-items: flex-start; gap: var(--ib-abstand-xl); }
+  .ib-s-schritte__schritt { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: stretch; gap: var(--ib-abstand-l); }
+  .ib-s-schritte__bild { width: 100%; height: auto; aspect-ratio: 294 / 240; }
+  .ib-s-schritte__titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); }
+  .ib-s-schritte__beschreibung { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+  .ib-s-schritte__nummer { left: var(--ib-abstand-m); top: var(--ib-abstand-m); width: 44px; height: 44px; }
+}

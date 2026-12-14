@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Sektion «Zwei Spalten – Text mit Button»
+   Figma: Desktop 278:8848 · Mobile 278:8878 · Wide 294:9898
+   Aufbau: Sektionskopf zentriert (Tag «Feedback & Spenden», H2) → zwei gleich
+           breite Blöcke (Desktop nebeneinander, Abstand 16 · Mobile untereinander, 12):
+           1. Feedback – Fläche gruen-dunkel, Tag invers, Titel gruen-hell, Text creme, Button
+           2. Spenden  – Foto mit Verlauf (transparent 42 % → schwarz 85 %), Tag invers,
+              Titel weiss, Text creme, Spendenkonto (Klein Bold), Button; min. 500 / Mobile 460 hoch.
+           Inhalt unten ausgerichtet, Innenabstand 48 (Mobile 32 / 24). Fläche creme-warm.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Feedback von links, Spenden von rechts
+             (Mobile beide von unten), Foto mit Parallax im Rahmen.
+   Benötigt: sektionskopf, tag, button (+ icon-button)
+   ========================================================================== */
+.ib-s-zweisp__inhalt { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-zweisp__spalten { display: grid; gap: var(--ib-abstand-s); }
+
+.ib-s-zweisp__block {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  gap: var(--ib-abstand-l);
+  padding: var(--ib-abstand-2xl) var(--ib-abstand-xl);
+  border-radius: var(--ib-radius-l); color: var(--ib-creme);
+}
+.ib-s-zweisp__block--feedback { background: var(--ib-gruen-dunkel); }
+.ib-s-zweisp__block--feedback .ib-s-zweisp__titel { color: var(--ib-gruen-hell); }
+
+.ib-s-zweisp__block--bild { gap: var(--ib-abstand-m); min-height: 460px; border-radius: var(--ib-radius-bild); background: var(--ib-grau); }
+.ib-s-zweisp__block--bild .ib-s-zweisp__titel { color: var(--ib-weiss); }
+.ib-s-zweisp__foto { position: absolute; inset: 0; z-index: -1; border-radius: 0; }
+.ib-s-zweisp__foto::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 42%, rgb(0 0 0 / 0.85) 100%);
+}
+
+/* Titel: Mobile in H2-Grösse (Figma 32/36), ab Desktop H3 (28/32) */
+.ib-s-zweisp__titel { font-size: var(--ib-h2); line-height: var(--ib-h2-lh); font-weight: var(--ib-bold); letter-spacing: -0.5px; }
+
+@media (min-width: 1024px) {
+  .ib-s-zweisp__spalten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ib-abstand-m); }
+  .ib-s-zweisp__block { padding: var(--ib-abstand-4xl); }
+  .ib-s-zweisp__block--bild { min-height: 500px; }
+  .ib-s-zweisp__titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); letter-spacing: 0; }
+}

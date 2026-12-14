@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karten – Reihe – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/karte/karte.css">
+<link rel="stylesheet" href="karten-reihe.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Karten – Reihe" data-demo-gruppe="Sektionen" data-figma="276:7118" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/karte/karte.css karten-reihe.css" data-js="" data-php="karten-reihe.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-kartenreihe" data-flaeche="creme-warm">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Für Angehörige</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Sie sind Teil unseres Alltags.</h2>
+    <p class="ib-body ib-kopf__text" data-ib-item>Angehörige sind uns herzlich willkommen – als Besuch, als Gesprächspartner und als wichtige Stütze für ihre Liebsten.</p>
+  </header>
+  <div class="ib-s-kartenreihe__karten" data-ib-stagger>
+    <a class="ib-karte ib-karte--text" href="#" data-ib-hover data-ib-item>
+      <h3 class="ib-karte__titel">Gespräch &amp; Beratung</h3>
+      <p class="ib-karte__text">Wir nehmen uns Zeit für Ihre Fragen – vor dem Eintritt und während des ganzen Aufenthalts.</p>
+      <span class="ib-karte__link">Gespräch vereinbaren <span data-ib-hover-pfeil>→</span></span>
+    </a>
+    <a class="ib-karte ib-karte--text" href="#" data-ib-hover data-ib-item>
+      <h3 class="ib-karte__titel">Besuchen &amp; Mitwirken</h3>
+      <p class="ib-karte__text">Essen Sie mit, begleiten Sie Ausflüge oder feiern Sie Feste gemeinsam mit uns.</p>
+      <span class="ib-karte__link">Mehr erfahren <span data-ib-hover-pfeil>→</span></span>
+    </a>
+    <a class="ib-karte ib-karte--text" href="#" data-ib-hover data-ib-item>
+      <h3 class="ib-karte__titel">Begleitung am Lebensende</h3>
+      <p class="ib-karte__text">Im Sterbeprozess begleiten wir Bewohnende und ihre Angehörigen mit allem, was es braucht.</p>
+      <span class="ib-karte__link">Mehr erfahren <span data-ib-hover-pfeil>→</span></span>
+    </a>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Karten – Reihe</h3>
+<p>Sektionskopf + drei Karten nebeneinander (mobil untereinander, Abstand 12). Die Karte ist die Komponente «Karte» – Typ pro Karte wählbar
+(<code>text</code>, <code>bild</code>, <code>zitat</code> …); im Figma-Beispiel Typ Text mit Link. Args: <code>tag</code>, <code>titel</code>, <code>text</code>, <code>karten[]</code> (= Args der Karte).</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag/Text gestaffelt y 48 → 0, Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>900 ms, versetzt 100 ms / 1.1 s, versetzt 120 ms</td><td>power3.out / power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten erscheinen nacheinander y 48 → 0 (Mobile: einzeln per Batch, y 32)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover (nur verlinkte Karten)</td><td>Karte y −6, Pfeil x 6 (Rückweg 1.4× schneller)</td><td>450 ms</td><td>power3.out / back.out(3)</td></tr></table>
+<p><code>prefers-reduced-motion</code> bzw. <code>?reduced=1</code>: alles sofort sichtbar, kein Parallax; Tabs wechseln ohne Animation.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

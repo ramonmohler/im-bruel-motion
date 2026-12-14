@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Icons 1:1 aus Figma «02 · Icons» (16 × 16). Farbe: currentColor. -->
+  <symbol id="pfeil-rechts" viewBox="0 0 16 16" fill="none"><path d="M2 8H14M9 13L14 8L9 3" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="pfeil-links" viewBox="0 0 16 16" fill="none"><path d="M14 8L2 8M7 3L2 8L7 13" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="pfeil-runter" viewBox="0 0 16 16" fill="none"><path d="M8 2V14M3 9L8 14L13 9" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="plus" viewBox="0 0 16 16" fill="none"><path d="M1 8H15M8 1V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="minus" viewBox="0 0 16 16" fill="none"><path d="M1 8H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="mail" viewBox="0 0 16 16" fill="none"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="3.25" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 3.5L8 8.5L14.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="telefon" viewBox="0 0 18 18" fill="none"><path d="M2.58 0.75H6.24L8.06 5.32L5.78 6.69C6.78 8.8 8.7 10.72 10.81 11.72L12.18 9.44L16.75 11.26V14.92C16.75 15.93 15.93 16.75 14.92 16.75C7.61 16.29 1.21 9.89 0.75 2.58C0.75 1.57 1.57 0.75 2.58 0.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="haken" viewBox="0 0 24 24" fill="none"><path d="M6 12.5L10 16.5L18 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></symbol>
+</svg>

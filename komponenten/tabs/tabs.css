@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Tabs – Figma «Tab» (257:972), Aktiv = Creme-Pille in weisser Leiste.
+   Die aktive Pille ist ein eigener Indikator, der mit GSAP gleitet.
+   ========================================================================== */
+.ib-tabs__liste {
+  position: relative; display: inline-flex; gap: var(--ib-abstand-xs);
+  padding: var(--ib-abstand-xs); border-radius: var(--ib-radius-voll);
+  background: var(--ib-weiss); max-width: 100%; overflow-x: auto; scrollbar-width: none;
+}
+.ib-tabs__liste::-webkit-scrollbar { display: none; }
+.ib-tabs__tab {
+  position: relative; z-index: 1; flex: none;
+  min-height: 36px; padding: 0 var(--ib-abstand-m);
+  border: 0; border-radius: var(--ib-radius-voll); background: transparent; color: var(--ib-gruen-dunkel);
+  font-size: var(--ib-label); line-height: var(--ib-label-lh); font-weight: var(--ib-bold); letter-spacing: 0.2px;
+}
+.ib-tabs__indikator {
+  position: absolute; left: 0; top: var(--ib-abstand-xs); bottom: var(--ib-abstand-xs); width: 0;
+  border-radius: var(--ib-radius-voll); background: var(--ib-creme);
+}
+/* Ohne JS: aktiver Tab bekommt die Pille selbst */
+.ib-ohne-gsap .ib-tabs__tab[aria-selected="true"] { background: var(--ib-creme); }

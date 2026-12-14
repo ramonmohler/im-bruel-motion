@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Footer" data-demo-gruppe="Organismen" data-figma="265:3174" data-tiefe="../../" data-css="footer.css" data-js="" data-php="footer.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<footer class="ib-footer">
+  <a class="ib-footer__logo" href="#" aria-label="Startseite" data-ib-reveal="fade"><img src="../../shared/img/logo-hell.svg" alt=""></a>
+  <div class="ib-footer__inhalt">
+    <p class="ib-lead" data-ib-reveal>Ein Zuhause seit Generationen.</p>
+    <div class="ib-footer__spalten" data-ib-stagger>
+      <div class="ib-footer__spalte" data-ib-item><h2 class="ib-overline">Adresse</h2><p>Alterszentrum «Im Brüel»<br>Pfeffingerstrasse 10<br>4147 Aesch</p></div>
+      <div class="ib-footer__spalte" data-ib-item><h2 class="ib-overline">Sekretariat</h2><p>Mo–Mi 08.30–12.00, 14.00–16.30<br>Do 08.30–12.00<br>Fr 08.30–12.00, 14.00–16.00</p></div>
+      <div class="ib-footer__spalte" data-ib-item><h2 class="ib-overline">Kontakt</h2><p><a href="tel:+41617563344">061 756 33 44</a><br><a href="mailto:sekretariat@az-imbruel.ch">sekretariat@az-imbruel.ch</a><br><a href="#">Facebook</a> · <a href="#">Instagram</a> · <a href="#">TikTok</a></p></div>
+    </div>
+  </div>
+</footer>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll</td><td>Logo blendet ein, Lead y 48 → 0, Spalten gestaffelt</td><td>1 s / 900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover Link</td><td>Unterstrich wächst von links</td><td>300 ms</td><td>ease-out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

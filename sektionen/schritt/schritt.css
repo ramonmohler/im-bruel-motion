@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Sektion «Schritt» (Component Set, Prop «Bild»: Links | Rechts, «Button anzeigen»)
+   Figma: Desktop 283:10348 · Mobile 276:9489 · Wide 294:9774
+   Aufbau: Bild (Desktop 560 × 480, Mobile volle Breite × 280) + Text:
+           Schritt-Nummer (Atom 257:992, Ton Akzent: Desktop XL 64 px / Mobile L 52 px)
+           + Tag «Schritt 1 von 4», H2, Body, Aufzählung (Punkt 10 px), Button.
+           Desktop: Bild und Text nebeneinander, Abstand 80 px; «--rechts» = Bild rechts.
+           Mobile: Bild oben, Text darunter (Abstand 32 px).
+           Hintergrund in Figma: Bild links = creme-warm, Bild rechts = creme.
+   Bewegung: Bild gleitet von seiner Seite herein (data-ib-reveal="links|rechts")
+             + Parallax im Rahmen; Nummer ploppt (scale), Titel aus der Maske,
+             Text/Aufzählung/Button gestaffelt von unten.
+   Benötigt: tag.css, aufzaehlung.css, button.css, icon-button.css
+   ========================================================================== */
+.ib-s-schritt__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); }
+.ib-s-schritt__bild { width: 100%; height: 280px; }
+.ib-s-schritt__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-l); min-width: 0; }
+.ib-s-schritt__kopf { display: flex; align-items: center; gap: var(--ib-abstand-m); }
+
+/* Schritt-Nummer, Ton Akzent (Mobile L = 52 px, Ziffer 24/28) */
+.ib-s-schritt__nummer {
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px;
+  border-radius: var(--ib-radius-voll); background: var(--ib-gruen-hell); color: var(--ib-gruen-dunkel);
+  font-size: 1.5rem; line-height: 1.75rem; font-weight: var(--ib-bold);
+}
+
+/* Aufzählung: Komponente .ib-liste, Punkt hier 10 px und mittig (Figma «Ellipse» 10 px) */
+.ib-s-schritt .ib-liste > li { align-items: center; }
+.ib-s-schritt .ib-liste > li::before { width: 10px; height: 10px; margin-top: 0; }
+
+@media (min-width: 1024px) {
+  .ib-s-schritt__inhalt { flex-direction: row; align-items: center; gap: var(--ib-abstand-6xl); }
+  .ib-s-schritt__bild { flex: 0 0 44.9%; height: auto; aspect-ratio: 560 / 480; }
+  .ib-s-schritt__text { flex: 1 1 0; }
+  .ib-s-schritt--rechts .ib-s-schritt__bild { order: 2; }
+  .ib-s-schritt__nummer { width: 64px; height: 64px; font-size: 1.75rem; line-height: 1.75rem; }
+}

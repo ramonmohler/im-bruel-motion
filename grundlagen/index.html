@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grundlagen – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../shared/css/tokens.css">
+<link rel="stylesheet" href="../shared/css/base.css">
+<link rel="stylesheet" href="../shared/css/demo.css">
+<script src="../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Grundlagen" data-demo-gruppe="Tokens" data-figma="242:828" data-tiefe="../" data-css="../shared/css/tokens.css ../shared/css/base.css" data-js="../shared/js/ib-motion.js" data-php="">
+<main class="demo-buehne">
+<!-- demo:start -->
+<style>
+  .gl-farben { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+  .gl-farbe { display:flex; flex-direction:column; gap:4px; }
+  .gl-farbe span { height:88px; border-radius:var(--ib-radius-m); border:1px solid var(--ib-gruen-dunkel-12); }
+  .gl-farbe small, .gl-typo small { color:var(--ib-gruen-dunkel-75); font-size:13px; }
+  .gl-typo { display:flex; flex-direction:column; gap:4px; padding-bottom:16px; border-bottom:1px solid var(--ib-gruen-dunkel-12); }
+  .gl-tabelle { border-collapse:collapse; width:100%; max-width:900px; }
+  .gl-tabelle td, .gl-tabelle th { text-align:left; padding:10px 12px; border-bottom:1px solid var(--ib-gruen-dunkel-12); vertical-align:top; }
+</style>
+<h1 class="ib-h2" data-ib-split="sofort">Grundlagen</h1>
+<p class="ib-body" style="max-width:var(--ib-text-max)">Alle Werte stammen aus den Figma-Variablen und liegen in <code>shared/css/tokens.css</code>. Schrift- und Abstandsgrössen wechseln automatisch bei 1024 px (Desktop) und 1920 px (Wide) – Fenster ziehen zum Testen.</p>
+<p class="demo-buehne__titel">Farben</p>
+<div class="gl-farben" data-ib-stagger>
+<div class="gl-farbe" data-ib-item><span style="background:var(--ib-gruen-dunkel)"></span><strong>gruen-dunkel</strong><small>#1A5048 · Text, dunkle Flächen</small></div>
+<div class="gl-farbe" data-ib-item><span style="background:var(--ib-gruen-hell)"></span><strong>gruen-hell</strong><small>#50D68D · Primär-Button, Akzente auf Dunkel</small></div>
+<div class="gl-farbe" data-ib-item><span style="background:var(--ib-creme)"></span><strong>creme</strong><small>#FEF8F6 · Seite, Sektion Standard</small></div>
+<div class="gl-farbe" data-ib-item><span style="background:var(--ib-creme-warm)"></span><strong>creme-warm</strong><small>#FEF0EB · Sektion abgesetzt</small></div>
+<div class="gl-farbe" data-ib-item><span style="background:var(--ib-weiss)"></span><strong>weiss</strong><small>#FFFFFF · Karten, Felder</small></div>
+<div class="gl-farbe" data-ib-item><span style="background:var(--ib-koralle)"></span><strong>koralle</strong><small>#F57751 · Akzent-Button, Fehler, Spenden</small></div>
+<div class="gl-farbe" data-ib-item><span style="background:var(--ib-orange)"></span><strong>orange</strong><small>#FDB557 · Tag Highlight</small></div>
+<div class="gl-farbe" data-ib-item><span style="background:var(--ib-grau)"></span><strong>grau</strong><small>#DCDFDC · nur Bild-Platzhalter</small></div>
+</div>
+<p class="demo-buehne__titel">Textstile</p>
+<div class="ib-stack ib-stack--element" data-ib-stagger>
+<div class="gl-typo" data-ib-item><small>.ib-display</small><span class="ib-display">Display – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-h2</small><span class="ib-h2">H2 – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-h3</small><span class="ib-h3">H3 – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-h4</small><span class="ib-h4">H4 – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-lead</small><span class="ib-lead">Lead – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-body</small><span class="ib-body">Body – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-klein</small><span class="ib-klein">Klein – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-label</small><span class="ib-label">Label – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-overline</small><span class="ib-overline">Overline – Ein Zuhause seit Generationen</span></div>
+<div class="gl-typo" data-ib-item><small>.ib-kennzahl</small><span class="ib-kennzahl">Kennzahl 160 – Ein Zuhause seit Generationen</span></div>
+</div>
+<p class="demo-buehne__titel">Bewegung</p>
+<table class="gl-tabelle" data-ib-reveal><tr><th>Token</th><th>Wert</th><th>Einsatz</th></tr><tr><td><code>--ib-dur-press</code></td><td>100 ms</td><td>Gedrückt</td></tr><tr><td><code>--ib-dur-hover</code></td><td>200 ms</td><td>Hover (Pfeil, Icon)</td></tr><tr><td><code>--ib-dur-ui</code></td><td>300 ms</td><td>Zustandswechsel</td></tr><tr><td><code>--ib-dur-move</code></td><td>450 ms</td><td>Bewegung (Akkordeon, Tabs, Karten-Hover)</td></tr><tr><td><code>IB.dur.reveal</code></td><td>900 ms</td><td>Scroll-Einblenden, gestaffelt 100 ms</td></tr><tr><td><code>IB.dur.hero</code></td><td>1.1 s</td><td>Titelzeilen aus der Maske, gestaffelt 120 ms</td></tr><tr><td><code>--ib-ease-out</code></td><td>power3.out</td><td>Standard für alles, was erscheint</td></tr><tr><td><code>--ib-ease-back</code></td><td>back.out</td><td>Icons, Datum, Radio-Punkt</td></tr><tr><td><code>Reveal-Distanz</code></td><td>48 px / 28 px</td><td>Desktop / Mobile, Start bei 88 % Viewport</td></tr></table>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Grundlagen</h3><p>Tokens als CSS-Variablen. Schrift: Calluna Sans (Adobe Fonts) – im Theme das Kit einbinden, sonst Fallback Alegreya Sans.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karten-Raster mit Tabs und Detail – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/tabs/tabs.css">
+<link rel="stylesheet" href="../../komponenten/karte/karte.css">
+<link rel="stylesheet" href="karten-raster-tabs-detail.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Karten-Raster mit Tabs und Detail" data-demo-gruppe="Sektionen" data-figma="278:11234" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tabs/tabs.css ../../komponenten/karte/karte.css karten-raster-tabs-detail.css" data-js="" data-php="karten-raster-tabs-detail.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-zimmer" data-flaeche="creme-warm">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Ihr Zimmer</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Hell, ruhig und<br class="ib-s-zimmer__umbruch"> ganz Ihres.</h2>
+  </header>
+  <div class="ib-stack ib-stack--block" data-ib-tabs>
+    <div class="ib-tabs__liste" role="tablist" aria-label="Ihr Zimmer" data-ib-reveal>
+      <span class="ib-tabs__indikator" data-ib-tab-indikator aria-hidden="true"></span>
+      <button class="ib-tabs__tab" type="button" role="tab" id="zimmer-t0" aria-controls="zimmer-p0" aria-selected="true">Haupthaus</button>
+      <button class="ib-tabs__tab" type="button" role="tab" id="zimmer-t1" aria-controls="zimmer-p1" aria-selected="false" tabindex="-1">Villa Theresa</button>
+    </div>
+    <div class="ib-s-zimmer__raster" role="tabpanel" id="zimmer-p0" aria-labelledby="zimmer-t0" data-ib-stagger>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Grosser Balkon</h3>
+        <p class="ib-karte__text">Die meisten Zimmer haben einen eigenen Balkon mit Blick ins Grüne.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Barrierefrei</h3>
+        <p class="ib-karte__text">Breite Türen, eigenes Bad und Notruf – sicher und selbstständig wohnen.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Eigene Möbel</h3>
+        <p class="ib-karte__text">Bringen Sie Ihren Lieblingssessel, Bilder und Erinnerungsstücke mit.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Reinigung &amp; Wäsche</h3>
+        <p class="ib-karte__text">Wir kümmern uns um Zimmerreinigung und Wäsche – im Tarif inbegriffen.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Frische Küche</h3>
+        <p class="ib-karte__text">Drei Mahlzeiten täglich, saisonal und regional aus unserer Küche.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Mitten in Aesch</h3>
+        <p class="ib-karte__text">Schnell im Ortskern oder in der Natur. Bus 65 direkt vor dem Haus.</p>
+      </div>
+    </div>
+    <div class="ib-s-zimmer__raster" role="tabpanel" id="zimmer-p1" aria-labelledby="zimmer-t1" data-ib-stagger hidden>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 1]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 2]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 3]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 4]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 5]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 6]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+    </div>
+  </div>
+  <p class="ib-s-zimmer__detail" data-ib-reveal>Ausstattungsdetails pro Zimmerkategorie bitte durch «Im Brüel» bestätigen lassen.</p>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Karten-Raster mit Tabs und Detail</h3>
+<p>Sektionskopf, Tabs (Grün-hell-Leiste), Raster aus Merkmal-Karten (Komponente «Karte» Typ Merkmal, Creme auf Creme-warm) und eine
+Detailzeile darunter. Desktop 3 Spalten, mobil 1 Spalte (Abstand 12). Inhalt Tab «Villa Theresa» ist in Figma nicht gestaltet → Platzhalter.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag/Text gestaffelt y 48 → 0, Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>900 ms, versetzt 100 ms / 1.1 s, versetzt 120 ms</td><td>power3.out / power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Tabs und Detailzeile von unten (y 48 → 0)</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten erscheinen nacheinander y 48 → 0 (Mobile: einzeln per Batch, y 32)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Klick / Pfeiltaste</td><td>Creme-Pille gleitet zum Tab (x + Breite)</td><td>450 ms</td><td>power3.inOut</td></tr><tr><td></td><td>alte Karten: y −12, ausblenden</td><td>250 ms, versetzt 40 ms</td><td>power2.in</td></tr><tr><td></td><td>neue Karten: y 24 → 0, einblenden</td><td>600 ms, versetzt 80 ms</td><td>power3.out</td></tr></table>
+<p><code>prefers-reduced-motion</code> bzw. <code>?reduced=1</code>: alles sofort sichtbar, kein Parallax; Tabs wechseln ohne Animation.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

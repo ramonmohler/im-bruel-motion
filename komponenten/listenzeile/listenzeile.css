@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Listenzeile – Figma «Listenzeile» (258:859)
+   Typ: Download | Link | Preis · Fläche: Seite (creme) | Abgesetzt (creme-warm) | Ohne
+   Hover: Icon-Pfeil rückt (Download nach unten, Link nach rechts). Keine Schatten.
+   ========================================================================== */
+.ib-listenzeilen { display: flex; flex-direction: column; gap: var(--ib-abstand-xs); padding: 0; margin: 0; list-style: none; }
+.ib-zeile {
+  display: flex; align-items: center; gap: var(--ib-abstand-m);
+  padding: var(--ib-abstand-m) var(--ib-abstand-l);
+  border: 1px solid var(--ib-gruen-dunkel-12); border-radius: var(--ib-radius-s);
+  background: var(--ib-creme); color: var(--ib-gruen-dunkel); text-decoration: none;
+}
+.ib-zeile--abgesetzt { background: var(--ib-creme-warm); }
+.ib-zeile--ohne { border: 0; border-radius: 0; background: none; padding-inline: 0; border-bottom: 1px solid var(--ib-gruen-dunkel-12); }
+.ib-zeile__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-3xs); }
+.ib-zeile__titel { font-weight: var(--ib-bold); }
+.ib-zeile__beschreibung { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel-75); }
+.ib-zeile__aktion { display: flex; align-items: center; gap: var(--ib-abstand-s); flex: none; }
+.ib-zeile__betrag { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); flex: none; }
+.ib-zeile .ib-iconbtn .ib-icon { transition: transform var(--ib-dur-hover) var(--ib-ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  a.ib-zeile:hover .ib-iconbtn .ib-icon { transform: translateX(3px); }
+  a.ib-zeile--download:hover .ib-iconbtn .ib-icon { transform: translateY(3px); }
+}
+a.ib-zeile:active { transform: scale(0.99); }

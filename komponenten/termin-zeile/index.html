@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termin-Zeile – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../tag/tag.css">
+<link rel="stylesheet" href="../button/button.css">
+<link rel="stylesheet" href="termin-zeile.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Termin-Zeile" data-demo-gruppe="Moleküle" data-figma="299:10383" data-tiefe="../../" data-css="../tag/tag.css ../button/button.css termin-zeile.css" data-js="" data-php="termin-zeile.php">
+<main class="demo-buehne">
+<!-- demo:start -->
+<div style="background:var(--ib-creme-warm);padding:32px;border-radius:24px"><ul class="ib-termine" role="list" data-ib-stagger>
+  <li class="ib-termin" data-ib-item>
+    <div class="ib-termin__datum" aria-hidden="true"><span class="ib-kennzahl ib-termin__tag">[TT]</span><span class="ib-label ib-termin__monat">[MON]</span></div>
+    <div class="ib-termin__inhalt"><span class="ib-tag">Restaurant</span><h3 class="ib-h4">Candle-Light-Dinner für Bewohnende und Angehörige</h3><p class="ib-termin__meta">[Zeit] · Restaurant</p></div>
+    <a class="ib-btn ib-btn--sekundaer ib-btn--klein" href="#">Details</a>
+  </li>
+  <li class="ib-termin" data-ib-item>
+    <div class="ib-termin__datum" aria-hidden="true"><span class="ib-kennzahl ib-termin__tag">[TT]</span><span class="ib-label ib-termin__monat">[MON]</span></div>
+    <div class="ib-termin__inhalt"><span class="ib-tag">Ausflug</span><h3 class="ib-h4">Geburtstagsausflug</h3><p class="ib-termin__meta">[Zeit] · [Treffpunkt]</p></div>
+    <a class="ib-btn ib-btn--sekundaer ib-btn--klein" href="#">Details</a>
+  </li>
+  <li class="ib-termin" data-ib-item>
+    <div class="ib-termin__datum" aria-hidden="true"><span class="ib-kennzahl ib-termin__tag">[TT]</span><span class="ib-label ib-termin__monat">[MON]</span></div>
+    <div class="ib-termin__inhalt"><span class="ib-tag">Gedenken</span><h3 class="ib-h4">Gedenkfeier für die Bewohnenden</h3><p class="ib-termin__meta">[Zeit] · [Ort]</p></div>
+    <a class="ib-btn ib-btn--sekundaer ib-btn--klein" href="#">Details</a>
+  </li>
+</ul></div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll</td><td>Zeilen erscheinen nacheinander</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover</td><td>Datum-Box kippt −4°, scale 1.04</td><td>450 ms</td><td>back.out</td></tr></table><p>Mobile: Button ausgeblendet, ganze Zeile verlinken.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

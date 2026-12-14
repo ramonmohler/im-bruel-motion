@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Sektion «Bildreihe»
+   Figma: Desktop 278:9049 · Mobile 278:9068 · Wide 294:9926
+   Aufbau: Sektionskopf (Tag + langer H2, zentriert) · Reihe aus fünf Bildern,
+           symmetrisch gestaffelt (klein – mittel – gross – mittel – klein, vertikal zentriert)
+           · Button Primär «Mehr über uns».
+     Desktop: Bilder 160×180 · 200×220 · 260×300, Abstand 16, Sektion-Abstand 40.
+     Mobile:  nur die drei mittleren: 80×120 · 150×200 · 80×120, Abstand 12;
+              die äusseren Bilder (--klein) sind ausgeblendet.
+   Bewegung: Kopf gestaffelt + Titel aus Maske; Bildreihe fächert von der Mitte auf
+             (data-ib-faecher: y 60, scale .85, Drehung ±4° je Position, versetzt 80 ms);
+             Bilder mit Parallax im Rahmen; Button von unten.
+   Benötigt: button.css, tag.css, sektionskopf.css
+   ========================================================================== */
+.ib-s-bildreihe { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
+.ib-s-bildreihe > .ib-kopf { align-self: stretch; }
+
+.ib-s-bildreihe__reihe { display: flex; align-items: center; justify-content: center; gap: var(--ib-abstand-s); }
+.ib-s-bildreihe__bild { flex: none; }
+.ib-s-bildreihe__bild--klein { display: none; }
+.ib-s-bildreihe__bild--mittel { width: 80px; height: 120px; }
+.ib-s-bildreihe__bild--gross { width: 150px; height: 200px; }
+
+@media (min-width: 1024px) {
+  .ib-s-bildreihe { gap: var(--ib-abstand-3xl); }
+  .ib-s-bildreihe__reihe { gap: var(--ib-abstand-m); }
+  .ib-s-bildreihe__bild--klein { display: block; width: 160px; height: 180px; }
+  .ib-s-bildreihe__bild--mittel { width: 200px; height: 220px; }
+  .ib-s-bildreihe__bild--gross { width: 260px; height: 300px; }
+}

@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Sektion «Einstiegskarten»
+   Figma: Desktop 278:9126 · Mobile 278:9141 · Wide 294:9935
+   Aufbau: Tag + Frage als H2 (zentriert), darunter drei klickbare Karten
+           (Basis: Karte Typ Text, .ib-karte--text).
+     Desktop: drei Karten nebeneinander, Titel + Text oben, «Mehr erfahren →» unten.
+     Mobile:  Karten untereinander, nur Titel + Pfeil-Icon (20 px) in einer Zeile,
+              Padding 24, Text und Link-Label ausgeblendet.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Karten gestaffelt (data-ib-stagger),
+             Hover: Karte hebt sich, Pfeil rückt (data-ib-hover).
+   Benötigt: karte.css, tag.css, sektionskopf.css
+   ========================================================================== */
+.ib-s-einstieg { display: flex; flex-direction: column; gap: var(--ib-abstand-m); }
+
+.ib-s-einstieg__karten { display: grid; gap: var(--ib-abstand-m); }
+
+.ib-s-einstieg__karte.ib-karte--text { flex-direction: row; align-items: center; gap: var(--ib-abstand-s); padding: var(--ib-abstand-xl); }
+.ib-s-einstieg__inhalt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
+.ib-s-einstieg__karte .ib-karte__text,
+.ib-s-einstieg__link-text { display: none; }
+.ib-s-einstieg__karte .ib-karte__link { margin-top: 0; color: var(--ib-creme); }
+.ib-s-einstieg__karte .ib-karte__link .ib-icon { width: 20px; height: 20px; }
+
+@media (min-width: 1024px) {
+  .ib-s-einstieg { gap: var(--ib-abstand-3xl); }
+  .ib-s-einstieg .ib-kopf { gap: var(--ib-abstand-3xl); }
+  .ib-s-einstieg__karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-abstand-xl); }
+  .ib-s-einstieg__karte.ib-karte--text { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--ib-abstand-3xl); padding: var(--ib-abstand-4xl); }
+  .ib-s-einstieg__inhalt { flex: none; width: 100%; }
+  .ib-s-einstieg__karte .ib-karte__text,
+  .ib-s-einstieg__link-text { display: block; }
+  .ib-s-einstieg__karte .ib-karte__link .ib-icon { width: 16px; height: 16px; }
+}

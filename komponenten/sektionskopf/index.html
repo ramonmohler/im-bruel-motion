@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sektionskopf – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../tag/tag.css">
+<link rel="stylesheet" href="sektionskopf.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Sektionskopf" data-demo-gruppe="Moleküle" data-figma="273:4711" data-tiefe="../../" data-css="../tag/tag.css sektionskopf.css" data-js="" data-php="sektionskopf.php">
+<main>
+<!-- demo:start -->
+<section class="ib-sektion">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <ol class="ib-kopf__breadcrumb" data-ib-item><li><a href="#">Zuhause</a></li><li>News &amp; Agenda</li></ol>
+    <h1 class="ib-display ib-kopf__titel" data-ib-split="sofort">News &amp; Agenda</h1>
+    <p class="ib-body ib-kopf__text" data-ib-item>Was gerade läuft im Brüel: Berichte aus dem Alltag, Anlässe und Neuigkeiten aus dem Haus.</p>
+  </header>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion" data-flaeche="creme-warm">
+  <header class="ib-kopf" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Unsere Haltung</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Würde, Nähe und ein offenes Haus</h2>
+    <p class="ib-body ib-kopf__text" data-ib-item>Kurzer Einleitungstext der Sektion.</p>
+  </header>
+</section>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Sektionskopf</h3><p>Typ Seitentitel: <code>h1.ib-display</code> + Breadcrumb, Typ Sektion: <code>h2.ib-h2</code> + Tag. Ausrichtung: <code>.ib-kopf--zentriert</code>.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Laden (Seitentitel)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split="sofort"</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (Sektion)</td><td>Titelzeilen aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll</td><td>Tag, Breadcrumb, Text: y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr></table><p>SplitText (GSAP 3.13, kostenlos) teilt nach Zeilen und baut die Maske selbst (<code>mask: "lines"</code>), auch nach Resize.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

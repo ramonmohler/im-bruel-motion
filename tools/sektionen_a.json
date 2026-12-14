@@ -1,0 +1,9 @@
+[
+  {"slug": "hero-text-karte", "titel": "Hero – Text links, Karte rechts", "beschreibung": "Vollflächiges Bild mit Display-Titel und Button links unten, Info-Karte «3 Zimmer frei» rechts unten.", "bewegung": "Intro: Bild scale 1.18 → 1 (2.2 s), Titelzeilen aus Maske, Button/Karte blenden ein; Wegscrollen: Parallax, Inhalt blendet aus"},
+  {"slug": "seiteneinstieg", "titel": "Seiteneinstieg", "beschreibung": "Seitentitel mit Lead, darunter Bild mit Kennzahlen-Box oder Bild mit Info-Karte.", "bewegung": "Titel sofort aus Maske, Lead-Reveal, Bild scale-in + Parallax, Zahlen zählen hoch"},
+  {"slug": "bild-text-rechts", "titel": "Bild und Text – Bild rechts", "beschreibung": "Text mit Tag, Titel, Aufzählung und Button links, Bild rechts.", "bewegung": "Bild von rechts + Parallax, Titelzeilen aus Maske, Textspalte gestaffelt"},
+  {"slug": "bild-text-links", "titel": "Bild und Text – Bild links", "beschreibung": "Bild links, Text mit Tag, Titel, Aufzählung und Button rechts.", "bewegung": "Bild von links + Parallax, Titelzeilen aus Maske, Textspalte gestaffelt"},
+  {"slug": "bild-text-telefon", "titel": "Bild und Text – Bild links mit Telefon", "beschreibung": "Dunkle Sektion: Bild links, Text rechts mit hervorgehobener Telefonnummer und Button.", "bewegung": "Bild von links + Parallax, Titelzeilen aus Maske, Textspalte gestaffelt, Nummer-Hover"},
+  {"slug": "bild-mit-karte", "titel": "Bild mit Karte", "beschreibung": "Grosses Bild mit überlagerter Karte (Tag, Titel, Text, Punkte, Button), Karte links oder rechts.", "bewegung": "Parallax im Bild, Karte gleitet von ihrer Seite ein, Inhalt gestaffelt"},
+  {"slug": "bild-mit-karte-kompakt", "titel": "Bild mit Karte – kompakt", "beschreibung": "Bild mit schmaler Karte links: Titel, Punkte mit Trennlinien und Button.", "bewegung": "Parallax im Bild, Karte von links, Titelzeilen aus Maske, Punkte gestaffelt"}
+]

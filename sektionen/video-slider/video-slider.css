@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Sektion «Video-Slider»
+   Figma: Desktop 276:9132 · Mobile 276:9193 · Wide 294:10113
+   Aufbau: Sektionskopf zentriert (Tag «Team-Videos», H2) → Slider, 1 Video
+           sichtbar (Desktop/Wide volle Inhaltsbreite × 600, Mobile 342 × 440,
+           Radius 24) mit Video-Still, runder Play-Button (72 / Mobile 60) in der
+           Mitte und Bildunterschrift-Box unten links (creme, Radius 16,
+           «Video 1 von 5» + H3) → Steuerung: Zurück, Punkte, Weiter.
+           Fläche creme-warm.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Slider scale-in (data-ib-reveal="scale"),
+             Video-Still mit Parallax im Rahmen, Steuerung blendet ein.
+             Slider = data-ib-slider (natives Scroll-Snap, ohne GSAP lauffähig).
+             Play-Button: Hover scale 1.08 (back.out), Gedrückt 0.94.
+   Benötigt: sektionskopf, tag, icon-button
+   ========================================================================== */
+.ib-s-video__inhalt { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
+.ib-s-video__inhalt > .ib-kopf { align-self: stretch; }
+.ib-s-video__slider { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
+
+/* Viewport: Scroll-Snap, Scrollbalken ausgeblendet */
+.ib-s-video__viewport {
+  display: flex; gap: var(--ib-abstand-m); width: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; border-radius: var(--ib-radius-l);
+}
+.ib-s-video__viewport::-webkit-scrollbar { display: none; }
+.ib-s-video__viewport:focus-visible { outline-offset: 4px; }
+
+.ib-s-video__slide {
+  position: relative; flex: 0 0 100%; height: 440px;
+  scroll-snap-align: start; border-radius: var(--ib-radius-l); overflow: hidden;
+}
+.ib-s-video__slide > .ib-bild { position: absolute; inset: 0; border-radius: 0; }
+
+/* Play-Button – Kreis creme, Dreieck gruen-dunkel */
+.ib-s-video__play {
+  position: absolute; left: 50%; top: 50%; z-index: 1;
+  display: grid; place-items: center;
+  width: 60px; height: 60px; margin: -30px 0 0 -30px;
+  border-radius: var(--ib-radius-voll); background: var(--ib-creme); color: var(--ib-gruen-dunkel);
+  transition: transform var(--ib-dur-move) var(--ib-ease-back);
+}
+.ib-s-video__play .ib-icon { width: 20px; height: 20px; }
+@media (hover: hover) and (pointer: fine) { .ib-s-video__play:hover { transform: scale(1.08); } }
+.ib-s-video__play:active { transform: scale(0.94); transition-duration: var(--ib-dur-press); }
+
+/* Bildunterschrift */
+.ib-s-video__unterschrift {
+  position: absolute; left: var(--ib-abstand-m); right: var(--ib-abstand-m); bottom: var(--ib-abstand-m); z-index: 1;
+  display: flex; flex-direction: column; gap: var(--ib-abstand-xs);
+  padding: var(--ib-abstand-l) var(--ib-abstand-xl);
+  border-radius: var(--ib-radius-m); background: var(--ib-creme); color: var(--ib-gruen-dunkel);
+}
+
+/* Steuerung */
+.ib-s-video__steuerung { display: flex; align-items: center; gap: var(--ib-abstand-xl); }
+.ib-s-video__steuerung .ib-iconbtn { width: 32px; height: 32px; }
+.ib-s-video__steuerung .ib-iconbtn .ib-icon { width: 16px; height: 16px; }
+.ib-s-video__punkte { display: flex; align-items: center; gap: var(--ib-abstand-xs); }
+.ib-s-video .ib-slider__punkt {
+  width: 10px; height: 10px; padding: 0; border: 0;
+  border-radius: var(--ib-radius-xs); background: var(--ib-gruen-dunkel-12);
+  transition: width var(--ib-dur-ui) var(--ib-ease-out);
+}
+.ib-s-video .ib-slider__punkt[aria-current="true"] { width: 32px; background: var(--ib-gruen-dunkel); }
+
+@media (min-width: 1024px) {
+  .ib-s-video__viewport { gap: var(--ib-abstand-xl); }
+  .ib-s-video__slide { height: 600px; }
+  .ib-s-video__play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+  .ib-s-video__unterschrift { left: var(--ib-abstand-xl); right: auto; bottom: var(--ib-abstand-xl); max-width: calc(100% - 2 * var(--ib-abstand-xl)); }
+  .ib-s-video__steuerung .ib-iconbtn { width: 52px; height: 52px; }
+  .ib-s-video__steuerung .ib-iconbtn .ib-icon { width: 20px; height: 20px; }
+}

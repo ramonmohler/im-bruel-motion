@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video-Slider – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/icon-button/icon-button.css">
+<link rel="stylesheet" href="video-slider.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Video-Slider" data-demo-gruppe="Sektionen" data-figma="276:9132" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/icon-button/icon-button.css video-slider.css" data-js="" data-php="video-slider.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-video" data-flaeche="creme-warm">
+<div class="ib-s-video__inhalt">
+<header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+  <span class="ib-tag" data-ib-item>Team-Videos</span>
+  <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Hören Sie, was unser Team erzählt.</h2>
+</header>
+<div class="ib-s-video__slider" data-ib-slider aria-roledescription="carousel" aria-label="Team-Videos">
+  <div class="ib-s-video__viewport" data-slider-viewport tabindex="0" data-ib-reveal="scale">
+    <article class="ib-s-video__slide" aria-roledescription="slide" aria-label="1 / 5">
+      <div class="ib-bild"><img src="../../shared/img/foto/video-1.jpg" alt="" data-ib-parallax></div>
+      <a class="ib-s-video__play" href="#" aria-label="Video abspielen: Warum ich gerne im Brüel arbeite"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#play"/></svg></a>
+      <div class="ib-s-video__unterschrift">
+        <p class="ib-klein">Video 1 von 5</p>
+        <h3 class="ib-h3">Warum ich gerne im Brüel arbeite</h3>
+      </div>
+    </article>
+    <article class="ib-s-video__slide" aria-roledescription="slide" aria-label="2 / 5">
+      <div class="ib-bild"><img src="../../shared/img/foto/video-1.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <a class="ib-s-video__play" href="#" aria-label="Video abspielen: Was erwartet mich im Alterszentrum?"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#play"/></svg></a>
+      <div class="ib-s-video__unterschrift">
+        <p class="ib-klein">Video 2 von 5</p>
+        <h3 class="ib-h3">Was erwartet mich im Alterszentrum?</h3>
+      </div>
+    </article>
+    <article class="ib-s-video__slide" aria-roledescription="slide" aria-label="3 / 5">
+      <div class="ib-bild"><img src="../../shared/img/foto/video-1.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <a class="ib-s-video__play" href="#" aria-label="Video abspielen: Die Kostenfrage, die sich alle stellen"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#play"/></svg></a>
+      <div class="ib-s-video__unterschrift">
+        <p class="ib-klein">Video 3 von 5</p>
+        <h3 class="ib-h3">Die Kostenfrage, die sich alle stellen</h3>
+      </div>
+    </article>
+    <article class="ib-s-video__slide" aria-roledescription="slide" aria-label="4 / 5">
+      <div class="ib-bild"><img src="../../shared/img/foto/video-1.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <a class="ib-s-video__play" href="#" aria-label="Video abspielen: Was tun, wenn es plötzlich schnell gehen muss?"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#play"/></svg></a>
+      <div class="ib-s-video__unterschrift">
+        <p class="ib-klein">Video 4 von 5</p>
+        <h3 class="ib-h3">Was tun, wenn es plötzlich schnell gehen muss?</h3>
+      </div>
+    </article>
+    <article class="ib-s-video__slide" aria-roledescription="slide" aria-label="5 / 5">
+      <div class="ib-bild"><img src="../../shared/img/foto/video-1.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <a class="ib-s-video__play" href="#" aria-label="Video abspielen: Warum ich gerne im Brüel arbeite"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#play"/></svg></a>
+      <div class="ib-s-video__unterschrift">
+        <p class="ib-klein">Video 5 von 5</p>
+        <h3 class="ib-h3">Warum ich gerne im Brüel arbeite</h3>
+      </div>
+    </article>
+  </div>
+  <div class="ib-s-video__steuerung" data-ib-reveal="fade">
+    <button type="button" class="ib-iconbtn ib-iconbtn--l ib-iconbtn--dezent" data-richtung="links" data-slider-prev aria-label="Vorheriges Video"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-links"/></svg></button>
+    <div class="ib-s-video__punkte" data-slider-dots></div>
+    <button type="button" class="ib-iconbtn ib-iconbtn--l ib-iconbtn--dezent" data-slider-next aria-label="Nächstes Video"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></button>
+  </div>
+</div>
+</div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Video-Slider</h3>
+<p>Props: <code>tag</code>, <code>titel</code>, <code>videos</code> (Titel, Bild-ID, URL), <code>flaeche</code>. Ein Video sichtbar:
+Desktop/Wide volle Inhaltsbreite × 600, Mobile 342 × 440. Play-Button = Link aufs Video (Lightbox/Player im Theme anschliessen).
+Slider = <code>data-ib-slider</code> (natives Scroll-Snap, Pfeiltasten, Wischen; funktioniert ohne GSAP). Punkte erzeugt ib-motion.js.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Tag / Text: y 48 → 0, einblenden (<code>data-ib-stagger</code>)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Slider: scale 0.94 → 1, y 24 → 0</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Video-Still bewegt sich im Rahmen (yPercent −6 → 6)</td><td>an Scroll gekoppelt</td><td>none</td></tr><tr><td>Scroll (88 %)</td><td>Steuerung blendet ein</td><td>1 s</td><td>power3.out</td></tr><tr><td>Pfeil / Punkt / Wischen</td><td>Slide gleitet (scroll-behavior smooth), aktiver Punkt wird 32 px breit</td><td>Browser / 300 ms</td><td>Browser / ease-out</td></tr><tr><td>Hover Play</td><td>Play-Kreis scale 1.08</td><td>450 ms</td><td>back.out</td></tr><tr><td>Hover Pfeil</td><td>Icon rückt 3 px in Pfeilrichtung</td><td>200 ms</td><td>ease-out</td></tr></table>
+<p>Video-Stills: alle fünf Slides zeigen <code>video-1.jpg</code> als Platzhalter (Figma: Slides 2–5 «ersetzen»).</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

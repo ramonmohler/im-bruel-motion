@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bild mit Karte – kompakt – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="bild-mit-karte-kompakt.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Bild mit Karte – kompakt" data-demo-gruppe="Sektionen" data-figma="278:9198" data-tiefe="../../" data-css="../../komponenten/button/button.css bild-mit-karte-kompakt.css" data-js="" data-php="bild-mit-karte-kompakt.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-bmkk" data-flaeche="creme">
+  <div class="ib-s-bmkk__rahmen">
+    <div class="ib-bild">
+      <img src="../../shared/img/foto/beratung-angehoerige.jpg" alt="Lachende Frau im Gespräch" loading="lazy" data-ib-parallax>
+    </div>
+    <div class="ib-s-bmkk__karte" data-ib-reveal="links" data-ib-stagger>
+      <div class="ib-s-bmkk__oben">
+        <h2 class="ib-h2 ib-s-bmkk__titel" data-ib-split>Pflege, die sich <br>Zeit nimmt.</h2>
+        <ul class="ib-s-bmkk__punkte" role="list">
+          <li class="ib-s-bmkk__punkt" data-ib-item>
+            <strong class="ib-s-bmkk__punkt-titel">Fachlich und herzlich</strong>
+            <span class="ib-s-bmkk__punkt-text">Pflege rund um die Uhr – fachlich auf dem neuesten Stand und mit echtem Interesse am Menschen.</span>
+          </li>
+          <li class="ib-s-bmkk__punkt" data-ib-item><strong class="ib-s-bmkk__punkt-titel">Selbstbestimmt leben</strong></li>
+          <li class="ib-s-bmkk__punkt" data-ib-item><strong class="ib-s-bmkk__punkt-titel">Transparente Kosten</strong></li>
+        </ul>
+      </div>
+      <div data-ib-item>
+<a class="ib-btn" href="#">
+  <span>Beratung vereinbaren</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Bild mit Karte – kompakt</h3>
+<p>Bild 560 px hoch mit Karte 440 px links (24 px Rand, volle Höhe): H2, Punkte mit Trennlinien (Text optional), Button unten.
+Mobile: Bild 280 px oben, Karte darunter mit 1 px Rand. Props: Bild, Titel (<code>\n</code> = Umbruch), Punkte (Titel + optional Text), Button, Fläche.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (scrub)</td><td>Bild im Rahmen: scale 1.15, yPercent −6 → 6 (<code>data-ib-parallax</code>)</td><td>an Scroll gekoppelt</td><td>linear</td></tr><tr><td>Scroll (88 %)</td><td>Karte: <code>data-ib-reveal="links"</code> – Desktop x −40 → 0, Mobile y 30 → 0, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Punkte und Button nacheinander: y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover Button</td><td>Pfeil rückt 4 px nach rechts</td><td>200 ms</td><td>ease-out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bildreihe mit Text – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="bildreihe-text.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Bildreihe mit Text" data-demo-gruppe="Sektionen" data-figma="275:5155" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/button/button.css bildreihe-text.css" data-js="" data-php="bildreihe-text.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-tagesablauf" data-flaeche="creme">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Ein Tag im Brüel</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Der Tag gehört Ihnen.</h2>
+    <p class="ib-body ib-kopf__text" data-ib-woerter>Frühstück in Ruhe, am Vormittag Gedächtnistraining oder Singgruppe, nachmittags Besuch der Enkel – jeder Tag richtet sich nach Ihren Wünschen.</p>
+  </header>
+  <div class="ib-s-tagesablauf__reihe" data-ib-faecher>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--klein">
+      <div class="ib-bild"><img src="../../shared/img/foto/demenz-villa-theresa.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">08.00</span>
+        <span class="ib-s-tagesablauf__text">Frühstück in Ruhe</span>
+      </figcaption>
+    </figure>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--mittel">
+      <div class="ib-bild"><img src="../../shared/img/foto/therapie-aktivierung.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">10.00</span>
+        <span class="ib-s-tagesablauf__text">Spiel &amp; Aktivierung</span>
+      </figcaption>
+    </figure>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--gross">
+      <div class="ib-bild"><img src="../../shared/img/foto/alltag-im-haus.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">12.00</span>
+        <span class="ib-s-tagesablauf__text">Mittag im Restaurant Harfe</span>
+      </figcaption>
+    </figure>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--mittel">
+      <div class="ib-bild"><img src="../../shared/img/foto/kultur-begegnung.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">15.00</span>
+        <span class="ib-s-tagesablauf__text">Kultur &amp; Begegnung</span>
+      </figcaption>
+    </figure>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--klein">
+      <div class="ib-bild"><img src="../../shared/img/foto/warum.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">18.00</span>
+        <span class="ib-s-tagesablauf__text">Spaziergang am Abend</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div data-ib-reveal>
+  <a class="ib-btn" href="#">
+    <span>Geschichten aus dem Alltag</span>
+    <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+  </a>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Bildreihe mit Text</h3>
+<p>Sektionskopf mit Einleitungstext, fünf Bilder mit Bildunterschrift (Zeit + Beschreibung) und optionaler Button.
+Figma-Booleans «Bild anzeigen», «Bild-Container anzeigen», «Button anzeigen» → Teile im Markup weglassen. Mobil nur die drei mittleren Einträge.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag y 48 → 0, Titelzeilen aus der Maske</td><td>900 ms / 1.1 s</td><td>power3.out / power4.out</td></tr><tr><td>Scroll (scrub, 80 % → 45 %)</td><td>Einleitungstext hellt Wort für Wort auf (Deckkraft 0.15 → 1, <code>data-ib-woerter</code>)</td><td>an Scroll gekoppelt</td><td>none</td></tr><tr><td>Scroll (85 %)</td><td>Bildreihe fächert von der Mitte auf: y 60, scale 0.85, Drehung (i − Mitte) × 4° → 0</td><td>1 s, versetzt 80 ms ab Mitte</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild bewegt sich im Rahmen (yPercent −6 → 6, scale 1.15)</td><td>an Scroll gekoppelt</td><td>none</td></tr><tr><td>Scroll (88 %)</td><td>Button von unten (y 48 → 0)</td><td>1 s</td><td>power3.out</td></tr></table>
+<p><code>prefers-reduced-motion</code> bzw. <code>?reduced=1</code>: alles sofort sichtbar, kein Parallax; Tabs wechseln ohne Animation.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

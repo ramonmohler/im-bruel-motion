@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formular – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../button/button.css">
+<link rel="stylesheet" href="formular.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Formular" data-demo-gruppe="Moleküle" data-figma="298:10399" data-tiefe="../../" data-css="../button/button.css formular.css" data-js="formular.js" data-php="formular.php">
+<main class="demo-buehne">
+<!-- demo:start -->
+<form class="ib-form" data-ib-formular novalidate style="max-width:760px">
+  <div class="ib-feld">
+    <label class="ib-feld__label" for="f-anliegen">Worum geht es?<span class="ib-pflicht" aria-hidden="true">*</span></label>
+    <select class="ib-feld__input" id="f-anliegen" name="anliegen" required>
+      <option value="">– Bitte auswählen –</option>
+      <option>Alterszentrum</option><option>Demenzheimat</option><option>Tageszentrum (TAZ)</option>
+      <option>Anfrage Zimmer</option><option>Rückruf anfordern</option><option>Beschwerde</option><option>Rückmeldung</option>
+    </select>
+  </div>
+  <div class="ib-form__zeile">
+    <div class="ib-feld">
+      <label class="ib-feld__label" for="f-vorname">Vorname<span class="ib-pflicht" aria-hidden="true">*</span></label>
+      <input class="ib-feld__input" id="f-vorname" name="vorname" required placeholder="Bitte eingeben" aria-describedby="f-vorname-hilfe">
+      <p class="ib-feld__hilfe" id="f-vorname-hilfe" hidden>Bitte füllen Sie dieses Feld aus.</p>
+    </div>
+    <div class="ib-feld">
+      <label class="ib-feld__label" for="f-email">E-Mail<span class="ib-pflicht" aria-hidden="true">*</span></label>
+      <input class="ib-feld__input" id="f-email" name="email" type="email" required placeholder="name@beispiel.ch" aria-describedby="f-email-hilfe">
+      <p class="ib-feld__hilfe" id="f-email-hilfe" hidden>Bitte geben Sie eine gültige E-Mail-Adresse ein.</p>
+    </div>
+  </div>
+  <fieldset class="ib-wahl-gruppe">
+    <legend>Erreichbarkeit für Rückruf<span class="ib-pflicht" aria-hidden="true">*</span></legend>
+    <div class="ib-wahl-gruppe__optionen">
+      <label class="ib-wahl ib-wahl--radio"><input type="radio" name="rueckruf" value="vormittags" checked><span class="ib-wahl__box"></span><span>Vormittags</span></label>
+      <label class="ib-wahl ib-wahl--radio"><input type="radio" name="rueckruf" value="nachmittags"><span class="ib-wahl__box"></span><span>Nachmittags</span></label>
+      <label class="ib-wahl ib-wahl--radio"><input type="radio" name="rueckruf" value="abends"><span class="ib-wahl__box"></span><span>Abends</span></label>
+    </div>
+  </fieldset>
+  <div class="ib-feld">
+    <label class="ib-feld__label" for="f-nachricht">Nachricht<span class="ib-pflicht" aria-hidden="true">*</span></label>
+    <textarea class="ib-feld__input" id="f-nachricht" name="nachricht" required placeholder="Wie können wir Ihnen helfen?"></textarea>
+  </div>
+  <label class="ib-wahl"><input type="checkbox" name="datenschutz" required><span class="ib-wahl__box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12.5L10 16.5L18 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ich habe die Datenschutzerklärung gelesen und bin einverstanden.</span></label>
+  <div class="ib-meldung" role="status" data-ib-meldung hidden>
+    <span class="ib-meldung__symbol" aria-hidden="true">✓</span>
+    <div class="ib-meldung__inhalt"><p class="ib-meldung__titel">Vielen Dank für Ihre Nachricht</p><p>Wir melden uns innert zwei Arbeitstagen bei Ihnen.</p></div>
+  </div>
+  <div><button type="submit" class="ib-btn"><span>Nachricht senden</span><span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></button></div>
+</form>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Formular</h3><p>Zum Testen: leer absenden (Fehler) und ausgefüllt absenden (Erfolgsmeldung). In WordPress z. B. mit Gravity Forms/Contact Form 7 – nur die Klassen übernehmen; <code>formular.js</code> zeigt die Bewegung.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Fokus</td><td>2 px Rand gruen-dunkel</td><td>200 ms</td><td>ease-out</td></tr><tr><td>Häkchen / Radio</td><td>Häkchen zeichnet sich (stroke-dashoffset), Punkt skaliert 0 → 1</td><td>300 ms</td><td>ease-out / back.out</td></tr><tr><td>Absenden mit Fehler</td><td>Felder schütteln (x ±6 px), Fokus aufs erste Feld</td><td>400 ms</td><td>power2.inOut</td></tr><tr><td>Absenden ok</td><td>Meldung: y 16 → 0, einblenden</td><td>600 ms</td><td>power3.out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+<script src="formular.js"></script>
+
+</body>
+</html>

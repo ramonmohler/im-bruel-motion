@@ -1,0 +1,7 @@
+/* Aufzählungspunkt – Figma «Aufzählungspunkt» (299:10394): 8 px Punkt gruen-hell + Body */
+.ib-liste { display: flex; flex-direction: column; gap: var(--ib-abstand-s); padding: 0; margin: 0; list-style: none; }
+.ib-liste > li { display: flex; gap: var(--ib-abstand-s); }
+.ib-liste > li::before {
+  content: ""; flex: none; width: 8px; height: 8px; margin-top: calc((var(--ib-body-lh) - 8px) / 2);
+  border-radius: 50%; background: var(--ib-gruen-hell);
+}

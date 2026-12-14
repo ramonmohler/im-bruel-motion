@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Im Brüel – Design Tokens
+   1:1 aus Figma (Datei «Im Brüel», Seite «🚀 Design System», Variablen).
+   Breakpoints = Figma-Modi der Sammlung «Responsive»:
+     Mobile  < 1024 px   (Figma-Rahmen 390)
+     Desktop ≥ 1024 px   (Figma-Rahmen 1440)
+     Wide    ≥ 1920 px   (Figma-Rahmen 2560)
+   ========================================================================== */
+
+:root {
+  /* ---------- Farben (Sammlung «Farben») ---------- */
+  --ib-gruen-dunkel: #1a5048;
+  --ib-gruen-hell: #50d68d;
+  --ib-gruen-dunkel-75: rgb(26 80 72 / 0.75);
+  --ib-gruen-dunkel-12: rgb(26 80 72 / 0.12);
+  --ib-creme: #fef8f6;
+  --ib-creme-warm: #fef0eb;
+  --ib-weiss: #ffffff;
+  --ib-weiss-85: rgb(255 255 255 / 0.85);
+  --ib-weiss-20: rgb(255 255 255 / 0.2);
+  --ib-koralle: #f57751;
+  --ib-orange: #fdb557;
+  --ib-grau: #dcdfdc; /* nur Platzhalter hinter Bildern */
+
+  /* ---------- Schrift ---------- */
+  /* Figma: schrift/familie/basis = «Calluna Sans» (Adobe Fonts).
+     Fallback Alegreya Sans (Google Fonts), solange kein Webfont-Kit eingebunden ist. */
+  --ib-font: "calluna-sans", "Calluna Sans", "Alegreya Sans", system-ui, sans-serif;
+  --ib-regular: 400;
+  --ib-bold: 700;
+
+  /* ---------- Abstände (Sammlung «Abstände & Radien») ---------- */
+  --ib-abstand-3xs: 2px;
+  --ib-abstand-2xs: 4px;
+  --ib-abstand-xs: 8px;
+  --ib-abstand-s: 12px;
+  --ib-abstand-m: 16px;
+  --ib-abstand-l: 20px;
+  --ib-abstand-xl: 24px;
+  --ib-abstand-2xl: 32px;
+  --ib-abstand-3xl: 40px;
+  --ib-abstand-4xl: 48px;
+  --ib-abstand-5xl: 64px;
+  --ib-abstand-6xl: 80px;
+  --ib-abstand-7xl: 96px;
+
+  --ib-radius-xs: 4px;
+  --ib-radius-s: 12px;
+  --ib-radius-m: 16px;
+  --ib-radius-l: 24px;
+  --ib-radius-xl: 32px;
+  --ib-radius-voll: 999px;
+
+  /* ---------- Responsive – Mobile (Standard) ---------- */
+  --ib-display: 2.5rem;   --ib-display-lh: 2.75rem;
+  --ib-h2: 2rem;        --ib-h2-lh: 2.25rem;
+  --ib-h3: 1.5rem;        --ib-h3-lh: 1.75rem;
+  --ib-h4: 1.125rem;        --ib-h4-lh: 1.5rem;
+  --ib-lead: 1.125rem;      --ib-lead-lh: 1.75rem;
+  --ib-body: 1rem;      --ib-body-lh: 1.5rem;
+  --ib-klein: 0.875rem;     --ib-klein-lh: 1.25rem;
+  --ib-label: 0.875rem;     --ib-label-lh: 1.25rem;
+  --ib-overline: 0.75rem;  --ib-overline-lh: 1rem;
+  --ib-kennzahl: 1.75rem;  --ib-kennzahl-lh: 2rem;
+
+  --ib-raum-sektion-vertikal: 48px;
+  --ib-raum-seitenrand: 24px;
+  --ib-raum-block: 32px;
+  --ib-raum-gruppe: 24px;
+  --ib-raum-element: 16px;
+  --ib-raum-raster-gap: 16px;
+  --ib-raum-karte-innen: 20px;
+  --ib-radius-karte: 16px;
+  --ib-radius-bild: 16px;
+
+  --ib-inhalt-max: 342px;
+  --ib-titel-max: 342px;
+  --ib-text-max: 342px;
+  --ib-hero-hoehe: 680px;
+  --ib-hero-text: 336px;
+
+  /* ---------- Sektionsfläche (Figma-Sammlung «Sektionsfläche») ---------- */
+  --ib-sektion-hintergrund: var(--ib-creme);
+
+  /* ---------- Bewegung ---------- */
+  /* Gleiche Werte in GSAP: IB.ease / IB.dur (shared/js/ib-motion.js) */
+  --ib-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);      /* ≈ power3.out */
+  --ib-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);  /* ≈ power3.inOut */
+  --ib-ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);        /* ≈ back.out */
+  --ib-dur-press: 100ms;
+  --ib-dur-hover: 200ms;
+  --ib-dur-ui: 300ms;
+  --ib-dur-move: 450ms;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --ib-display: 4.5rem;   --ib-display-lh: 4.75rem;
+    --ib-h2: 3rem;        --ib-h2-lh: 3.25rem;
+    --ib-h3: 1.75rem;        --ib-h3-lh: 2rem;
+    --ib-h4: 1.25rem;        --ib-h4-lh: 1.75rem;
+    --ib-lead: 1.375rem;      --ib-lead-lh: 2rem;
+    --ib-body: 1.125rem;      --ib-body-lh: 1.75rem;
+    --ib-klein: 0.9375rem;     --ib-klein-lh: 1.5rem;
+    --ib-label: 1rem;     --ib-label-lh: 1.25rem;
+    --ib-overline: 0.75rem;  --ib-overline-lh: 1rem;
+    --ib-kennzahl: 2.5rem;  --ib-kennzahl-lh: 2.75rem;
+
+    --ib-raum-sektion-vertikal: 80px;
+    --ib-raum-seitenrand: 96px;
+    --ib-raum-block: 48px;
+    --ib-raum-gruppe: 32px;
+    --ib-raum-element: 24px;
+    --ib-raum-raster-gap: 24px;
+    --ib-raum-karte-innen: 32px;
+    --ib-radius-karte: 24px;
+    --ib-radius-bild: 24px;
+
+    --ib-inhalt-max: 1248px;
+    --ib-titel-max: 900px;
+    --ib-text-max: 760px;
+    --ib-hero-hoehe: 780px;
+    --ib-hero-text: 600px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --ib-display: 6rem;   --ib-display-lh: 6.25rem;
+    --ib-h2: 4rem;        --ib-h2-lh: 4.25rem;
+    --ib-h3: 2.25rem;        --ib-h3-lh: 2.75rem;
+    --ib-h4: 1.5rem;        --ib-h4-lh: 2rem;
+    --ib-lead: 1.75rem;      --ib-lead-lh: 2.5rem;
+    --ib-body: 1.375rem;      --ib-body-lh: 2rem;
+    --ib-klein: 1.125rem;     --ib-klein-lh: 1.75rem;
+    --ib-label: 1.25rem;     --ib-label-lh: 1.5rem;
+    --ib-overline: 0.875rem;  --ib-overline-lh: 1.25rem;
+    --ib-kennzahl: 3.5rem;  --ib-kennzahl-lh: 3.75rem;
+
+    --ib-raum-sektion-vertikal: 128px;
+    --ib-raum-seitenrand: 400px;
+    --ib-raum-block: 64px;
+    --ib-raum-gruppe: 40px;
+    --ib-raum-element: 28px;
+    --ib-raum-raster-gap: 32px;
+    --ib-raum-karte-innen: 40px;
+    --ib-radius-karte: 32px;
+    --ib-radius-bild: 32px;
+
+    --ib-inhalt-max: 1760px;
+    --ib-titel-max: 1200px;
+    --ib-text-max: 1000px;
+    --ib-hero-hoehe: 1200px;
+    --ib-hero-text: 1100px;
+  }
+}
+
+/* Schrift vergrössern (Button «A A» im Header). Typo-Tokens sind in rem (= Figma-px / 16). */
+html.ib-font-lg { font-size: 112.5%; }

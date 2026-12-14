@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Sektion «Sprungnavigation»
+   Figma: Desktop 278:9589 · Mobile 278:9602 · Wide 294:9996
+   Aufbau: Pillen-Leiste (gruen-hell, Innenabstand 8, Abstand 4) mit Anker-Links
+           (Figma «Tab» Aktiv/Inaktiv). Desktop zentriert, Mobile horizontal
+           scrollbar. Abstand oben 0, unten sektion-vertikal.
+   Variante --sticky: Leiste bleibt beim Scrollen oben stehen (ohne Fläche/Abstände).
+   Bewegung (sprungnavigation.js): Scrollspy mit ScrollTrigger – die Creme-Pille
+           gleitet zum Abschnitt, der die Bildschirmmitte kreuzt (450 ms power3.inOut);
+           Mobile scrollt die Leiste mit. Klick: weiches Scrollen zum Anker.
+           Ohne JS / ohne GSAP: aktiver Link bekommt die Creme-Fläche selbst.
+   ========================================================================== */
+.ib-s-sprung { padding-top: 0; }
+.ib-s-sprung__nav { display: flex; justify-content: center; }
+
+.ib-s-sprung__liste {
+  position: relative; display: flex;
+  max-width: 100%; padding: var(--ib-abstand-xs);
+  border-radius: var(--ib-radius-voll); background: var(--ib-gruen-hell);
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.ib-s-sprung__liste::-webkit-scrollbar { display: none; }
+.ib-s-sprung__pillen { display: flex; gap: var(--ib-abstand-2xs); margin: 0; padding: 0; list-style: none; }
+.ib-s-sprung__pillen > li { flex: none; position: relative; z-index: 1; } /* li = Bezug für Indikator-Masse */
+
+.ib-s-sprung__pille {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--ib-abstand-m);
+  border-radius: var(--ib-radius-voll); color: var(--ib-gruen-dunkel); text-decoration: none; white-space: nowrap;
+  font-size: var(--ib-label); line-height: var(--ib-label-lh); font-weight: var(--ib-bold); letter-spacing: 0.2px;
+  transition: transform var(--ib-dur-press) var(--ib-ease-out);
+}
+.ib-s-sprung__pille:active { transform: scale(0.97); }
+
+.ib-s-sprung__indikator {
+  position: absolute; left: 0; top: var(--ib-abstand-xs); bottom: var(--ib-abstand-xs); width: 0;
+  border-radius: var(--ib-radius-voll); background: var(--ib-creme); opacity: 0;
+}
+.ib-s-sprung.is-bereit .ib-s-sprung__indikator { opacity: 1; }
+/* Ohne JS: aktiver Link trägt die Pille selbst */
+.ib-s-sprung:not(.is-bereit) .ib-s-sprung__pille[aria-current="true"] { background: var(--ib-creme); }
+
+/* Variante sticky */
+.ib-s-sprung--sticky {
+  position: sticky; top: var(--ib-abstand-m); z-index: 20;
+  padding-block: 0; background: transparent; pointer-events: none;
+}
+.ib-s-sprung--sticky .ib-s-sprung__liste { pointer-events: auto; }
+html:has(.ib-s-sprung--sticky) .ib-sektion[id] { scroll-margin-top: var(--ib-abstand-6xl); }

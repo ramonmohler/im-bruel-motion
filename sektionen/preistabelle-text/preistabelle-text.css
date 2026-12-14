@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Sektion «Preistabelle mit Text»
+   Figma: Desktop 276:9964 · Mobile 276:10042 · Wide 294:10193
+   Aufbau: links Text (Tag, H2, Body, Button), rechts Preistabelle (creme-warm,
+           Radius 24, Innenabstand 32/40): Kopfzeile «Position | CHF» (Klein bold,
+           gedämpft), Zeilen = Listenzeile Typ Preis (Titel, Beschreibung, Betrag H4),
+           Trennlinien gruen-dunkel-12, Fusszeile (Klein, gedämpft).
+           Desktop: Text flexibel | Tabelle 640 px, Abstand 80 px. Mobile: untereinander.
+   Abweichungen: Der Desktop-Rahmen in Figma nutzt Mobile-Werte (Seitenrand 24, H2 32 px)
+           → hier gelten die Desktop-Tokens. Die Fusszeile steht in Figma zwischen
+           Zeile 5 und 6 (Reihenfolge-Fehler) → hier am Tabellenende.
+   Bewegung: Text gestaffelt + Titel aus Maske; Tabelle gleitet von rechts herein
+             (Desktop, Mobile von unten), Zeilen erscheinen nacheinander.
+   Benötigt: tag.css, button.css, icon-button.css, listenzeile.css
+   ========================================================================== */
+.ib-s-preise__inhalt { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-preise__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-l); min-width: 0; }
+
+.ib-s-preise__tabelle {
+  padding: var(--ib-abstand-xl) var(--ib-abstand-l);
+  border-radius: var(--ib-radius-l); background: var(--ib-creme-warm);
+}
+.ib-s-preise__kopfzeile {
+  display: flex; justify-content: space-between; gap: var(--ib-abstand-m);
+  padding-bottom: var(--ib-abstand-s); border-bottom: 1px solid var(--ib-gruen-dunkel-12);
+  font-size: var(--ib-klein); line-height: var(--ib-klein-lh); font-weight: var(--ib-bold); color: var(--ib-gruen-dunkel-75);
+}
+/* Listenzeilen Typ Preis: ohne Abstand dazwischen, Linie unter jeder Zeile ausser der letzten */
+.ib-s-preise .ib-listenzeilen { gap: 0; }
+.ib-s-preise .ib-zeile--ohne { padding-block: var(--ib-abstand-m); }
+.ib-s-preise .ib-listenzeilen > li:last-child .ib-zeile--ohne { border-bottom: 0; }
+.ib-s-preise .ib-zeile__titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+.ib-s-preise .ib-zeile__betrag { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ib-s-preise__fuss {
+  padding-top: var(--ib-abstand-s); border-top: 1px solid var(--ib-gruen-dunkel-12);
+  font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel-75);
+}
+
+@media (min-width: 1024px) {
+  .ib-s-preise__inhalt { flex-direction: row; align-items: flex-start; gap: var(--ib-abstand-6xl); }
+  .ib-s-preise__text { flex: 1 1 0; }
+  .ib-s-preise__tabelle { flex: 0 0 51.3%; padding: var(--ib-abstand-2xl) var(--ib-abstand-3xl); }
+}

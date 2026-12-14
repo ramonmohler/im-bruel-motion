@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Sektion «Personen – mit Tabs»
+   Figma: Desktop 278:8616 · Mobile 278:8684 · Wide 294:9885
+   Aufbau: Sektionskopf zentriert (Tag, H2, Text) → Tab-Leiste nach Bereich
+           (gruen-hell, aktive Creme-Pille) → Personenkarten (Karte Typ Person,
+           Desktop 4 Spalten, Mobile 2 Spalten) → Button «Ganzes Team kennenlernen».
+   Bewegung: Kopf gestaffelt + Titelzeilen aus der Maske, Karten gestaffelt
+             (data-ib-stagger), Tab-Wechsel über data-ib-tabs (Pille gleitet,
+             Karten wechseln gestaffelt), Button blendet von unten ein.
+   Benötigt: sektionskopf, tag, tabs, karte, kontakt-pille, button (+ icon-button)
+   ========================================================================== */
+.ib-s-ptabs__inhalt {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--ib-raum-block);
+}
+.ib-s-ptabs__inhalt > .ib-kopf { align-self: stretch; }
+
+/* Tabs-Komponente: Leiste in dieser Sektion gruen-hell, Abstand 12 (Figma) */
+.ib-s-ptabs [data-ib-tabs] { align-self: stretch; align-items: center; }
+.ib-s-ptabs .ib-tabs__liste { background: var(--ib-gruen-hell); gap: var(--ib-abstand-s); }
+.ib-s-ptabs [role="tabpanel"] { align-self: stretch; }
+
+/* Personen-Raster: Mobile 2 Spalten (Zeile 24 / Spalte 12), Desktop 4 Spalten */
+.ib-s-ptabs__raster {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ib-abstand-xl) var(--ib-abstand-s);
+}
+/* Mehrzeilige Funktion («Leitung … / Mitglied der Geschäftsleitung»): Zeilenumbrüche aus dem Feld übernehmen */
+.ib-s-ptabs .ib-karte__funktion { white-space: pre-line; }
+
+@media (min-width: 1024px) {
+  .ib-s-ptabs__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ib-raum-raster-gap); }
+}

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Sektion «Angebotsraster mit Umschalter»
+   Figma: Desktop 278:9294 · Mobile 278:9323 · Wide 294:9971
+   Aufbau: Sektionskopf (Tag, H2 zweizeilig) · Umschalter (Komponente «Tabs» auf
+           Grün-hell-Leiste, Creme-Pille) · Raster aus Bildkacheln (Foto mit Verlauf,
+           Titel + Kurztext unten, Basis .ib-karte--bild).
+     Desktop: 2 Spalten, Abstand 16, Kachel 272 px hoch, Titel Body Bold, Text Klein.
+              Reihenfolge spaltenweise (links: 1, 2 · rechts: 3, 4) = wie Mobile.
+     Mobile:  1 Spalte, Abstand 12, Kachel 190 px hoch, Titel H4, Text Body,
+              Umschalter volle Breite, beide Tabs gleich breit.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Umschalter von unten (data-ib-reveal),
+             Kacheln gestaffelt (data-ib-stagger). Tab-Wechsel (ib-motion Tabs):
+             Pille gleitet, alte Kacheln y −12 + ausblenden (versetzt 40 ms),
+             neue Kacheln y 24 → 0 (versetzt 80 ms). Hover: Kachel hebt sich, Foto zoomt.
+   Benötigt: tabs.css, karte.css, tag.css, sektionskopf.css
+   ========================================================================== */
+.ib-s-angebote { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-angebote [data-ib-tabs] { align-items: center; }
+
+/* Umschalter: Leiste grün-hell statt weiss (Figma) */
+.ib-s-angebote .ib-tabs__liste { display: flex; width: 100%; gap: var(--ib-abstand-s); background: var(--ib-gruen-hell); }
+.ib-s-angebote .ib-tabs__tab { flex: 1 1 0; }
+
+.ib-s-angebote__raster { display: grid; gap: var(--ib-abstand-s); width: 100%; }
+.ib-s-angebote__raster[hidden] { display: none; }
+
+.ib-s-angebote__kachel.ib-karte--bild { min-height: 0; height: 190px; padding: var(--ib-abstand-xl); gap: 0; color: var(--ib-creme); }
+.ib-s-angebote__titel { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); color: var(--ib-weiss); }
+.ib-s-angebote__kachel .ib-karte__text { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+.ib-s-angebote__kachel .ib-karte__foto::after { background: linear-gradient(180deg, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.7) 100%); }
+
+@media (min-width: 1024px) {
+  .ib-s-angebote .ib-tabs__liste { display: inline-flex; width: auto; }
+  .ib-s-angebote .ib-tabs__tab { flex: none; }
+  .ib-s-angebote__raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--ib-zeilen, 2), auto);
+    grid-auto-flow: column;
+    gap: var(--ib-abstand-m);
+  }
+  .ib-s-angebote__kachel.ib-karte--bild { height: 272px; }
+  .ib-s-angebote__titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+  .ib-s-angebote__kachel .ib-karte__text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+}

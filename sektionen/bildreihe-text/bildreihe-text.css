@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Sektion «Bildreihe mit Text»
+   Figma: Desktop 275:5155 · Mobile 275:5184 · Wide 294:10164
+   Aufbau: Sektionskopf (Tag, H2, Einleitungstext) · Reihe aus fünf Bildern mit
+           Bildunterschrift (Zeit in Body Bold + Beschreibung in Klein, Abstand 2,
+           12 unter dem Bild; Unterschrift so breit wie das Bild) · optional Button.
+           Figma-Booleans: «Bild anzeigen», «Bild-Container anzeigen» (Unterschrift),
+           «Button anzeigen» → Teile im Markup weglassen.
+     Desktop: Bilder 160×180 · 200×220 · 260×300, Abstand 16, Reihe vertikal zentriert.
+     Mobile:  nur die drei mittleren: 96×124 · 130×170 · 96×124, Abstand 12.
+   Bewegung: Tag + Titel (Maske), Einleitungstext hellt Wort für Wort auf
+             (data-ib-woerter, scrub); Bildreihe fächert von der Mitte auf
+             (data-ib-faecher); Bilder mit Parallax; Button von unten.
+   Benötigt: button.css, tag.css, sektionskopf.css
+   ========================================================================== */
+.ib-s-tagesablauf { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
+.ib-s-tagesablauf > .ib-kopf { align-self: stretch; }
+
+.ib-s-tagesablauf__reihe { display: flex; align-items: center; justify-content: center; gap: var(--ib-abstand-s); }
+.ib-s-tagesablauf__eintrag { flex: none; display: flex; flex-direction: column; gap: var(--ib-abstand-s); width: var(--ib-b); }
+.ib-s-tagesablauf__eintrag .ib-bild { width: 100%; height: var(--ib-h); }
+.ib-s-tagesablauf__unterschrift { display: flex; flex-direction: column; gap: var(--ib-abstand-3xs); }
+.ib-s-tagesablauf__zeit { font-size: var(--ib-body); line-height: var(--ib-body-lh); font-weight: var(--ib-bold); }
+.ib-s-tagesablauf__text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+
+.ib-s-tagesablauf__eintrag--klein { display: none; }
+.ib-s-tagesablauf__eintrag--mittel { --ib-b: 96px; --ib-h: 124px; }
+.ib-s-tagesablauf__eintrag--gross { --ib-b: 130px; --ib-h: 170px; }
+
+@media (min-width: 1024px) {
+  .ib-s-tagesablauf__reihe { gap: var(--ib-abstand-m); }
+  .ib-s-tagesablauf__eintrag--klein { display: flex; --ib-b: 160px; --ib-h: 180px; }
+  .ib-s-tagesablauf__eintrag--mittel { --ib-b: 200px; --ib-h: 220px; }
+  .ib-s-tagesablauf__eintrag--gross { --ib-b: 260px; --ib-h: 300px; }
+}

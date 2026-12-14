@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Icon-Button – Figma «Icon-Button» (257:814)
+   Stil: Primär | Hell | Dezent | Transparent · Grösse: S 32 | M 36 | L 52
+   Hover: Icon rückt 3 px in Pfeilrichtung (200 ms). Keine Schatten.
+   ========================================================================== */
+.ib-iconbtn {
+  --ib-ib-bg: var(--ib-gruen-hell);
+  display: inline-grid; place-items: center; flex: none;
+  width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: var(--ib-radius-voll);
+  background: var(--ib-ib-bg); color: var(--ib-gruen-dunkel);
+  transition: transform var(--ib-dur-press) var(--ib-ease-out);
+}
+.ib-iconbtn--s { width: 32px; height: 32px; }
+.ib-iconbtn--l { width: 52px; height: 52px; }
+.ib-iconbtn--l .ib-icon { width: 20px; height: 20px; }
+.ib-iconbtn--hell { --ib-ib-bg: var(--ib-weiss); }
+.ib-iconbtn--dezent { --ib-ib-bg: var(--ib-gruen-dunkel-12); }
+.ib-iconbtn--transparent { --ib-ib-bg: transparent; box-shadow: inset 0 0 0 1px var(--ib-gruen-dunkel-12); }
+.ib-iconbtn .ib-icon { transition: transform var(--ib-dur-hover) var(--ib-ease-out); }
+/* Richtung über data-richtung: rechts (Standard) | links | runter */
+@media (hover: hover) and (pointer: fine) {
+  .ib-iconbtn:hover .ib-icon, a:hover > .ib-iconbtn .ib-icon, [data-ib-hover]:hover .ib-iconbtn .ib-icon { transform: translateX(3px); }
+  .ib-iconbtn[data-richtung="links"]:hover .ib-icon { transform: translateX(-3px); }
+  .ib-iconbtn[data-richtung="runter"]:hover .ib-icon, a:hover > .ib-iconbtn[data-richtung="runter"] .ib-icon { transform: translateY(3px); }
+}
+.ib-iconbtn:active { transform: scale(0.94); }
+.ib-iconbtn[disabled] { opacity: 0.4; pointer-events: none; }

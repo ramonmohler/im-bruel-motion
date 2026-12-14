@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Sektion «News – mit Tabs»
+   Figma: Desktop 278:8090 · Mobile 278:8132 · Wide 294:9815
+   Aufbau: Sektionskopf zentriert (Tag «Aktuelles», H2) → Filter-Tabs
+           (News / Wochenpläne / Menüplan, Leiste gruen-hell) → News-Karten
+           (Desktop 3 Spalten, Mobile untereinander, Abstand 32) → Button.
+   Abweichung zur Komponente News-Karte (in Figma so gezeichnet):
+           Bild feste Höhe (260 / Mobile 220), Titel H3, Teaser Klein in
+           gruen-dunkel, kein Datum.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Karten gestaffelt, Hover
+             (Karte hebt sich, Bild zoomt, Pfeil rückt), Tab-Wechsel über data-ib-tabs.
+   Benötigt: sektionskopf, tag, tabs, news-karte, button (+ icon-button)
+   ========================================================================== */
+.ib-s-ntabs__inhalt {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--ib-raum-block);
+}
+.ib-s-ntabs__inhalt > .ib-kopf { align-self: stretch; }
+
+.ib-s-ntabs [data-ib-tabs] { align-self: stretch; align-items: center; }
+.ib-s-ntabs .ib-tabs__liste { background: var(--ib-gruen-hell); gap: var(--ib-abstand-s); }
+.ib-s-ntabs [role="tabpanel"] { align-self: stretch; }
+
+.ib-s-ntabs__raster { display: grid; gap: var(--ib-abstand-2xl); }
+
+/* News-Karte in dieser Sektion */
+.ib-s-ntabs .ib-news .ib-bild { aspect-ratio: auto; height: 220px; }
+.ib-s-ntabs .ib-news__titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); }
+.ib-s-ntabs .ib-news__teaser { color: var(--ib-gruen-dunkel); font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+.ib-s-ntabs .ib-news__link { font-size: var(--ib-label); line-height: var(--ib-label-lh); letter-spacing: 0.2px; }
+.ib-s-ntabs .ib-news__datum { display: none; } /* Figma: ohne Datum */
+
+@media (min-width: 1024px) {
+  .ib-s-ntabs__raster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-raum-raster-gap); }
+  .ib-s-ntabs .ib-news .ib-bild { height: 260px; }
+}

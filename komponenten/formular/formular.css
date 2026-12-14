@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Formular – Figma «Formular/Eingabefeld | Textfeld | Auswahl | Checkbox | Radio | Meldung»
+   Feld 52 px, Radius s, Rand 1 px gruen-dunkel-12.
+   Fokus: 2 px gruen-dunkel · Fehler: 2 px koralle + Hilfetext · Deaktiviert: creme-warm, 50 %.
+   Bewegung: Fehler → Feld schüttelt kurz (GSAP x), Meldung gleitet ein.
+   ========================================================================== */
+.ib-form { display: flex; flex-direction: column; gap: var(--ib-raum-element); }
+.ib-form__zeile { display: grid; gap: var(--ib-abstand-m); }
+@media (min-width: 1024px) { .ib-form__zeile { grid-template-columns: 1fr 1fr; } }
+
+.ib-feld { display: flex; flex-direction: column; gap: var(--ib-abstand-xs); }
+.ib-feld__label { font-weight: var(--ib-bold); }
+.ib-pflicht { color: var(--ib-koralle); margin-left: var(--ib-abstand-2xs); }
+.ib-feld__input {
+  width: 100%; min-height: 52px; padding: var(--ib-abstand-s) var(--ib-abstand-m);
+  border: 1px solid var(--ib-gruen-dunkel-12); border-radius: var(--ib-radius-s);
+  background: var(--ib-weiss); color: var(--ib-gruen-dunkel);
+  font-size: var(--ib-body); line-height: var(--ib-body-lh);
+  transition: box-shadow var(--ib-dur-hover) var(--ib-ease-out), border-color var(--ib-dur-hover);
+}
+.ib-feld__input::placeholder { color: var(--ib-gruen-dunkel-75); }
+textarea.ib-feld__input { min-height: 160px; resize: vertical; }
+select.ib-feld__input {
+  appearance: none; padding-right: 44px; cursor: pointer;
+  background: var(--ib-weiss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Cpath d='M8 2V14M3 9L8 14L13 9' stroke='%231a5048' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center;
+}
+/* Fokus: 2 px Rand (als inset-Ring, damit nichts springt) */
+.ib-feld__input:focus { outline: none; border-color: var(--ib-gruen-dunkel); box-shadow: inset 0 0 0 1px var(--ib-gruen-dunkel); }
+.ib-feld.is-fehler .ib-feld__input, .ib-feld__input[aria-invalid="true"] { border-color: var(--ib-koralle); box-shadow: inset 0 0 0 1px var(--ib-koralle); }
+.ib-feld__hilfe { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel-75); }
+.ib-feld.is-fehler .ib-feld__hilfe { color: var(--ib-koralle); }
+.ib-feld__input:disabled { background: var(--ib-creme-warm); opacity: 0.5; }
+
+/* Checkbox + Radio */
+.ib-wahl { display: inline-flex; align-items: flex-start; gap: var(--ib-abstand-s); cursor: pointer; }
+.ib-wahl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ib-wahl__box {
+  position: relative; flex: none; width: 24px; height: 24px; display: grid; place-items: center;
+  border: 2px solid var(--ib-gruen-dunkel); border-radius: var(--ib-radius-xs); background: var(--ib-weiss); color: var(--ib-weiss);
+  transition: background-color var(--ib-dur-hover) var(--ib-ease-out);
+}
+.ib-wahl__box svg { width: 24px; height: 24px; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset var(--ib-dur-ui) var(--ib-ease-out); }
+.ib-wahl input:checked + .ib-wahl__box { background: var(--ib-gruen-dunkel); }
+.ib-wahl input:checked + .ib-wahl__box svg { stroke-dashoffset: 0; }
+.ib-wahl--radio .ib-wahl__box { border-radius: 50%; }
+.ib-wahl--radio .ib-wahl__box::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ib-gruen-dunkel); transform: scale(0); transition: transform var(--ib-dur-ui) var(--ib-ease-back); }
+.ib-wahl--radio input:checked + .ib-wahl__box { background: var(--ib-weiss); }
+.ib-wahl--radio input:checked + .ib-wahl__box::after { transform: scale(1); }
+.ib-wahl input:focus-visible + .ib-wahl__box { outline: 2px solid var(--ib-gruen-dunkel); outline-offset: 2px; }
+.ib-wahl.is-fehler .ib-wahl__box { border-color: var(--ib-koralle); }
+.ib-wahl-gruppe { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-xs); }
+.ib-wahl-gruppe__optionen { display: flex; flex-wrap: wrap; gap: var(--ib-abstand-s) var(--ib-abstand-xl); }
+.ib-wahl-gruppe legend { font-weight: var(--ib-bold); padding: 0; margin-bottom: var(--ib-abstand-xs); }
+
+/* Meldung – Typ: Erfolg | Fehler */
+.ib-meldung {
+  display: flex; gap: var(--ib-abstand-m); align-items: flex-start;
+  padding: var(--ib-abstand-l) var(--ib-abstand-xl); border-radius: var(--ib-radius-s);
+  background: var(--ib-gruen-dunkel-12);
+}
+.ib-meldung__symbol { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--ib-gruen-hell); font-weight: var(--ib-bold); }
+.ib-meldung__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xs); }
+.ib-meldung__titel { font-weight: var(--ib-bold); }
+.ib-meldung--fehler { background: var(--ib-weiss); box-shadow: inset 0 0 0 2px var(--ib-koralle); }
+.ib-meldung--fehler .ib-meldung__symbol { background: var(--ib-koralle); color: var(--ib-weiss); }
+.ib-meldung--fehler .ib-meldung__titel { color: var(--ib-koralle); }

@@ -1,0 +1,10 @@
+/* Tag – Figma «Tag» (257:964) · Ton: Hell | Invers | Highlight */
+.ib-tag {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  min-height: 32px; padding: var(--ib-abstand-xs) var(--ib-abstand-s);
+  border-radius: var(--ib-radius-voll);
+  background: var(--ib-gruen-dunkel-12); color: var(--ib-gruen-dunkel);
+  font-size: var(--ib-overline); line-height: var(--ib-overline-lh); letter-spacing: 1.2px; text-transform: uppercase;
+}
+.ib-tag--invers { background: var(--ib-weiss-20); color: var(--ib-creme); }
+.ib-tag--highlight { background: var(--ib-orange); }

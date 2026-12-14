@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Kennzahlen-Box – Figma «Kennzahlen-Box» (258:884) · Layout: Breit | Kompakt
+   Zahlen zählen beim Erscheinen hoch (data-ib-zahl, 1.8 s power2.out).
+   ========================================================================== */
+.ib-kennzahlen {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  padding: var(--ib-abstand-m) var(--ib-abstand-xs); border-radius: var(--ib-radius-m);
+  background: var(--ib-gruen-dunkel); color: var(--ib-weiss);
+}
+.ib-kennzahlen__item { display: flex; flex-direction: column; align-items: center; gap: var(--ib-abstand-3xs); padding: 0 var(--ib-abstand-xs); text-align: center; flex: 1; }
+.ib-kennzahlen__zahl { color: var(--ib-gruen-hell); }
+.ib-kennzahlen__bez { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-weiss-85); }
+.ib-kennzahlen__trenner { width: 1px; height: 36px; background: var(--ib-weiss-20); flex: none; }
+@media (min-width: 1024px) {
+  .ib-kennzahlen:not(.ib-kennzahlen--kompakt) { padding: var(--ib-abstand-xl) var(--ib-abstand-m); border-radius: var(--ib-radius-l); }
+  .ib-kennzahlen:not(.ib-kennzahlen--kompakt) .ib-kennzahlen__item { padding: 0 var(--ib-abstand-3xl); flex: none; }
+  .ib-kennzahlen:not(.ib-kennzahlen--kompakt) .ib-kennzahlen__trenner { height: 48px; }
+}

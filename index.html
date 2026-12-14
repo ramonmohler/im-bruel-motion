@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Im Brüel Motion – GSAP-Komponenten-Library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="shared/css/tokens.css">
+<link rel="stylesheet" href="shared/css/base.css">
+<link rel="stylesheet" href="komponenten/tag/tag.css">
+<style>
+  .ux-kopf { display:flex; flex-direction:column; gap:var(--ib-raum-gruppe); }
+  .ux-kopf .ib-lead { max-width: var(--ib-text-max); }
+  .ux-fakten { display:flex; flex-wrap:wrap; gap:var(--ib-abstand-xs); }
+  .ux-schritte { display:grid; gap:var(--ib-raum-raster-gap); counter-reset:s; }
+  @media (min-width:1024px) { .ux-schritte { grid-template-columns:repeat(3,1fr); } }
+  .ux-schritt { background:var(--ib-weiss); border-radius:var(--ib-radius-m); padding:var(--ib-raum-karte-innen); display:flex; flex-direction:column; gap:var(--ib-abstand-xs); }
+  .ux-schritt::before { counter-increment:s; content:counter(s); width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--ib-gruen-hell); font-weight:700; margin-bottom:var(--ib-abstand-xs); }
+  .ux-schritt code, .ux-code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background:var(--ib-gruen-dunkel-12); border-radius:6px; padding:2px 6px; }
+  .ux-gruppe { display:flex; flex-direction:column; gap:var(--ib-abstand-m); }
+  .ux-gruppe__titel { color:var(--ib-gruen-dunkel-75); }
+  .ux-raster { display:grid; gap:var(--ib-abstand-m); grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+  .ux-kachel { position:relative; display:flex; flex-direction:column; gap:var(--ib-abstand-2xs); min-height:160px; padding:var(--ib-abstand-l) var(--ib-abstand-l) var(--ib-abstand-3xl);
+               border-radius:var(--ib-radius-m); background:var(--ib-weiss); text-decoration:none; border:1px solid var(--ib-gruen-dunkel-12); }
+  [data-flaeche="creme-warm"] .ux-kachel { background:var(--ib-creme); }
+  .ux-kachel__titel { font-size:var(--ib-h4); line-height:var(--ib-h4-lh); font-weight:700; }
+  .ux-kachel__text { font-size:var(--ib-klein); line-height:var(--ib-klein-lh); color:var(--ib-gruen-dunkel-75); }
+  .ux-kachel__bewegung { font-size:12px; letter-spacing:1px; text-transform:uppercase; margin-top:auto; padding-top:var(--ib-abstand-s); }
+  .ux-kachel__pfeil { position:absolute; right:var(--ib-abstand-l); bottom:var(--ib-abstand-l); display:inline-block; }
+  .ux-fuss { font-size:var(--ib-klein); color:var(--ib-gruen-dunkel-75); }
+</style>
+</head>
+<body>
+<main>
+  <section class="ib-sektion">
+    <header class="ux-kopf" data-ib-stagger>
+      <img src="shared/img/logo-dunkel.svg" alt="Alterszentrum Im Brüel" width="140" data-ib-item>
+      <h1 class="ib-display" data-ib-split="sofort">Im Brüel Motion</h1>
+      <p class="ib-lead" data-ib-item>Alle Komponenten und Sektionen aus dem Figma-Design-System – 1:1 als HTML/CSS umgesetzt, mit den GSAP-Animationen aus dem Prototyp. Jede Seite zeigt die Bewegung live; «&lt;/&gt; Code» öffnet Markup, CSS, JavaScript und das WordPress-Template.</p>
+      <div class="ux-fakten" data-ib-item>
+        <span class="ib-tag">GSAP 3.13 + ScrollTrigger + SplitText</span>
+        <span class="ib-tag">16 Komponenten</span>
+        <span class="ib-tag">21 Sektionen</span>
+        <span class="ib-tag">WordPress-Template-Parts</span>
+        <span class="ib-tag">prefers-reduced-motion</span>
+      </div>
+    </header>
+  </section>
+
+  <section class="ib-sektion" data-flaeche="creme-warm">
+    <div class="ib-stack ib-stack--gruppe">
+      <h2 class="ib-h3" data-ib-reveal>So wird es eingesetzt</h2>
+      <div class="ux-schritte" data-ib-stagger>
+        <div class="ux-schritt" data-ib-item><strong>Dateien ins Theme</strong><span><code>dist/ib-motion.css</code>, <code>dist/ib-motion.js</code> und <code>dist/icons.svg</code> nach <code>assets/ib-motion/</code>, die <code>*.php</code> nach <code>template-parts/</code>.</span></div>
+        <div class="ux-schritt" data-ib-item><strong>Einbinden</strong><span><code>wordpress/functions-ib-motion.php</code> in die <code>functions.php</code> laden – lädt GSAP, Schrift, Library und stellt <code>ib_icon()</code> bereit.</span></div>
+        <div class="ux-schritt" data-ib-item><strong>Markup verwenden</strong><span>Bewegung steckt in <code>data-ib-*</code>-Attributen. Keine seitenspezifischen Skripte nötig – siehe README und die Notizen jeder Demo.</span></div>
+      </div>
+      <p class="ux-fuss" data-ib-reveal>Grundlagen (Farben, Schrift, Abstände, Bewegungs-Tokens): <a href="grundlagen/index.html">Grundlagen ansehen →</a></p>
+    </div>
+  </section>
+
+  <section class="ib-sektion">
+    <div class="ib-stack ib-stack--block">
+      <h2 class="ib-h2" data-ib-split>Komponenten</h2>
+    <section class="ux-gruppe">
+      <h3 class="ib-overline ux-gruppe__titel">Atome</h3>
+      <div class="ux-raster" data-ib-stagger>
+      <a class="ux-kachel" href="komponenten/button/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Button</span>
+        <span class="ux-kachel__text">Primär, Sekundär, Ghost, Akzent · Gross/Klein</span>
+        <span class="ux-kachel__bewegung">Pfeil rückt, Press-Scale</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/icon-button/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Icon-Button</span>
+        <span class="ux-kachel__text">S/M/L · Primär, Hell, Dezent, Transparent</span>
+        <span class="ux-kachel__bewegung">Icon rückt in Pfeilrichtung</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/tag/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Tag</span>
+        <span class="ux-kachel__text">Hell, Invers, Highlight</span>
+        <span class="ux-kachel__bewegung">–</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/tabs/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Tabs</span>
+        <span class="ux-kachel__text">Weisse Leiste, aktive Creme-Pille</span>
+        <span class="ux-kachel__bewegung">Indikator gleitet, Panels wechseln gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/kontakt-pille/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Kontakt-Pille</span>
+        <span class="ux-kachel__text">E-Mail / Telefon · Hell/Weiss</span>
+        <span class="ux-kachel__bewegung">Icon wippt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/aufzaehlung/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Aufzählung</span>
+        <span class="ux-kachel__text">Punkt gruen-hell + Body</span>
+        <span class="ux-kachel__bewegung">Punkte gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      </div>
+    </section>
+    <section class="ux-gruppe">
+      <h3 class="ib-overline ux-gruppe__titel">Moleküle</h3>
+      <div class="ux-raster" data-ib-stagger>
+      <a class="ux-kachel" href="komponenten/akkordeon/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Akkordeon</span>
+        <span class="ux-kachel__text">Zu / Offen, eine Frage offen</span>
+        <span class="ux-kachel__bewegung">Höhe auf auto, Icon dreht</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/listenzeile/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Listenzeile</span>
+        <span class="ux-kachel__text">Download, Link, Preis</span>
+        <span class="ux-kachel__bewegung">Zeilen gestaffelt, Pfeil rückt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/kennzahlen/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Kennzahlen-Box</span>
+        <span class="ux-kachel__text">Breit / Kompakt</span>
+        <span class="ux-kachel__bewegung">Zahlen zählen hoch</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/sektionskopf/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Sektionskopf</span>
+        <span class="ux-kachel__text">Sektion / Seitentitel · zentriert/links</span>
+        <span class="ux-kachel__bewegung">Titelzeilen aus der Maske</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/formular/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Formular</span>
+        <span class="ux-kachel__text">Feld, Auswahl, Textfeld, Checkbox, Radio, Meldung</span>
+        <span class="ux-kachel__bewegung">Häkchen zeichnet sich, Fehler schüttelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/news-karte/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">News-Karte</span>
+        <span class="ux-kachel__text">Bild, Meta, Titel, Teaser</span>
+        <span class="ux-kachel__bewegung">Anheben, Bild-Zoom, Pfeil</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/termin-zeile/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Termin-Zeile</span>
+        <span class="ux-kachel__text">Datum-Box, Inhalt, Button</span>
+        <span class="ux-kachel__bewegung">Datum kippt beim Hover</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      </div>
+    </section>
+    <section class="ux-gruppe">
+      <h3 class="ib-overline ux-gruppe__titel">Organismen</h3>
+      <div class="ux-raster" data-ib-stagger>
+      <a class="ux-kachel" href="komponenten/karte/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Karte</span>
+        <span class="ux-kachel__text">Text, Zitat, Bild, Merkmal, Kostenteil, Person</span>
+        <span class="ux-kachel__bewegung">Anheben, Bild-Zoom, Pfeil</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/header/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Header</span>
+        <span class="ux-kachel__text">Desktop-Menü, mobiles Menü, Schriftgrösse</span>
+        <span class="ux-kachel__bewegung">Einblenden, Menü gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="komponenten/footer/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Footer</span>
+        <span class="ux-kachel__text">Logo, Lead, drei Spalten</span>
+        <span class="ux-kachel__bewegung">Spalten gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      </div>
+    </section>
+    </div>
+  </section>
+
+  <section class="ib-sektion" data-flaeche="creme-warm">
+    <div class="ib-stack ib-stack--block">
+      <h2 class="ib-h2" data-ib-split>Sektionen</h2>
+      <p class="ib-body" data-ib-reveal style="max-width:var(--ib-text-max)">Ganze Seitenbausteine wie in Figma («✏️ Design» → Pages). Hintergrund pro Sektion umschaltbar: <code class="ux-code">data-flaeche="creme"</code> oder <code class="ux-code">"creme-warm"</code> (= Figma-Variable <em>sektion/hintergrund</em>).</p>
+      <div class="ux-raster" data-ib-stagger>
+      <a class="ux-kachel" href="sektionen/hero-text-karte/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Hero – Text links, Karte rechts</span>
+        <span class="ux-kachel__text">Vollflächiges Bild mit Display-Titel und Button links unten, Info-Karte «3 Zimmer frei» rechts unten.</span>
+        <span class="ux-kachel__bewegung">Intro: Bild scale 1.18 → 1 (2.2 s), Titelzeilen aus Maske, Button/Karte blenden ein; Wegscrollen: Parallax, Inhalt blendet aus</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/seiteneinstieg/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Seiteneinstieg</span>
+        <span class="ux-kachel__text">Seitentitel mit Lead, darunter Bild mit Kennzahlen-Box oder Bild mit Info-Karte.</span>
+        <span class="ux-kachel__bewegung">Titel sofort aus Maske, Lead-Reveal, Bild scale-in + Parallax, Zahlen zählen hoch</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/bild-text-rechts/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Bild und Text – Bild rechts</span>
+        <span class="ux-kachel__text">Text mit Tag, Titel, Aufzählung und Button links, Bild rechts.</span>
+        <span class="ux-kachel__bewegung">Bild von rechts + Parallax, Titelzeilen aus Maske, Textspalte gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/bild-text-links/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Bild und Text – Bild links</span>
+        <span class="ux-kachel__text">Bild links, Text mit Tag, Titel, Aufzählung und Button rechts.</span>
+        <span class="ux-kachel__bewegung">Bild von links + Parallax, Titelzeilen aus Maske, Textspalte gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/bild-text-telefon/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Bild und Text – Bild links mit Telefon</span>
+        <span class="ux-kachel__text">Dunkle Sektion: Bild links, Text rechts mit hervorgehobener Telefonnummer und Button.</span>
+        <span class="ux-kachel__bewegung">Bild von links + Parallax, Titelzeilen aus Maske, Textspalte gestaffelt, Nummer-Hover</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/bild-mit-karte/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Bild mit Karte</span>
+        <span class="ux-kachel__text">Grosses Bild mit überlagerter Karte (Tag, Titel, Text, Punkte, Button), Karte links oder rechts.</span>
+        <span class="ux-kachel__bewegung">Parallax im Bild, Karte gleitet von ihrer Seite ein, Inhalt gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/bild-mit-karte-kompakt/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Bild mit Karte – kompakt</span>
+        <span class="ux-kachel__text">Bild mit schmaler Karte links: Titel, Punkte mit Trennlinien und Button.</span>
+        <span class="ux-kachel__bewegung">Parallax im Bild, Karte von links, Titelzeilen aus Maske, Punkte gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/einstiegskarten/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Einstiegskarten</span>
+        <span class="ux-kachel__text">Frage als Titel und drei klickbare Einstiegskarten, mobil kompakt mit Pfeil.</span>
+        <span class="ux-kachel__bewegung">Titel aus Maske, Karten gestaffelt, Hover hebt Karte + Pfeil</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/karten-reihe/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Karten – Reihe</span>
+        <span class="ux-kachel__text">Sektionskopf und drei Karten nebeneinander, Kartentyp frei wählbar.</span>
+        <span class="ux-kachel__bewegung">Titel aus Maske, Karten gestaffelt, Hover bei verlinkten Karten</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/karten-nur-text/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Karten – nur Text</span>
+        <span class="ux-kachel__text">Sektionskopf und drei Textkarten ohne Bild und ohne Link.</span>
+        <span class="ux-kachel__bewegung">Titel aus Maske, Karten gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/angebotsraster-umschalter/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Angebotsraster mit Umschalter</span>
+        <span class="ux-kachel__text">Umschalter filtert ein Raster aus Bildkacheln mit Angeboten.</span>
+        <span class="ux-kachel__bewegung">Tabs mit gleitender Pille, Kacheln wechseln gestaffelt, Hover-Zoom</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/karten-raster-tabs-detail/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Karten-Raster mit Tabs und Detail</span>
+        <span class="ux-kachel__text">Tabs wechseln ein Raster aus Merkmal-Karten, darunter eine Detailzeile.</span>
+        <span class="ux-kachel__bewegung">Tabs mit gleitender Pille, Karten wechseln gestaffelt, Detail von unten</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/bildreihe/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Bildreihe</span>
+        <span class="ux-kachel__text">Langer Titel, fünf gestaffelte Bilder und Button.</span>
+        <span class="ux-kachel__bewegung">Titel aus Maske, Fächer von der Mitte, Parallax, Button von unten</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/bildreihe-text/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Bildreihe mit Text</span>
+        <span class="ux-kachel__text">Tagesablauf als Bildreihe mit Zeit und Bildunterschrift, Einleitung hellt Wort für Wort auf.</span>
+        <span class="ux-kachel__bewegung">Wörter hellen auf (Scroll), Fächer von der Mitte, Parallax, Button von unten</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/personen-tabs/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Personen – mit Tabs</span>
+        <span class="ux-kachel__text">Sektionskopf, Tab-Leiste nach Bereich und Personenkarten (Desktop 4, Mobile 2 Spalten) mit Button.</span>
+        <span class="ux-kachel__bewegung">Titel aus Maske, Karten gestaffelt, Pille gleitet beim Tab-Wechsel</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/personen-raster/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Personen – Raster</span>
+        <span class="ux-kachel__text">Gruppentitel mit Anzahl und Raster aus Personenkarten (Karten 2–10 optional).</span>
+        <span class="ux-kachel__bewegung">Titel aus Maske, Karten gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/news-tabs/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">News – mit Tabs</span>
+        <span class="ux-kachel__text">Sektionskopf, Filter-Tabs News/Wochenpläne/Menüplan, drei News-Karten und Button.</span>
+        <span class="ux-kachel__bewegung">Karten gestaffelt, Hover-Anheben, Panel-Wechsel gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/faq-ansprechpersonen/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">FAQ mit Ansprechpersonen</span>
+        <span class="ux-kachel__text">Akkordeon mit häufigen Fragen links, Ansprechpersonen als Personenkarten rechts.</span>
+        <span class="ux-kachel__bewegung">Akkordeon Höhe auf auto, Personen gestaffelt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/video-slider/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Video-Slider</span>
+        <span class="ux-kachel__text">Team-Videos als Scroll-Snap-Slider mit Play-Button, Bildunterschrift, Pfeilen und Punkten.</span>
+        <span class="ux-kachel__bewegung">Slider scale-in, Parallax im Video-Still, Punkte wachsen</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/zwei-spalten-text-button/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Zwei Spalten – Text mit Button</span>
+        <span class="ux-kachel__text">Zwei gleich breite Blöcke Feedback (dunkelgrün) und Spenden (Foto mit Verlauf) mit Button.</span>
+        <span class="ux-kachel__bewegung">Blöcke von links/rechts, Foto-Parallax</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      <a class="ux-kachel" href="sektionen/sprungnavigation/index.html" data-ib-hover data-ib-item>
+        <span class="ux-kachel__titel">Sprungnavigation</span>
+        <span class="ux-kachel__text">Pillen-Leiste mit Anker-Links zu Abschnitten der Seite, optional sticky.</span>
+        <span class="ux-kachel__bewegung">Scrollspy: Creme-Pille gleitet zum aktiven Abschnitt</span>
+        <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ib-sektion">
+    <p class="ux-fuss">Vorlage für die Umsetzung der Website Alterszentrum «Im Brüel», Aesch. Inhalte mit [Platzhalter] sind noch zu ergänzen. Bewegung reduziert testen: <a href="?reduced=1">?reduced=1</a> an jede URL hängen.</p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>if(new URLSearchParams(location.search).get('reduced')==='1')document.documentElement.classList.add('ib-reduced')</script>
+<script src="shared/js/ib-motion.js"></script>
+</body>
+</html>

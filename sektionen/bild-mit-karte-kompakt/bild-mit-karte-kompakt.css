@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Sektion «Bild mit Karte – kompakt»
+   Figma: Desktop 278:9198 · Mobile 278:9219 · Wide 294:9954
+   Aufbau
+     Desktop: Bildrahmen (volle Inhaltsbreite, 560 px hoch, Radius l) mit Bild als Hintergrund;
+              Karte 440 px, 24 px vom Rand oben/links/unten, Innenabstand 2xl, Radius m,
+              Fläche Creme. Inhalt oben, Button unten (space-between).
+     Mobile:  Bild 280 px oben, Karte darunter (Innen 32 / 20 px, Rand 1 px Grün 12 %,
+              unten Radius l), gemeinsamer Radius l.
+     Karte: H2 (mit Zeilenumbruch) · Punkte (Linie + Titel Body Bold/H4 + optional Text
+            Klein/Body, Abstand xs) · Button; Abstand l (20 px)
+   Bewegung
+     Bild: Parallax im Rahmen (data-ib-parallax) · Karte: data-ib-reveal="links"
+     Titel: Zeilen aus Maske (data-ib-split) · Punkte + Button: data-ib-stagger
+   ========================================================================== */
+.ib-s-bmkk__rahmen {
+  position: relative; display: flex; flex-direction: column;
+  border-radius: var(--ib-radius-l); overflow: hidden;
+}
+.ib-s-bmkk__rahmen > .ib-bild { height: 280px; border-radius: 0; }
+
+.ib-s-bmkk__karte {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--ib-abstand-l);
+  padding: var(--ib-abstand-2xl) var(--ib-abstand-l);
+  border: 1px solid var(--ib-gruen-dunkel-12); border-top: 0;
+  border-radius: 0 0 var(--ib-radius-l) var(--ib-radius-l);
+  background: var(--ib-creme); color: var(--ib-gruen-dunkel);
+}
+.ib-s-bmkk__oben { align-self: stretch; display: flex; flex-direction: column; gap: var(--ib-abstand-l); }
+
+.ib-s-bmkk__punkte { display: flex; flex-direction: column; gap: var(--ib-abstand-l); padding: 0; margin: 0; list-style: none; }
+.ib-s-bmkk__punkt {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-xs);
+  padding-top: var(--ib-abstand-l); border-top: 1px solid var(--ib-gruen-dunkel-12);
+}
+.ib-s-bmkk__punkt-titel { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); }
+.ib-s-bmkk__punkt-text { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+
+@media (min-width: 1024px) {
+  .ib-s-bmkk__rahmen { flex-direction: row; min-height: 560px; padding: var(--ib-abstand-xl); }
+  .ib-s-bmkk__rahmen > .ib-bild { position: absolute; inset: 0; height: auto; z-index: 0; }
+  .ib-s-bmkk__karte {
+    position: relative; z-index: 1;
+    width: 440px; max-width: 100%;
+    padding: var(--ib-abstand-2xl);
+    border: 0; border-radius: var(--ib-radius-m);
+  }
+  .ib-s-bmkk__punkt-titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+  .ib-s-bmkk__punkt-text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+}

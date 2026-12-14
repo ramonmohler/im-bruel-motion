@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bild und Text – Bild rechts – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/aufzaehlung/aufzaehlung.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="bild-text-rechts.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Bild und Text – Bild rechts" data-demo-gruppe="Sektionen" data-figma="275:6015" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/aufzaehlung/aufzaehlung.css ../../komponenten/button/button.css bild-text-rechts.css" data-js="" data-php="bild-text-rechts.php">
+<main>
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<section class="ib-sektion ib-s-btr" data-flaeche="creme">
+  <div class="ib-s-btr__inhalt">
+    <div class="ib-bild ib-s-btr__bild" data-ib-reveal="rechts">
+      <img src="../../shared/img/foto/wohnen-pflege.jpg" alt="Bewohner zeigt einer Bewohnerin ein Fotoalbum" loading="lazy" data-ib-parallax>
+    </div>
+    <div class="ib-s-btr__text" data-ib-stagger>
+      <div data-ib-item><span class="ib-tag">Villa Theresa</span></div>
+      <h2 class="ib-h2 ib-s-btr__titel" data-ib-split>Demenz-Heimat <br>Villa Theresa.</h2>
+      <p class="ib-body" data-ib-item>In zwei familiären Wohngruppen finden Menschen mit Demenz Sicherheit und Geborgenheit. Ein klarer Tagesablauf mit Musik, Bewegung und Gedächtnistraining gibt Halt.</p>
+      <ul class="ib-liste" role="list">
+        <li data-ib-item>Geschützter Garten zum Verweilen</li>
+        <li data-ib-item>Kleine, familiäre Wohngruppen</li>
+        <li data-ib-item>Fachpersonen für Demenz rund um die Uhr</li>
+      </ul>
+      <div data-ib-item>
+<a class="ib-btn" href="#">
+  <span>Villa Theresa kennenlernen</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Bild und Text – Bild rechts</h3>
+<p>Text links (Tag, H2, Body, Aufzählung, Button), Bild rechts 600 × 580 (48 %). Mobile: Bild oben (300 px), Text darunter.
+Props: Bild, Tag, Titel (<code>\n</code> = Umbruch nur Desktop), Text, Punkte (optional), Button, Fläche.
+Die Aufzählung nutzt das CSS der Komponente «Aufzählung», aber ohne eigenes <code>data-ib-stagger</code> – die Punkte laufen in der Staffel der Textspalte mit.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (88 %)</td><td>Bild: <code>data-ib-reveal="rechts"</code> – Desktop x 40 → 0, Mobile y 30 → 0, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild im Rahmen: scale 1.15, yPercent −6 → 6 (<code>data-ib-parallax</code>)</td><td>an Scroll gekoppelt</td><td>linear</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Tag, Text, Punkte, Button nacheinander: y 48 → 0, einblenden (Mobile: y 32, je Element)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover Button</td><td>Pfeil rückt 4 px nach rechts</td><td>200 ms</td><td>ease-out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

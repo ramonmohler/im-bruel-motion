@@ -1,0 +1,15 @@
+/* ==========================================================================
+   News-Karte – Figma «News-Karte» (299:10374)
+   Bild (Radius bild) · Meta: Tag + Datum · Titel H4 · Teaser · «Weiterlesen →»
+   Bewegung: data-ib-hover (Anheben, Bild-Zoom, Pfeil), in Rastern data-ib-item.
+   ========================================================================== */
+.ib-news { position: relative; display: flex; flex-direction: column; gap: var(--ib-abstand-m); color: var(--ib-gruen-dunkel); }
+.ib-news .ib-bild { aspect-ratio: 400 / 260; }
+.ib-news__meta { display: flex; align-items: center; gap: var(--ib-abstand-s); }
+.ib-news__datum { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel-75); }
+.ib-news__titel { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); }
+.ib-news__titel a { text-decoration: none; }
+.ib-news__titel a::after { content: ""; position: absolute; inset: 0; } /* ganze Karte klickbar */
+.ib-news__teaser { color: var(--ib-gruen-dunkel-75); }
+.ib-news__link { font-weight: var(--ib-bold); display: inline-flex; gap: var(--ib-abstand-xs); }
+.ib-news__link [data-ib-hover-pfeil] { display: inline-block; }

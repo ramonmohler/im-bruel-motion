@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Akkordeon – Figma «Akkordeon» (258:811) · Zustand: Zu | Offen
+   Zu:    creme, 1 px Rand gruen-dunkel-12, Icon-Button Primär M mit «+»
+   Offen: gruen-dunkel, Text weiss, Icon «−»
+   Bewegung: Höhe 0 → auto (GSAP, 450 ms power3.out), Antwort blendet mit 8 px ein.
+   ========================================================================== */
+.ib-akkordeon-liste { display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
+.ib-akkordeon {
+  border: 1px solid var(--ib-gruen-dunkel-12); border-radius: var(--ib-radius-s);
+  background: var(--ib-creme); color: var(--ib-gruen-dunkel);
+  transition: background-color var(--ib-dur-ui) var(--ib-ease-out), border-color var(--ib-dur-ui) var(--ib-ease-out), color var(--ib-dur-ui) var(--ib-ease-out);
+}
+.ib-akkordeon.is-offen { background: var(--ib-gruen-dunkel); border-color: var(--ib-gruen-dunkel); color: var(--ib-weiss); }
+.ib-akkordeon__kopf {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--ib-abstand-m);
+  padding: var(--ib-abstand-m) var(--ib-abstand-l); border: 0; background: none; color: inherit; text-align: left;
+  font-size: var(--ib-body); line-height: var(--ib-body-lh); font-weight: var(--ib-bold);
+}
+.ib-akkordeon__kopf .ib-iconbtn { position: relative; }
+.ib-akkordeon__kopf .ib-iconbtn .ib-icon { position: absolute; transition: transform var(--ib-dur-move) var(--ib-ease-out), opacity var(--ib-dur-ui); }
+.ib-akkordeon__kopf .ib-icon--minus { opacity: 0; transform: rotate(-90deg); }
+.ib-akkordeon.is-offen .ib-icon--plus { opacity: 0; transform: rotate(90deg); }
+.ib-akkordeon.is-offen .ib-icon--minus { opacity: 1; transform: none; }
+.ib-akkordeon__panel { overflow: hidden; }
+.ib-akkordeon__antwort { padding: 0 var(--ib-abstand-l) var(--ib-abstand-m); font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+.ib-akkordeon__antwort > * + * { margin-top: var(--ib-abstand-xs); }

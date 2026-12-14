@@ -1,0 +1,12 @@
+/* Kontakt-Pille – Figma «Kontakt-Pille» (257:986) · Ton: Hell | Weiss
+   Hover: Icon wippt (scale 1.12, −6°, back.out) – wie Karten-Icons im Prototyp */
+.ib-pille {
+  display: inline-flex; align-items: center; gap: var(--ib-abstand-xs);
+  min-height: 36px; padding: 0 var(--ib-abstand-m) 0 var(--ib-abstand-s);
+  border-radius: var(--ib-radius-voll); background: var(--ib-gruen-dunkel-12); color: var(--ib-gruen-dunkel);
+  font-size: var(--ib-label); line-height: var(--ib-label-lh); font-weight: var(--ib-bold); text-decoration: none;
+}
+.ib-pille--weiss { background: var(--ib-weiss); }
+.ib-pille .ib-icon { transition: transform var(--ib-dur-move) var(--ib-ease-back); }
+@media (hover: hover) and (pointer: fine) { .ib-pille:hover .ib-icon { transform: scale(1.12) rotate(-6deg); } }
+.ib-pille:active { transform: scale(0.97); }

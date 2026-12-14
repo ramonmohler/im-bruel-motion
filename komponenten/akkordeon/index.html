@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akkordeon – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../icon-button/icon-button.css">
+<link rel="stylesheet" href="akkordeon.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Akkordeon" data-demo-gruppe="Moleküle" data-figma="258:811" data-tiefe="../../" data-css="../icon-button/icon-button.css akkordeon.css" data-js="" data-php="akkordeon.php">
+<main class="demo-buehne">
+<!-- demo:start -->
+<div class="ib-akkordeon-liste" data-ib-akkordeon style="max-width:612px">
+  <div class="ib-akkordeon is-offen">
+    <h3><button class="ib-akkordeon__kopf" type="button" aria-expanded="true" aria-controls="akk-1">
+      <span>Was kostet ein Platz im Brüel?</span>
+      <span class="ib-iconbtn" aria-hidden="true"><svg class="ib-icon ib-icon--plus" aria-hidden="true"><use href="../../shared/img/icons.svg#plus"/></svg><svg class="ib-icon ib-icon--minus" aria-hidden="true"><use href="../../shared/img/icons.svg#minus"/></svg></span>
+    </button></h3>
+    <div class="ib-akkordeon__panel" id="akk-1"><div class="ib-akkordeon__antwort"><p>Die Kosten setzen sich aus Pension, Betreuung und Pflege zusammen. [Platzhalter – mit Tarifen ergänzen]</p></div></div>
+  </div>
+  <div class="ib-akkordeon">
+    <h3><button class="ib-akkordeon__kopf" type="button" aria-expanded="false" aria-controls="akk-2">
+      <span>Wie schnell ist ein Ferienbett verfügbar?</span>
+      <span class="ib-iconbtn" aria-hidden="true"><svg class="ib-icon ib-icon--plus" aria-hidden="true"><use href="../../shared/img/icons.svg#plus"/></svg><svg class="ib-icon ib-icon--minus" aria-hidden="true"><use href="../../shared/img/icons.svg#minus"/></svg></span>
+    </button></h3>
+    <div class="ib-akkordeon__panel" id="akk-2"><div class="ib-akkordeon__antwort"><p>[Platzhalter – Antwort ergänzen]</p></div></div>
+  </div>
+  <div class="ib-akkordeon">
+    <h3><button class="ib-akkordeon__kopf" type="button" aria-expanded="false" aria-controls="akk-3">
+      <span>Wer hilft mir bei der Finanzierung?</span>
+      <span class="ib-iconbtn" aria-hidden="true"><svg class="ib-icon ib-icon--plus" aria-hidden="true"><use href="../../shared/img/icons.svg#plus"/></svg><svg class="ib-icon ib-icon--minus" aria-hidden="true"><use href="../../shared/img/icons.svg#minus"/></svg></span>
+    </button></h3>
+    <div class="ib-akkordeon__panel" id="akk-3"><div class="ib-akkordeon__antwort"><p>Unsere Bewohneradministration berät Sie gerne. [Platzhalter]</p></div></div>
+  </div>
+</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Akkordeon</h3><p>Eine Frage offen (Standard). Mehrere gleichzeitig: <code>data-ib-akkordeon="mehrere"</code>. Funktioniert ohne GSAP.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Klick</td><td>Höhe 0 → auto</td><td>450 ms (zu: 300 ms)</td><td>power3.out / power2.inOut</td></tr><tr><td></td><td>Antwort: y 8 → 0, einblenden</td><td>400 ms, +100 ms</td><td>power3.out</td></tr><tr><td></td><td>Fläche creme → dunkelgrün, «+» dreht zu «−»</td><td>300 / 450 ms</td><td>CSS ease-out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

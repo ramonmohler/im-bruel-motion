@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Sektion «Hero – Text links, Karte rechts»
+   Figma: Desktop 278:8956 · Mobile 278:8987 · Wide 294:9912
+   Aufbau
+     Sektion (Rand 12 px Mobile / 24 px Desktop, ohne vertikales Padding)
+     └ Bühne (Höhe --ib-hero-hoehe, Radius l, overflow hidden)
+        ├ Bild (cover) + Verlauf 50 % → Schwarz 80 %
+        └ Ebene (wird beim Wegscrollen ausgeblendet)
+           ├ Text links unten: Display-Titel (weiss) + Button
+           └ Karte rechts unten (nur ≥ 1024 px): «3 Zimmer frei», Text, Live-Punkt
+   Bewegung (hero-text-karte.js + ib-motion)
+     Laden:   Bild scale 1.18 → 1 (2.2 s, power3.out), Titelzeilen aus Maske
+              (data-ib-split="sofort"), Button + Karte blenden von unten ein.
+     Scroll:  Bild Parallax (yPercent 0 → 12), Ebene blendet aus und steigt 60 px.
+   ========================================================================== */
+.ib-s-hero {
+  padding-block: 0;
+  padding-inline: var(--ib-abstand-s);
+}
+
+.ib-s-hero__buehne {
+  position: relative;
+  overflow: hidden;
+  height: var(--ib-hero-hoehe);
+  border-radius: var(--ib-radius-l);
+  background: var(--ib-grau);
+  isolation: isolate;
+}
+.ib-s-hero__bild { position: absolute; inset: 0; z-index: -1; }
+.ib-s-hero__bild img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.ib-s-hero__bild::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.8) 100%);
+}
+
+.ib-s-hero__ebene { position: absolute; inset: 0; pointer-events: none; }
+.ib-s-hero__ebene > * { pointer-events: auto; }
+
+.ib-s-hero__text {
+  position: absolute; left: var(--ib-abstand-l); bottom: 26px;
+  width: min(var(--ib-hero-text), 100% - 2 * var(--ib-abstand-l));
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-l);
+}
+.ib-s-hero__titel { color: var(--ib-weiss); }
+
+/* Info-Karte (in Figma «Hero Karte») – nur Desktop/Wide */
+.ib-s-hero__karte { display: none; }
+
+@media (min-width: 1024px) {
+  .ib-s-hero { padding-inline: var(--ib-abstand-xl); }
+  .ib-s-hero__text { left: var(--ib-abstand-4xl); bottom: 46px; }
+  .ib-s-hero__karte {
+    position: absolute; right: 46px; bottom: 30px; width: 260px;
+    display: flex; flex-direction: column; gap: var(--ib-abstand-s);
+    padding: var(--ib-abstand-l);
+    border-radius: var(--ib-radius-m);
+    background: var(--ib-creme); opacity: 0.95;
+    color: var(--ib-gruen-dunkel); text-decoration: none;
+  }
+  .ib-s-hero__karte-titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); font-weight: var(--ib-bold); }
+  .ib-s-hero__karte-titel em { font-style: normal; color: var(--ib-gruen-hell); }
+  .ib-s-hero__karte-text,
+  .ib-s-hero__stand { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+  .ib-s-hero__stand { display: flex; align-items: center; gap: var(--ib-abstand-xs); }
+  .ib-s-hero__stand::before {
+    content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--ib-gruen-hell);
+  }
+}

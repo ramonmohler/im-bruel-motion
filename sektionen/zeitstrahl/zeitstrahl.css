@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Sektion «Zeitstrahl» (Tagesablauf «Ein Tag, fünf Momente»)
+   Figma: Desktop 278:10844 · Mobile 278:10972 · Wide 294:10003
+          Interaktive Timeline = Component Set «Tagesablauf Timeline» (Desktop 225:919, Mobile 225:1328)
+   Aufbau: Sektionskopf (Tag, H2, Text) → Zeitachse mit 5 Stopps (Punkt, Tageszeit, Thema)
+           → Karte der aktiven Tageszeit (Bild 580 × 440 | Kopfzeile «Vormittag · 2 von 5»,
+           H2, Body, Angebots-Chips, Navigation Zurück/Weiter).
+           Mobile: Stopp-Namen gekürzt (Vorm., Nachm.), ohne Thema; Karte gestapelt.
+   Punkt-Zustände (Figma «Punkt – past/active/future»):
+           vergangen = 14 px gruen-hell · aktiv = 30 px gruen-hell mit Kern 10 px gruen-dunkel
+           · zukunft = 14 px creme mit 2 px Rand gruen-dunkel-12. Mobile 12 / 24 px.
+   Bewegung (zeitstrahl.js):
+           Scroll (scrub): Linie zeichnet sich von links nach rechts, Punkte ploppen
+           nacheinander auf, Tageszeiten blenden ein.
+           Klick/Pfeiltasten/Weiter-Zurück: Fortschrittslinie gleitet zum Stopp,
+           Punkte wechseln den Zustand, Karte wechselt (Tabs-Logik aus ib-motion.js).
+   Abweichung: Figma-Effekt «Schatten/Karte» auf der Karte weggelassen (DS: keine Schatten).
+   Benötigt: tag.css, sektionskopf.css
+   ========================================================================== */
+.ib-s-zeit { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-zeit .ib-kopf .ib-tag { color: var(--ib-gruen-dunkel-75); }
+.ib-s-zeit__timeline { display: flex; flex-direction: column; gap: var(--ib-abstand-xl); }
+
+/* ---------- Zeitachse ---------- */
+.ib-s-zeit__achse {
+  --ib-zeit-spur: 24px;       /* Höhe der Punkt-Zeile */
+  --ib-zeit-punkt: 12px;      /* Punkt vergangen/zukunft */
+  --ib-zeit-aktiv: 2;         /* Faktor aktiver Punkt (24 / 12) */
+  position: relative; display: flex;
+}
+.ib-s-zeit__spur {
+  position: absolute; left: 10%; right: 10%; top: calc(var(--ib-zeit-spur) / 2 - 1.5px); height: 3px;
+  background: var(--ib-gruen-dunkel-12); transform-origin: left center; pointer-events: none;
+}
+.ib-s-zeit__linie {
+  position: absolute; inset: 0; background: var(--ib-gruen-hell);
+  transform-origin: left center; transform: scaleX(0.25);
+}
+.ib-s-zeit__stopp {
+  position: relative; flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--ib-abstand-xs);
+  padding: 0; border: 0; background: none; color: var(--ib-gruen-dunkel-75); text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.ib-s-zeit__punkt-zeile { display: grid; place-items: center; width: 100%; height: var(--ib-zeit-spur); }
+.ib-s-zeit__punkt-rahmen { display: grid; place-items: center; }  /* wird beim Scrollen skaliert (JS) */
+.ib-s-zeit__punkt {
+  position: relative; display: grid; place-items: center;
+  width: var(--ib-zeit-punkt); height: var(--ib-zeit-punkt); border-radius: var(--ib-radius-voll);
+  background: var(--ib-creme); border: 2px solid var(--ib-gruen-dunkel-12);
+  transition: transform var(--ib-dur-move) var(--ib-ease-back);
+}
+.ib-s-zeit__punkt::after {
+  content: ""; width: calc(var(--ib-zeit-punkt) / 3); height: calc(var(--ib-zeit-punkt) / 3);
+  border-radius: var(--ib-radius-voll); background: var(--ib-gruen-dunkel);
+  transform: scale(0); transition: transform var(--ib-dur-ui) var(--ib-ease-out);
+}
+.ib-s-zeit__stopp[data-zustand="vergangen"] .ib-s-zeit__punkt,
+.ib-s-zeit__stopp[aria-selected="true"] .ib-s-zeit__punkt { background: var(--ib-gruen-hell); border-color: transparent; }
+.ib-s-zeit__stopp[aria-selected="true"] .ib-s-zeit__punkt { transform: scale(var(--ib-zeit-aktiv)); }
+.ib-s-zeit__stopp[aria-selected="true"] .ib-s-zeit__punkt::after { transform: scale(1); }
+
+.ib-s-zeit__name { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); font-weight: var(--ib-bold); }
+.ib-s-zeit__thema { display: none; }
+/* Mobile: Kurzname sichtbar, voller Name nur für Screenreader */
+.ib-s-zeit__name-lang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ib-s-zeit__thema { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+.ib-s-zeit__stopp[data-zustand="vergangen"], .ib-s-zeit__stopp[aria-selected="true"] { color: var(--ib-gruen-dunkel); }
+.ib-s-zeit__stopp[data-zustand="vergangen"] .ib-s-zeit__thema { color: var(--ib-gruen-dunkel-75); }
+@media (hover: hover) and (pointer: fine) {
+  .ib-s-zeit__stopp:not([aria-selected="true"]):hover .ib-s-zeit__punkt { transform: scale(1.3); }
+}
+
+/* ---------- Karte ---------- */
+.ib-s-zeit__karte[hidden] { display: none; }
+.ib-s-zeit__karte {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-l);
+  padding: var(--ib-abstand-s) var(--ib-abstand-s) var(--ib-abstand-xl);
+  border-radius: var(--ib-radius-l); background: var(--ib-creme);
+}
+.ib-s-zeit__bild { height: 210px; }
+.ib-s-zeit__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-m); padding: 0 var(--ib-abstand-xs); }
+.ib-s-zeit__kopfzeile { display: flex; align-items: center; gap: var(--ib-abstand-s); }
+.ib-s-zeit__tageszeit {
+  padding: var(--ib-abstand-xs) var(--ib-abstand-l); border-radius: var(--ib-radius-voll);
+  background: var(--ib-gruen-dunkel); color: var(--ib-weiss);
+}
+.ib-s-zeit__zaehler { color: var(--ib-gruen-dunkel-75); }
+.ib-s-zeit__text > .ib-body { font-size: var(--ib-lead); line-height: var(--ib-lead-lh); }
+.ib-s-zeit__angebote { display: flex; flex-wrap: wrap; gap: var(--ib-abstand-xs); margin: 0; padding: 0; list-style: none; }
+.ib-s-zeit__angebot {
+  display: inline-flex; align-items: center; gap: var(--ib-abstand-xs);
+  padding: var(--ib-abstand-xs) var(--ib-abstand-m) var(--ib-abstand-xs) var(--ib-abstand-s);
+  border-radius: var(--ib-radius-voll); background: var(--ib-gruen-dunkel-12);
+  font-size: var(--ib-klein); line-height: var(--ib-klein-lh);
+}
+.ib-s-zeit__angebot::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ib-gruen-hell); }
+
+/* Navigation Zurück / Weiter (52 px) */
+.ib-s-zeit__nav { display: flex; align-items: center; gap: var(--ib-abstand-s); padding-top: var(--ib-abstand-xs); }
+.ib-s-zeit__pfeil {
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px; padding: 0;
+  border: 0; border-radius: var(--ib-radius-voll); background: var(--ib-gruen-hell); color: var(--ib-gruen-dunkel);
+  transition: transform var(--ib-dur-press) var(--ib-ease-out);
+}
+.ib-s-zeit__pfeil--zurueck { background: transparent; border: 1.5px solid var(--ib-gruen-dunkel-12); }
+.ib-s-zeit__pfeil .ib-icon { width: 20px; height: 20px; transition: transform var(--ib-dur-hover) var(--ib-ease-out); }
+.ib-s-zeit__pfeil:active { transform: scale(0.94); }
+.ib-s-zeit__pfeil[disabled] { opacity: 0.35; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ib-s-zeit__pfeil--weiter:hover .ib-icon { transform: translateX(3px); }
+  .ib-s-zeit__pfeil--zurueck:hover .ib-icon { transform: translateX(-3px); }
+}
+.ib-s-zeit__weiter-label { font-weight: var(--ib-bold); }
+
+@media (min-width: 1024px) {
+  .ib-s-zeit__timeline { gap: var(--ib-abstand-3xl); }
+  .ib-s-zeit__achse { --ib-zeit-spur: 30px; --ib-zeit-punkt: 14px; --ib-zeit-aktiv: 2.143; }
+  .ib-s-zeit__stopp { gap: var(--ib-abstand-s); padding-bottom: var(--ib-abstand-2xs); }
+  .ib-s-zeit__name { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); }
+  .ib-s-zeit__name-lang { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .ib-s-zeit__thema { display: block; }
+  .ib-s-zeit__name-kurz { display: none; }
+  .ib-s-zeit__stopp[aria-selected="true"] .ib-s-zeit__thema { color: var(--ib-gruen-dunkel); }
+
+  .ib-s-zeit__karte {
+    flex-direction: row; align-items: center; gap: var(--ib-abstand-5xl);
+    padding: var(--ib-abstand-xl); border-radius: var(--ib-radius-xl);
+  }
+  .ib-s-zeit__bild { flex: 0 0 48.3%; height: auto; aspect-ratio: 580 / 440; }
+  .ib-s-zeit__text { flex: 1 1 0; min-width: 0; gap: var(--ib-abstand-l); padding: var(--ib-abstand-xs) var(--ib-abstand-2xl) var(--ib-abstand-xs) 0; }
+  .ib-s-zeit__text > .ib-body { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+  .ib-s-zeit__zaehler { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+  .ib-s-zeit__nav { padding-top: var(--ib-abstand-m); }
+}

@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Termin-Zeile – Figma «Termin-Zeile» (299:10383)
+   Datum-Box 80×88 gruen-dunkel (Tag Kennzahl gruen-hell, Monat Label weiss),
+   Inhalt (Tag, Titel H4, Meta), Button Sekundär Klein «Details».
+   Bewegung: Liste gestaffelt (data-ib-stagger), Datum-Box kippt beim Hover leicht.
+   ========================================================================== */
+.ib-termine { display: flex; flex-direction: column; gap: var(--ib-abstand-s); padding: 0; margin: 0; list-style: none; }
+.ib-termin {
+  display: flex; align-items: center; gap: var(--ib-raum-element);
+  padding: var(--ib-abstand-xl) var(--ib-raum-karte-innen);
+  border-radius: var(--ib-radius-karte); background: var(--ib-weiss);
+}
+.ib-termin__datum {
+  flex: none; width: 80px; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: var(--ib-radius-m); background: var(--ib-gruen-dunkel); text-align: center;
+  transition: transform var(--ib-dur-move) var(--ib-ease-back);
+}
+.ib-termin__tag { color: var(--ib-gruen-hell); }
+.ib-termin__monat { color: var(--ib-weiss); }
+.ib-termin__inhalt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-xs); align-items: flex-start; }
+.ib-termin__meta { color: var(--ib-gruen-dunkel-75); }
+@media (hover: hover) and (pointer: fine) { .ib-termin:hover .ib-termin__datum { transform: rotate(-4deg) scale(1.04); } }
+@media (max-width: 1023px) { .ib-termin { align-items: flex-start; } .ib-termin .ib-btn { display: none; } .ib-termin__datum { width: 64px; height: 72px; } }

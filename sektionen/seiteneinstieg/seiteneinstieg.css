@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Sektion «Seiteneinstieg»
+   Figma: Desktop 276:5841 · Mobile 276:5822 · Wide 294:10228
+   Aufbau (zentriert, Abstand --ib-raum-block)
+     ├ Sektionskopf Typ Seitentitel (h1 Display, ohne Label/Text)
+     ├ Lead (Desktop: Text/Lead · Mobile: Headline/H4), max. --ib-text-max
+     └ Medien – Variante (Figma-Booleans):
+        · «Bild»          Bild 520 px (Mobile 240 px); Kennzahlen-Box Breit im Bild
+                          unten zentriert (Desktop) bzw. Kompakt unter dem Bild (Mobile)
+        · «Bild mit Karte» Bild 480 px, Verlauf 50 % → Schwarz 40 %, Info-Karte rechts unten
+   Bewegung
+     Titel: Zeilen aus Maske sofort (data-ib-split="sofort"); Lead: data-ib-reveal
+     Bild: data-ib-reveal="scale" + Parallax im Rahmen (data-ib-parallax)
+     Kennzahlen: Komponente (Box scale-in, Zahlen zählen hoch)
+     Bild mit Karte: Gruppe data-ib-reveal="scale" (Karte behält ihre 95 % Deckkraft)
+   ========================================================================== */
+.ib-s-einstieg { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
+
+.ib-s-einstieg__kopf { width: 100%; }
+.ib-s-einstieg__lead {
+  max-width: var(--ib-text-max); text-align: center;
+  font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold);
+}
+
+.ib-s-einstieg__medien { width: 100%; display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-einstieg__bildgruppe { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-einstieg__bild { height: 240px; }
+
+/* Kennzahlen (Mobile = Layout Kompakt, volle Breite unter dem Bild) */
+.ib-s-einstieg .ib-kennzahlen { display: flex; align-self: stretch; }
+
+/* Bild mit Karte */
+.ib-s-einstieg__bildkarte { position: relative; display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
+.ib-s-einstieg__bildkarte .ib-bild { height: 240px; }
+.ib-s-einstieg__bildkarte .ib-bild::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.4) 100%);
+}
+.ib-s-einstieg__karte {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-s);
+  padding: var(--ib-abstand-l); border-radius: var(--ib-radius-m);
+  background: var(--ib-creme-warm); color: var(--ib-gruen-dunkel); text-decoration: none;
+}
+.ib-s-einstieg__karte-titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); font-weight: var(--ib-bold); }
+.ib-s-einstieg__karte-titel em { font-style: normal; color: var(--ib-gruen-hell); }
+.ib-s-einstieg__karte-text,
+.ib-s-einstieg__stand { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+.ib-s-einstieg__stand { display: flex; align-items: center; gap: var(--ib-abstand-xs); }
+.ib-s-einstieg__stand::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--ib-gruen-hell); }
+
+@media (min-width: 1024px) {
+  .ib-s-einstieg__lead { font-size: var(--ib-lead); line-height: var(--ib-lead-lh); font-weight: var(--ib-regular); }
+
+  /* Bild mit Kennzahlen-Box Breit, im Bild unten zentriert (Abstand unten 2xl) */
+  .ib-s-einstieg__bildgruppe { position: relative; display: block; }
+  .ib-s-einstieg__bild { height: 520px; }
+  .ib-s-einstieg .ib-kennzahlen {
+    display: inline-flex; position: absolute; left: 0; right: 0; bottom: var(--ib-abstand-2xl);
+    width: max-content; margin-inline: auto;
+  }
+
+  .ib-s-einstieg__bildkarte { display: block; }
+  .ib-s-einstieg__bildkarte .ib-bild { height: 480px; }
+  .ib-s-einstieg__karte {
+    position: absolute; right: 46px; bottom: 30px; width: 260px;
+    background: var(--ib-creme); opacity: 0.95;
+  }
+}

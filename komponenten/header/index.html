@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../button/button.css">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Header" data-demo-gruppe="Organismen" data-figma="263:2897" data-tiefe="../../" data-css="../button/button.css header.css" data-js="header.js" data-php="header.php">
+<main>
+<!-- demo:start -->
+<header class="ib-header" data-ib-header>
+  <a class="ib-header__logo" href="#" aria-label="Alterszentrum Im Brüel – Startseite"><img src="../../shared/img/logo-dunkel.svg" alt=""></a>
+  <nav class="ib-header__nav" aria-label="Hauptnavigation">
+    <ul role="list">
+      <li><a class="ib-nav__link" href="#" aria-current="page">Zuhause</a></li>
+      <li><a class="ib-nav__link" href="#">Pflege</a></li>
+      <li><a class="ib-nav__link" href="#">Eintritt</a></li>
+      <li><a class="ib-nav__link" href="#">Karriere</a></li>
+      <li><a class="ib-nav__link" href="#">Über uns</a></li>
+      <li><a class="ib-nav__link ib-nav__link--spenden" href="#">Spenden</a></li>
+    </ul>
+    <button class="ib-schrift-btn" type="button" data-ib-schrift><small>A</small>A</button>
+    <a class="ib-btn ib-btn--akzent ib-btn--klein" href="#">Kontakt</a>
+  </nav>
+  <div class="ib-header__aktionen ib-header__aktionen--mobil">
+    <button class="ib-schrift-btn" type="button" data-ib-schrift><small>A</small>A</button>
+    <a class="ib-btn ib-btn--akzent ib-btn--klein" href="#">Kontakt</a>
+    <button class="ib-burger" type="button" data-ib-menue-toggle aria-controls="ib-menue" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span></button>
+  </div>
+  <nav class="ib-menue-mobil" id="ib-menue" aria-label="Hauptnavigation mobil">
+    <ul role="list">
+      <li data-ib-menue-item><a href="#">Zuhause</a></li><li data-ib-menue-item><a href="#">Pflege</a></li>
+      <li data-ib-menue-item><a href="#">Eintritt</a></li><li data-ib-menue-item><a href="#">Karriere</a></li>
+      <li data-ib-menue-item><a href="#">Über uns</a></li><li data-ib-menue-item><a href="#" style="color:var(--ib-koralle)">Spenden</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="demo-platzhalter">Fenster schmaler als 1024 px ziehen → mobiles Menü</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Header</h3>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Laden</td><td>Header gleitet von oben ein (y −24 → 0)</td><td>800 ms, +200 ms</td><td>power3.out</td></tr><tr><td>Hover Menü</td><td>Unterstrich wächst von links (scaleX)</td><td>300 ms</td><td>ease-out</td></tr><tr><td>Menü öffnen (mobil)</td><td>Overlay y −12 → 0, Einträge gestaffelt y 16 → 0</td><td>300 ms / 500 ms, versetzt 50 ms</td><td>power3.out</td></tr><tr><td>Burger</td><td>Striche drehen zum ×</td><td>300 ms</td><td>ease-out</td></tr><tr><td>Schrift «A A»</td><td>html.ib-font-lg (112.5 %), gespeichert in localStorage</td><td>–</td><td>–</td></tr></table>
+<p>Esc schliesst das Menü, Fokus springt zurück auf den Burger.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+<script src="header.js"></script>
+
+</body>
+</html>

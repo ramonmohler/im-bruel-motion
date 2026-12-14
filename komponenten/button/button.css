@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Button – Figma «Button» (257:956)
+   Stil: Primär | Sekundär | Ghost | Akzent · Grösse: Gross | Klein
+   Zustände ohne Schatten und ohne Farbwechsel (Figma DS v1.4):
+     Hover     → Pfeil rückt 4 px nach rechts (200 ms, ease-out)
+                 ohne Icon: Button hebt sich 1 px
+     Gedrückt  → scale(0.97), 100 ms
+     Fokus     → 2 px Ring aussen (outline-offset 2 px)
+     Deaktiviert → 40 % Deckkraft
+   ========================================================================== */
+.ib-btn {
+  --ib-btn-bg: var(--ib-gruen-hell);
+  --ib-btn-fg: var(--ib-gruen-dunkel);
+  --ib-btn-bd: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ib-abstand-s);
+  min-height: 48px;
+  padding: var(--ib-abstand-xs) var(--ib-abstand-xs) var(--ib-abstand-xs) var(--ib-abstand-l);
+  border: 2px solid var(--ib-btn-bd);
+  border-radius: var(--ib-radius-voll);
+  background: var(--ib-btn-bg);
+  color: var(--ib-btn-fg);
+  font-size: var(--ib-label); line-height: var(--ib-label-lh); font-weight: var(--ib-bold); letter-spacing: 0.2px;
+  text-decoration: none; white-space: nowrap;
+  transition: transform var(--ib-dur-press) var(--ib-ease-out);
+}
+.ib-btn--sekundaer { --ib-btn-bg: transparent; --ib-btn-bd: var(--ib-gruen-dunkel); }
+.ib-btn--ghost     { --ib-btn-bg: var(--ib-gruen-dunkel-12); }
+.ib-btn--akzent    { --ib-btn-bg: var(--ib-koralle); --ib-btn-fg: var(--ib-weiss); }
+.ib-btn--klein     { min-height: 36px; padding: 0 var(--ib-abstand-m); }
+/* Rand 2 px bei Sekundär ist Teil der Box: Padding ausgleichen */
+.ib-btn:not(.ib-btn--sekundaer) { border-width: 0; }
+
+.ib-btn__icon {
+  display: grid; place-items: center; flex: none;
+  width: 32px; height: 32px; border-radius: var(--ib-radius-voll);
+  background: var(--ib-weiss); color: var(--ib-gruen-dunkel);
+}
+.ib-btn__icon .ib-icon { transition: transform var(--ib-dur-hover) var(--ib-ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .ib-btn:hover .ib-btn__icon .ib-icon { transform: translateX(4px); }
+  .ib-btn:not(:has(.ib-btn__icon)):hover { transform: translateY(-1px); }
+}
+.ib-btn:focus-visible .ib-btn__icon .ib-icon { transform: translateX(4px); }
+.ib-btn:active { transform: scale(0.97); }
+.ib-btn:focus-visible { outline: 2px solid var(--ib-gruen-dunkel); outline-offset: 2px; }
+.ib-btn[disabled], .ib-btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }

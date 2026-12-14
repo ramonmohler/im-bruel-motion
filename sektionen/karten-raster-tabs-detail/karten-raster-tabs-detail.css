@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Sektion «Karten-Raster mit Tabs und Detail»
+   Figma: Desktop 278:11234 · Mobile 278:11279 · Wide 294:10066
+   Aufbau: Sektionskopf (Tag, H2 – Desktop mit festem Umbruch) · Tabs (Komponente «Tabs»
+           auf Grün-hell-Leiste) · Raster aus Merkmal-Karten (Karte Typ Merkmal, Creme auf
+           Creme-warm) · Detailzeile (Klein, gedämpft, zentriert, max. Textbreite).
+     Desktop: 3 Spalten, Abstand 24 (Zeilen und Spalten).
+     Mobile:  1 Spalte, Abstand 12; Detailzeile in Body-Grösse.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Tabs + Detailzeile von unten
+             (data-ib-reveal), Karten gestaffelt. Tab-Wechsel über ib-motion Tabs
+             (Pille gleitet, Karten wechseln gestaffelt).
+   Benötigt: tabs.css, karte.css, tag.css, sektionskopf.css
+   ========================================================================== */
+.ib-s-zimmer { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-zimmer__umbruch { display: none; }
+.ib-s-zimmer [data-ib-tabs] { align-items: center; }
+.ib-s-zimmer .ib-tabs__liste { gap: var(--ib-abstand-s); background: var(--ib-gruen-hell); }
+
+.ib-s-zimmer__raster { display: grid; gap: var(--ib-abstand-s); width: 100%; }
+.ib-s-zimmer__raster[hidden] { display: none; }
+
+.ib-s-zimmer__detail {
+  align-self: center; max-width: var(--ib-text-max); text-align: center;
+  font-size: var(--ib-body); line-height: var(--ib-body-lh); color: var(--ib-gruen-dunkel-75);
+}
+
+@media (min-width: 1024px) {
+  .ib-s-zimmer__umbruch { display: inline; }
+  .ib-s-zimmer__raster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-abstand-xl); }
+  .ib-s-zimmer__detail { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+}

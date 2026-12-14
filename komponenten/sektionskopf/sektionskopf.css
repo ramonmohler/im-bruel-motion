@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Sektionskopf – Figma «Sektionskopf» (273:4711)
+   Typ: Sektion (H2) | Seitentitel (Display + Breadcrumb) · Ausrichtung: Zentriert | Links
+   Bewegung: Tag + Text gestaffelt (data-ib-stagger), Titelzeilen aus Maske (data-ib-split).
+   ========================================================================== */
+.ib-kopf { display: flex; flex-direction: column; gap: var(--ib-abstand-m); align-items: flex-start; }
+.ib-kopf--zentriert { align-items: center; text-align: center; }
+.ib-kopf__titel { max-width: var(--ib-titel-max); }
+.ib-kopf__text { max-width: var(--ib-text-max); }
+.ib-kopf__breadcrumb { display: flex; flex-wrap: wrap; gap: var(--ib-abstand-xs); font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel-75); padding: 0; margin: 0; list-style: none; }
+.ib-kopf__breadcrumb li + li::before { content: "›"; margin-right: var(--ib-abstand-xs); }
+.ib-kopf__breadcrumb a { text-decoration: none; }
+.ib-kopf__breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }

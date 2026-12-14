@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Im Brüel – Basis
+   Reset, Textstile (= Figma-Textstile), Layout-Raster, Sektion, Icons.
+   Benötigt: tokens.css
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--ib-font);
+  font-size: var(--ib-body);
+  line-height: var(--ib-body-lh);
+  color: var(--ib-gruen-dunkel);
+  background: var(--ib-creme);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ib-gruen-dunkel); outline-offset: 2px; }
+.ib-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Textstile (Figma «Text styles») ---------- */
+.ib-display  { font-size: var(--ib-display);  line-height: var(--ib-display-lh);  font-weight: var(--ib-bold); letter-spacing: -1px; }
+.ib-h2       { font-size: var(--ib-h2);       line-height: var(--ib-h2-lh);       font-weight: var(--ib-bold); letter-spacing: -0.5px; }
+.ib-h3       { font-size: var(--ib-h3);       line-height: var(--ib-h3-lh);       font-weight: var(--ib-bold); }
+.ib-h4       { font-size: var(--ib-h4);       line-height: var(--ib-h4-lh);       font-weight: var(--ib-bold); }
+.ib-lead     { font-size: var(--ib-lead);     line-height: var(--ib-lead-lh);     font-weight: var(--ib-regular); }
+.ib-body     { font-size: var(--ib-body);     line-height: var(--ib-body-lh);     font-weight: var(--ib-regular); }
+.ib-body-b   { font-size: var(--ib-body);     line-height: var(--ib-body-lh);     font-weight: var(--ib-bold); }
+.ib-klein    { font-size: var(--ib-klein);    line-height: var(--ib-klein-lh);    font-weight: var(--ib-regular); }
+.ib-klein-b  { font-size: var(--ib-klein);    line-height: var(--ib-klein-lh);    font-weight: var(--ib-bold); }
+.ib-label    { font-size: var(--ib-label);    line-height: var(--ib-label-lh);    font-weight: var(--ib-bold); letter-spacing: 0.2px; }
+.ib-overline { font-size: var(--ib-overline); line-height: var(--ib-overline-lh); font-weight: var(--ib-regular); letter-spacing: 1.2px; text-transform: uppercase; }
+.ib-kennzahl { font-size: var(--ib-kennzahl); line-height: var(--ib-kennzahl-lh); font-weight: var(--ib-bold); font-variant-numeric: tabular-nums; }
+.ib-gedaempft { color: var(--ib-gruen-dunkel-75); }
+
+/* ---------- Sektion ----------
+   Hintergrund = Figma-Variable «sektion/hintergrund», Modus pro Sektion:
+   data-flaeche="creme" (Standard) | "creme-warm"                               */
+.ib-sektion {
+  --ib-sektion-hintergrund: var(--ib-creme);
+  background: var(--ib-sektion-hintergrund);
+  padding-block: var(--ib-raum-sektion-vertikal);
+  padding-inline: max(var(--ib-raum-seitenrand), (100% - var(--ib-inhalt-max)) / 2);
+}
+.ib-sektion[data-flaeche="creme-warm"] { --ib-sektion-hintergrund: var(--ib-creme-warm); }
+.ib-sektion[data-flaeche="dunkel"] { background: var(--ib-gruen-dunkel); color: var(--ib-creme); }
+
+.ib-stack { display: flex; flex-direction: column; }
+.ib-stack--block   { gap: var(--ib-raum-block); }
+.ib-stack--gruppe  { gap: var(--ib-raum-gruppe); }
+.ib-stack--element { gap: var(--ib-raum-element); }
+
+.ib-raster { display: grid; gap: var(--ib-raum-raster-gap); }
+@media (min-width: 1024px) {
+  .ib-raster--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ib-raster--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ib-raster--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Bildrahmen (für Parallax / Zoom) ---------- */
+.ib-bild {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ib-radius-bild);
+  background: var(--ib-grau);
+}
+.ib-bild > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Icons (aus Figma exportiert, Farbe über currentColor) ---------- */
+.ib-icon { width: 16px; height: 16px; flex: none; }
+.ib-icon--l { width: 20px; height: 20px; }
+
+/* ---------- Bewegung reduzieren ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+html.ib-reduced *, html.ib-reduced *::before, html.ib-reduced *::after { transition-duration: 0.01ms !important; }

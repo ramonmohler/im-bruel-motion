@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seiteneinstieg – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/kennzahlen/kennzahlen.css">
+<link rel="stylesheet" href="seiteneinstieg.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Seiteneinstieg" data-demo-gruppe="Sektionen" data-figma="276:5841" data-tiefe="../../" data-css="../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tag/tag.css ../../komponenten/kennzahlen/kennzahlen.css seiteneinstieg.css" data-js="" data-php="seiteneinstieg.php">
+<main>
+<!-- demo:start -->
+<section class="ib-sektion ib-s-einstieg" data-flaeche="creme">
+  <div class="ib-s-einstieg__kopf">
+    <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+      <h1 class="ib-display ib-kopf__titel" data-ib-split="sofort">Zuhause im Brüel</h1>
+    </header>
+  </div>
+  <p class="ib-s-einstieg__lead" data-ib-reveal>Wohnen, wo das Leben weitergeht – mitten in Aesch, mit eigenem Zimmer und viel Gemeinschaft.</p>
+  <!-- Variante «Bild» mit Kennzahlen -->
+  <div class="ib-s-einstieg__medien">
+    <div class="ib-s-einstieg__bildgruppe">
+      <div class="ib-bild ib-s-einstieg__bild" data-ib-reveal="scale">
+        <img src="../../shared/img/foto/team-hero.webp" alt="Mitarbeitende überreichen einen Blumenstrauss" data-ib-parallax>
+      </div>
+        <div class="ib-kennzahlen" data-ib-reveal="scale">
+          <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="160">160</span><span class="ib-kennzahlen__bez">Mitarbeitende</span></div>
+          <span class="ib-kennzahlen__trenner" aria-hidden="true"></span>
+          <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="12">12</span><span class="ib-kennzahlen__bez">Nationen</span></div>
+          <span class="ib-kennzahlen__trenner" aria-hidden="true"></span>
+          <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="7">7</span><span class="ib-kennzahlen__bez">Lehrberufe</span></div>
+        </div>
+    </div>
+  </div>
+  <!-- Variante «Bild mit Karte» -->
+  <div class="ib-s-einstieg__medien">
+    <div class="ib-s-einstieg__bildkarte" data-ib-reveal="scale">
+      <div class="ib-bild">
+        <img src="../../shared/img/foto/hero.jpg" alt="Bewohner und Pfleger spielen Schach" data-ib-parallax>
+      </div>
+      <div class="ib-s-einstieg__karte">
+        <p class="ib-s-einstieg__karte-titel">3 Zimmer <em>frei</em></p>
+        <p class="ib-s-einstieg__karte-text">Entlastungszimmer für einige Tage oder Wochen – jetzt anfragen.</p>
+        <p class="ib-s-einstieg__stand">Stand heute</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="demo-platzhalter">↓ Scrollen</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Seiteneinstieg</h3>
+<p>Seitentitel (Sektionskopf Typ Seitentitel, zentriert) mit Lead; darunter wahlweise <strong>Bild</strong> (optional mit Kennzahlen-Box)
+oder <strong>Bild mit Karte</strong> – PHP-Prop <code>medien</code> = <code>bild | bild-karte | keine</code>, Kennzahlen über <code>kennzahlen</code> (leer = aus).
+Die Demo zeigt beide Varianten untereinander (wie die Figma-Desktop-Vorlage). Kennzahlen: Desktop «Breit» im Bild unten zentriert, Mobile «Kompakt» unter dem Bild.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Laden (+0.3 s)</td><td>Titelzeilen aus der Maske (<code>data-ib-split="sofort"</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Lead: y 48 → 0, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Bild / Bild mit Karte: scale 0.94 → 1, y 24 → 0</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild im Rahmen: scale 1.15, yPercent −6 → 6 (<code>data-ib-parallax</code>)</td><td>an Scroll gekoppelt</td><td>linear</td></tr><tr><td>Scroll (88 %)</td><td>Kennzahlen-Box: scale 0.94 → 1</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Zahlen zählen von 0 hoch (<code>data-ib-zahl</code>)</td><td>1.8 s</td><td>power2.out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

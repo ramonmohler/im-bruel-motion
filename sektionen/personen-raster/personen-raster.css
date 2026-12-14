@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Sektion «Personen – Raster»
+   Figma: Desktop 278:9918 · Mobile 278:10034 · Wide 294:10244
+   Aufbau: Kopf (Gruppentitel H2 links + Anzahl als Overline) → Raster aus
+           Personenkarten (Karte Typ Person). Desktop 4 Spalten (Zeile 48 /
+           Spalte 24), Mobile 2 Spalten (Zeile 32 / Spalte 12). Karten 2–10
+           sind in Figma ein-/ausblendbar → im Template einfach die Liste kürzen.
+   Bewegung: Titelzeilen aus der Maske (data-ib-split), Anzahl blendet ein,
+             Karten gestaffelt (data-ib-stagger, Mobile per Batch).
+   Benötigt: karte, kontakt-pille
+   ========================================================================== */
+.ib-s-praster__kopf {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-xs);
+  margin-bottom: var(--ib-raum-block);
+}
+.ib-s-praster__anzahl { color: var(--ib-gruen-dunkel-75); }
+
+.ib-s-praster__raster {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ib-abstand-2xl) var(--ib-abstand-s);
+}
+.ib-s-praster .ib-karte__funktion { white-space: pre-line; }
+
+@media (min-width: 1024px) {
+  .ib-s-praster__kopf { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--ib-abstand-m); }
+  .ib-s-praster__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ib-abstand-4xl) var(--ib-raum-raster-gap); }
+}

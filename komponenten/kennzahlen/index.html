@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kennzahlen-Box – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="kennzahlen.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Kennzahlen-Box" data-demo-gruppe="Moleküle" data-figma="258:884" data-tiefe="../../" data-css="kennzahlen.css" data-js="" data-php="kennzahlen.php">
+<main class="demo-buehne">
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<div class="ib-kennzahlen" data-ib-reveal="scale">
+  <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="160">160</span><span class="ib-kennzahlen__bez">Mitarbeitende</span></div>
+  <span class="ib-kennzahlen__trenner" aria-hidden="true"></span>
+  <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="12">12</span><span class="ib-kennzahlen__bez">Nationen</span></div>
+  <span class="ib-kennzahlen__trenner" aria-hidden="true"></span>
+  <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="7">7</span><span class="ib-kennzahlen__bez">Lehrberufe</span></div>
+</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (88 %)</td><td>Box: scale 0.94 → 1, y 24 → 0</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Zahlen zählen von 0 hoch</td><td>1.8 s</td><td>power2.out</td></tr></table><p>Layout Kompakt: <code>.ib-kennzahlen--kompakt</code>. Startwert: <code>data-von</code>, Einheit: <code>data-suffix</code>.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

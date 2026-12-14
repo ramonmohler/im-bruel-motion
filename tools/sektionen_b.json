@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "einstiegskarten",
+    "titel": "Einstiegskarten",
+    "beschreibung": "Frage als Titel und drei klickbare Einstiegskarten, mobil kompakt mit Pfeil.",
+    "bewegung": "Titel aus Maske, Karten gestaffelt, Hover hebt Karte + Pfeil"
+  },
+  {
+    "slug": "karten-reihe",
+    "titel": "Karten – Reihe",
+    "beschreibung": "Sektionskopf und drei Karten nebeneinander, Kartentyp frei wählbar.",
+    "bewegung": "Titel aus Maske, Karten gestaffelt, Hover bei verlinkten Karten"
+  },
+  {
+    "slug": "karten-nur-text",
+    "titel": "Karten – nur Text",
+    "beschreibung": "Sektionskopf und drei Textkarten ohne Bild und ohne Link.",
+    "bewegung": "Titel aus Maske, Karten gestaffelt"
+  },
+  {
+    "slug": "angebotsraster-umschalter",
+    "titel": "Angebotsraster mit Umschalter",
+    "beschreibung": "Umschalter filtert ein Raster aus Bildkacheln mit Angeboten.",
+    "bewegung": "Tabs mit gleitender Pille, Kacheln wechseln gestaffelt, Hover-Zoom"
+  },
+  {
+    "slug": "karten-raster-tabs-detail",
+    "titel": "Karten-Raster mit Tabs und Detail",
+    "beschreibung": "Tabs wechseln ein Raster aus Merkmal-Karten, darunter eine Detailzeile.",
+    "bewegung": "Tabs mit gleitender Pille, Karten wechseln gestaffelt, Detail von unten"
+  },
+  {
+    "slug": "bildreihe",
+    "titel": "Bildreihe",
+    "beschreibung": "Langer Titel, fünf gestaffelte Bilder und Button.",
+    "bewegung": "Titel aus Maske, Fächer von der Mitte, Parallax, Button von unten"
+  },
+  {
+    "slug": "bildreihe-text",
+    "titel": "Bildreihe mit Text",
+    "beschreibung": "Tagesablauf als Bildreihe mit Zeit und Bildunterschrift, Einleitung hellt Wort für Wort auf.",
+    "bewegung": "Wörter hellen auf (Scroll), Fächer von der Mitte, Parallax, Button von unten"
+  }
+]

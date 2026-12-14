@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Sektion «Kostenrechnung – mit Aktionen»
+   Figma: Desktop 278:8257 · Mobile 278:8299 · Wide 294:9841
+   Aufbau: Sektionskopf (Tag, H2, Text) → Kosten-Übersicht: 3 Kostenteil-Karten
+           (Karte Typ «Kostenteil») mit Rechenzeichen «+ + =» in runder Schritt-Nummer
+           (Ton Invers, 44 px) → Total-Karte dunkelgrün → Aktionen (Button + Textlink).
+           Desktop: Karten in einer Reihe (gleich hoch), Abstand 12 px.
+           Mobile: untereinander, Zeichen zentriert dazwischen.
+   Hinweis: Die Figma-Instanzen zeigen in der Schritt-Nummer den Platzhalter «1»;
+           laut Komponentenbeschreibung sind es Plus-/Gleich-Zeichen → «+», «+», «=».
+           Die Karten in Figma enthalten keine Beträge. Optionaler Betrag pro Karte
+           ('betrag' im PHP) zählt mit data-ib-zahl hoch.
+   Bewegung: Kopf gestaffelt + Titel aus Maske; Karten nacheinander von unten
+             (data-ib-stagger), Zeichen ploppen (scale), Total zuletzt;
+             Aktionen blenden ein; Textlink: Pfeil rückt 4 px beim Hover.
+   Benötigt: tag.css, sektionskopf.css, karte.css, button.css, icon-button.css
+   ========================================================================== */
+.ib-s-kosten { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
+.ib-s-kosten > .ib-kopf { width: 100%; }
+
+.ib-s-kosten__uebersicht { display: flex; flex-direction: column; align-items: center; gap: var(--ib-abstand-s); width: 100%; }
+.ib-s-kosten__uebersicht > .ib-karte { align-self: stretch; }
+.ib-s-kosten__betrag { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); font-weight: var(--ib-bold); font-variant-numeric: tabular-nums; }
+
+/* Rechenzeichen = Schritt-Nummer, Ton Invers, Grösse M */
+.ib-s-kosten__zeichen {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border-radius: var(--ib-radius-voll); background: var(--ib-gruen-dunkel); color: var(--ib-gruen-hell);
+  font-size: 1.25rem; line-height: 1.75rem; font-weight: var(--ib-bold);
+}
+
+/* Total – dunkelgrün, Titel hellgrün */
+.ib-s-kosten__uebersicht > .ib-karte.ib-s-kosten__total { background: var(--ib-gruen-dunkel); color: var(--ib-creme); }
+.ib-s-kosten__total .ib-karte__titel { color: var(--ib-gruen-hell); }
+.ib-s-kosten__total .ib-karte__text { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+
+/* Aktionen */
+.ib-s-kosten__aktionen { display: flex; flex-direction: column; align-items: center; gap: var(--ib-abstand-m); }
+.ib-s-kosten__link {
+  display: inline-flex; align-items: center; gap: var(--ib-abstand-xs);
+  font-size: var(--ib-body); line-height: var(--ib-body-lh); font-weight: var(--ib-bold);
+  color: var(--ib-gruen-dunkel); text-decoration: none;
+}
+.ib-s-kosten__link span { display: inline-block; transition: transform var(--ib-dur-hover) var(--ib-ease-out); }
+@media (hover: hover) and (pointer: fine) { .ib-s-kosten__link:hover span { transform: translateX(4px); } }
+.ib-s-kosten__link:focus-visible span { transform: translateX(4px); }
+
+@media (min-width: 1024px) {
+  .ib-s-kosten__uebersicht { flex-direction: row; align-items: stretch; }
+  .ib-s-kosten__uebersicht > .ib-karte { flex: 1 1 0; min-width: 0; }
+  .ib-s-kosten__zeichen { align-self: center; }
+  .ib-s-kosten__total .ib-karte__text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+  .ib-s-kosten__aktionen { flex-direction: row; gap: var(--ib-abstand-2xl); }
+  .ib-s-kosten__link { font-size: var(--ib-label); line-height: var(--ib-label-lh); letter-spacing: 0.2px; }
+}

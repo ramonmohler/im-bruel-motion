@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Karte – Figma «Karte» (266:4112)
+   Typ: Text | Zitat | Bild | Merkmal | Kostenteil | Person
+   Props: Titel, Text, Link (+ «Link anzeigen»), Zusatz (+ «Zusatz anzeigen»),
+          Person: «E-Mail anzeigen», «Telefon anzeigen».
+   → In HTML/PHP: optionale Teile einfach weglassen, keine eigenen Varianten.
+   Bewegung (data-ib-hover): Karte hebt sich 6 px, Bild zoomt 1.06, Pfeil rückt 6 px.
+   ========================================================================== */
+.ib-karte {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start;
+  gap: var(--ib-abstand-m); padding: var(--ib-abstand-2xl);
+  border-radius: var(--ib-radius-m); color: var(--ib-gruen-dunkel); text-decoration: none;
+  isolation: isolate;
+}
+.ib-karte__titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); font-weight: var(--ib-bold); }
+.ib-karte__link { margin-top: auto; display: inline-flex; gap: var(--ib-abstand-xs); align-items: center; font-size: var(--ib-label); line-height: var(--ib-label-lh); font-weight: var(--ib-bold); text-decoration: none; color: inherit; }
+.ib-karte__link [data-ib-hover-pfeil] { display: inline-block; }
+a.ib-karte::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* ganze Karte klickbar */
+
+/* Text – dunkelgrün, gross */
+.ib-karte--text { padding: var(--ib-abstand-4xl); border-radius: var(--ib-radius-l); background: var(--ib-gruen-dunkel); color: var(--ib-creme); }
+.ib-karte--text .ib-karte__titel { color: var(--ib-gruen-hell); }
+
+/* Zitat */
+.ib-karte--zitat { gap: var(--ib-abstand-2xl); background: var(--ib-gruen-dunkel); color: var(--ib-weiss); }
+.ib-karte--zitat blockquote { font-size: var(--ib-lead); line-height: var(--ib-lead-lh); color: var(--ib-gruen-hell); }
+.ib-karte--zitat figcaption { display: flex; flex-direction: column; gap: var(--ib-abstand-3xs); }
+.ib-karte--zitat figcaption small { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+
+/* Bild – Foto mit Verlauf, Text unten */
+.ib-karte--bild { justify-content: flex-end; gap: var(--ib-abstand-xs); min-height: 420px; border-radius: var(--ib-radius-bild); color: var(--ib-creme); overflow: hidden; background: var(--ib-grau); }
+.ib-karte--bild .ib-karte__titel { color: var(--ib-weiss); }
+.ib-karte--bild .ib-karte__text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+.ib-karte--bild .ib-karte__link { margin-top: var(--ib-abstand-xs); }
+.ib-karte__foto { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.ib-karte__foto img { width: 100%; height: 100%; object-fit: cover; }
+.ib-karte__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 42%, rgb(0 0 0 / 0.7) 100%); }
+
+/* Merkmal */
+.ib-karte--merkmal { gap: var(--ib-abstand-s); background: var(--ib-creme); }
+.ib-karte--merkmal .ib-karte__titel { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); }
+[data-flaeche="creme"] .ib-karte--merkmal, .ib-karte--merkmal.ib-karte--weiss { background: var(--ib-weiss); }
+
+/* Kostenteil */
+.ib-karte--kostenteil { gap: var(--ib-abstand-xs); padding: var(--ib-abstand-2xl) var(--ib-abstand-xl); background: var(--ib-creme-warm); }
+.ib-karte--kostenteil .ib-karte__text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+
+/* Person – Porträt 4:5, Name, Funktion, optional Erreichbarkeit/E-Mail/Telefon */
+.ib-karte--person { padding: 0; gap: var(--ib-abstand-m); }
+.ib-karte--person .ib-bild { aspect-ratio: 4 / 5; border-radius: var(--ib-radius-m); }
+.ib-karte--person .ib-karte__name { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); }
+.ib-karte--person .ib-karte__funktion, .ib-karte--person .ib-karte__zusatz { color: var(--ib-gruen-dunkel-75); }
+.ib-karte--person .ib-karte__text-gruppe { display: flex; flex-direction: column; gap: var(--ib-abstand-2xs); }
+.ib-karte__kontakt { display: flex; flex-wrap: wrap; gap: var(--ib-abstand-xs); }

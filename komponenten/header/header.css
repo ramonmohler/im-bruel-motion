@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Header – Figma «Desktop/Header» (263:2897) · «Mobile/Header» (263:2919)
+   Logo · Menü (Body Bold, Spenden koralle) · «A A» Schrift grösser · Kontakt (Button Akzent Klein)
+   Bewegung: beim Laden gleitet der Header von oben ein (−24 px, 0.8 s).
+   Menü-Links: Unterstrich wächst von links (CSS scaleX). Mobile: Menü-Overlay gestaffelt.
+   ========================================================================== */
+.ib-header {
+  position: relative; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ib-abstand-m);
+  min-height: 64px; padding: var(--ib-abstand-xs) var(--ib-abstand-s);
+  background: var(--ib-creme);
+}
+.ib-header__logo img { width: 70px; height: auto; }
+.ib-header__nav { display: none; }
+.ib-header__aktionen { display: flex; align-items: center; gap: var(--ib-abstand-m); }
+.ib-schrift-btn {
+  display: inline-flex; align-items: baseline; gap: var(--ib-abstand-3xs);
+  min-height: 36px; padding: 0 var(--ib-abstand-m); border: 0; border-radius: var(--ib-radius-voll);
+  background: var(--ib-gruen-dunkel-12); color: var(--ib-gruen-dunkel); font-weight: var(--ib-bold);
+  align-items: center; transition: transform var(--ib-dur-press);
+}
+.ib-schrift-btn small { font-size: var(--ib-klein); }
+.ib-schrift-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ib-gruen-dunkel); }
+.ib-schrift-btn:active { transform: scale(0.95); }
+.ib-burger { width: 44px; height: 44px; border: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; }
+.ib-burger span { display: block; width: 28px; height: 2px; background: var(--ib-gruen-dunkel); border-radius: 2px; transition: transform var(--ib-dur-ui) var(--ib-ease-out); }
+.ib-burger span + span { margin-top: 8px; }
+.ib-burger[aria-expanded="true"] span:first-child { transform: translateY(5px) rotate(45deg); }
+.ib-burger[aria-expanded="true"] span:last-child { transform: translateY(-5px) rotate(-45deg); }
+
+.ib-menue-mobil {
+  position: absolute; left: 0; right: 0; top: 100%; visibility: hidden;
+  padding: var(--ib-abstand-xl) var(--ib-raum-seitenrand) var(--ib-abstand-2xl);
+  background: var(--ib-creme); border-bottom: 1px solid var(--ib-gruen-dunkel-12);
+}
+.ib-menue-mobil ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-m); }
+.ib-menue-mobil a { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); font-weight: var(--ib-bold); text-decoration: none; }
+.ib-ohne-gsap .ib-menue-mobil.is-offen { visibility: visible; }
+
+.ib-nav__link { position: relative; font-weight: var(--ib-bold); text-decoration: none; }
+.ib-nav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--ib-dur-ui) var(--ib-ease-out); }
+.ib-nav__link:hover::after, .ib-nav__link[aria-current="page"]::after { transform: scaleX(1); }
+.ib-nav__link--spenden { color: var(--ib-koralle); }
+
+@media (min-width: 1024px) {
+  .ib-header { min-height: 80px; padding: 0 var(--ib-abstand-xl); }
+  .ib-header__logo img { width: 118px; }
+  .ib-header__nav { display: flex; align-items: center; gap: var(--ib-abstand-s); }
+  .ib-header__nav ul { display: flex; gap: var(--ib-abstand-2xl); list-style: none; margin: 0; padding: var(--ib-abstand-m) var(--ib-abstand-2xl); }
+  .ib-header__aktionen--mobil, .ib-menue-mobil { display: none; }
+}

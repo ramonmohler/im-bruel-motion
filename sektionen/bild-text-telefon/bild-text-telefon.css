@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Sektion «Bild und Text – Bild links mit Telefon»
+   Figma: Desktop 276:7308 · Mobile 276:7326 · Wide 294:9722
+   Aufbau
+     Fläche dunkel (data-flaeche="dunkel": Grün dunkel, Text Creme)
+     Desktop: Bild links 560 × 500 (45 % der Inhaltsbreite) · Text rechts (flex 1), Abstand 6xl (80 px)
+     Mobile:  Bild oben (260 px hoch), darunter Text, Abstand 2xl (32 px)
+     Text: Tag Invers · H2 · Body (weiss 85 %) · Telefon-Box (weiss 20 %) · Button, Abstand xl (24 px)
+     Telefon-Box: «Direkt erreichbar» (Klein) · Nummer (Desktop Text/Kennzahl, Mobile H2, grün hell) ·
+                  Zeiten (Desktop Klein, Mobile Body)
+   Bewegung
+     Bild: data-ib-reveal="links" + Parallax im Rahmen
+     Titel: Zeilen aus Maske (data-ib-split) · Tag, Text, Telefon-Box, Button: data-ib-stagger
+     Hover Nummer: rückt 4 px nach rechts (200 ms, ease-out) · Gedrückt: scale 0.97
+   ========================================================================== */
+.ib-s-btt__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); }
+.ib-s-btt__bild { height: 260px; }
+.ib-s-btt__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-xl); }
+.ib-s-btt__titel br { display: none; }
+
+/* Aufzählung: Komponente «Aufzählung» (.ib-liste), Punkt hier 10 px wie in Figma */
+.ib-s-btt .ib-liste > li::before { width: 10px; height: 10px; margin-top: calc((var(--ib-body-lh) - 10px) / 2); }
+
+/* Dunkle Fläche: Fliesstext weiss 85 % */
+.ib-s-btt__body { color: var(--ib-weiss-85); }
+
+/* Telefon-Box */
+.ib-s-btt__telefon {
+  align-self: stretch;
+  display: flex; flex-direction: column; gap: var(--ib-abstand-2xs);
+  padding: var(--ib-abstand-l) var(--ib-abstand-xl);
+  border-radius: var(--ib-radius-m);
+  background: var(--ib-weiss-20);
+  color: var(--ib-weiss-85);
+}
+.ib-s-btt__telefon-label { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+.ib-s-btt__nummer {
+  align-self: flex-start;
+  font-size: var(--ib-h2); line-height: var(--ib-h2-lh); font-weight: var(--ib-bold); letter-spacing: -0.5px;
+  color: var(--ib-gruen-hell); text-decoration: none; white-space: nowrap;
+  transition: transform var(--ib-dur-hover) var(--ib-ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .ib-s-btt__nummer:hover { transform: translateX(4px); } }
+.ib-s-btt__nummer:active { transform: scale(0.97); }
+.ib-s-btt__zeiten { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+.ib-s-btt :focus-visible { outline-color: var(--ib-creme); }
+
+@media (min-width: 1024px) {
+  .ib-s-btt__nummer { font-size: var(--ib-kennzahl); line-height: var(--ib-kennzahl-lh); letter-spacing: 0; }
+  .ib-s-btt__zeiten { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+}
+
+@media (min-width: 1024px) {
+  .ib-s-btt__inhalt { flex-direction: row; align-items: center; gap: var(--ib-abstand-6xl); }
+  .ib-s-btt__bild { flex: 0 0 45%; height: auto; aspect-ratio: 560 / 500; }
+  .ib-s-btt__text { flex: 1 1 0; min-width: 0; }
+  .ib-s-btt__titel br { display: inline; }
+}

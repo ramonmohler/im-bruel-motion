@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Sektion «Bild mit Karte» (Component Set, Variante Karte = Links | Rechts)
+   Figma: Desktop 294:9698 (Links 275:5628 · Rechts 294:9678) · Mobile 275:5655 · Wide 294:10294
+   Aufbau
+     Desktop: Bildrahmen (volle Inhaltsbreite, min. 700 px hoch, Radius bild) mit Bild als
+              Hintergrund; Karte 460 px, 32 px vom Rand oben links bzw. rechts
+              (.ib-s-bmk--rechts), Innenabstand 2xl, Abstand xl, Fläche Creme, Radius m.
+              Der Rahmen wächst mit der Karte (in Figma wird die Karte unten abgeschnitten).
+     Mobile:  Bild 280 px oben, Karte darunter (Innen 32 / 20 px), gemeinsamer Radius m.
+     Karte: Tag · H2 · Body · Punkte (Linie + Titel Body Bold/H4 + Text Klein/Body) · Button
+   Bewegung
+     Bild: Parallax im Rahmen (data-ib-parallax)
+     Karte: data-ib-reveal="links" bzw. "rechts" (Seite der Karte)
+     Titel: Zeilen aus Maske (data-ib-split) · Tag, Text, Punkte, Button: data-ib-stagger
+   ========================================================================== */
+.ib-s-bmk__rahmen {
+  position: relative; display: flex; flex-direction: column;
+  border-radius: var(--ib-radius-m); overflow: hidden;
+}
+.ib-s-bmk__rahmen > .ib-bild { height: 280px; border-radius: 0; }
+
+.ib-s-bmk__karte {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-xl);
+  padding: var(--ib-abstand-2xl) var(--ib-abstand-l);
+  background: var(--ib-creme); color: var(--ib-gruen-dunkel);
+}
+
+.ib-s-bmk__titel br { display: none; } /* Umbruch nur Desktop */
+
+.ib-s-bmk__punkte { align-self: stretch; display: flex; flex-direction: column; gap: var(--ib-abstand-m); padding: 0; margin: 0; list-style: none; }
+.ib-s-bmk__punkt {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-2xs);
+  padding-top: var(--ib-abstand-m); border-top: 1px solid var(--ib-gruen-dunkel-12);
+}
+.ib-s-bmk__punkt-titel { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); }
+.ib-s-bmk__punkt-text { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+
+@media (min-width: 1024px) {
+  .ib-s-bmk__rahmen {
+    display: flex; flex-direction: row; align-items: flex-start;
+    min-height: 700px; padding: var(--ib-abstand-2xl);
+    border-radius: var(--ib-radius-bild);
+  }
+  .ib-s-bmk--rechts .ib-s-bmk__rahmen { justify-content: flex-end; }
+  .ib-s-bmk__rahmen > .ib-bild { position: absolute; inset: 0; height: auto; z-index: 0; }
+  .ib-s-bmk__karte {
+    position: relative; z-index: 1;
+    width: 460px; max-width: 100%;
+    padding: var(--ib-abstand-2xl);
+    border-radius: var(--ib-radius-m);
+  }
+  .ib-s-bmk__titel br { display: inline; }
+  .ib-s-bmk__punkt-titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+  .ib-s-bmk__punkt-text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufzählung – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="aufzaehlung.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Aufzählung" data-demo-gruppe="Atome" data-figma="299:10394" data-tiefe="../../" data-css="aufzaehlung.css" data-js="" data-php="aufzaehlung.php">
+<main class="demo-buehne">
+<!-- demo:start -->
+<div class="demo-platzhalter">↓ Scrollen</div>
+<ul class="ib-liste" role="list" data-ib-stagger>
+  <li data-ib-item>Fachliche, personelle und organisatorische Führung eines Wohnbereichs</li>
+  <li data-ib-item>Wertschätzende Führung, Förderung und Entwicklung des Teams</li>
+  <li data-ib-item>Sicherstellung einer hohen Pflege- und Betreuungsqualität</li>
+  <li data-ib-item>Begleitung von Lernenden und Mitgestaltung von Pflegeprozessen</li>
+</ul>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Punkte erscheinen nacheinander (y 48 → 0)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

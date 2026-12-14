@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprungnavigation – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="sprungnavigation.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Sprungnavigation" data-demo-gruppe="Sektionen" data-figma="278:9589" data-tiefe="../../" data-css="sprungnavigation.css" data-js="sprungnavigation.js" data-php="sprungnavigation.php">
+<main>
+<!-- demo:start -->
+<div class="ib-sektion ib-s-sprung ib-s-sprung--sticky" data-flaeche="creme" data-ib-sprung>
+  <nav class="ib-s-sprung__nav" aria-label="Auf dieser Seite">
+    <div class="ib-s-sprung__liste">
+      <span class="ib-s-sprung__indikator" aria-hidden="true"></span>
+      <ul class="ib-s-sprung__pillen" role="list">
+        <li><a class="ib-s-sprung__pille" href="#geschaeftsleitung" aria-current="true">Geschäftsleitung</a></li>
+        <li><a class="ib-s-sprung__pille" href="#pflege-betreuung">Pflege &amp; Betreuung</a></li>
+        <li><a class="ib-s-sprung__pille" href="#therapie-kultur-tiere">Therapie, Kultur &amp; Tiere</a></li>
+        <li><a class="ib-s-sprung__pille" href="#hotellerie">Hotellerie</a></li>
+        <li><a class="ib-s-sprung__pille" href="#verwaltung">Verwaltung</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+<section class="ib-sektion" id="geschaeftsleitung" data-flaeche="creme">
+  <h2 class="ib-h2">Geschäftsleitung</h2>
+  <p class="ib-body ib-gedaempft">[Platzhalter – Inhalt der Sektion «Geschäftsleitung»]</p>
+  <div class="demo-platzhalter">Abschnitt 1 von 5</div>
+</section>
+<section class="ib-sektion" id="pflege-betreuung" data-flaeche="creme-warm">
+  <h2 class="ib-h2">Pflege &amp; Betreuung</h2>
+  <p class="ib-body ib-gedaempft">[Platzhalter – Inhalt der Sektion «Pflege &amp; Betreuung»]</p>
+  <div class="demo-platzhalter">Abschnitt 2 von 5</div>
+</section>
+<section class="ib-sektion" id="therapie-kultur-tiere" data-flaeche="creme">
+  <h2 class="ib-h2">Therapie, Kultur &amp; Tiere</h2>
+  <p class="ib-body ib-gedaempft">[Platzhalter – Inhalt der Sektion «Therapie, Kultur &amp; Tiere»]</p>
+  <div class="demo-platzhalter">Abschnitt 3 von 5</div>
+</section>
+<section class="ib-sektion" id="hotellerie" data-flaeche="creme-warm">
+  <h2 class="ib-h2">Hotellerie</h2>
+  <p class="ib-body ib-gedaempft">[Platzhalter – Inhalt der Sektion «Hotellerie»]</p>
+  <div class="demo-platzhalter">Abschnitt 4 von 5</div>
+</section>
+<section class="ib-sektion" id="verwaltung" data-flaeche="creme">
+  <h2 class="ib-h2">Verwaltung</h2>
+  <p class="ib-body ib-gedaempft">[Platzhalter – Inhalt der Sektion «Verwaltung»]</p>
+  <div class="demo-platzhalter">Abschnitt 5 von 5</div>
+</section>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Sprungnavigation</h3>
+<p>Props: <code>eintraege</code> (Label + Anker = id der Ziel-Sektion), <code>sticky</code>, <code>label</code>, <code>flaeche</code>.
+Standard (Figma): Leiste zentriert, oben 0 / unten sektion-vertikal Abstand. Variante <code>--sticky</code> (Demo): Leiste bleibt oben stehen.
+Eigenes JS <code>sprungnavigation.js</code> (Scrollspy mit ScrollTrigger, Fallback IntersectionObserver).</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (Abschnitt kreuzt Bildschirmmitte)</td><td>Creme-Pille gleitet zum Link (x + Breite), <code>aria-current</code> wechselt</td><td>450 ms</td><td>power3.inOut</td></tr><tr><td></td><td>Mobile: Leiste scrollt die aktive Pille in die Mitte</td><td>Browser (smooth)</td><td>–</td></tr><tr><td>Klick</td><td>Weiches Scrollen zum Anker, URL-Hash wird gesetzt</td><td>Browser (smooth)</td><td>–</td></tr><tr><td>Gedrückt</td><td>Pille scale(0.97)</td><td>100 ms</td><td>ease-out</td></tr><tr><td>Reduzierte Bewegung</td><td>Pille springt ohne Animation, Scrollen ohne Animation</td><td>–</td><td>–</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+<script src="sprungnavigation.js"></script>
+
+</body>
+</html>

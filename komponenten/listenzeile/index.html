@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listenzeile – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../icon-button/icon-button.css">
+<link rel="stylesheet" href="../tag/tag.css">
+<link rel="stylesheet" href="listenzeile.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Listenzeile" data-demo-gruppe="Moleküle" data-figma="258:859" data-tiefe="../../" data-css="../icon-button/icon-button.css ../tag/tag.css listenzeile.css" data-js="" data-php="listenzeile.php">
+<main class="demo-buehne">
+<!-- demo:start -->
+<ul class="ib-listenzeilen" role="list" data-ib-stagger style="max-width:612px">
+  <li data-ib-item><a class="ib-zeile ib-zeile--download" href="#">
+    <span class="ib-zeile__text"><span class="ib-zeile__titel">Anfahrt Haupthaus</span><span class="ib-zeile__beschreibung">PDF</span></span>
+    <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+  </a></li>
+  <li data-ib-item><a class="ib-zeile ib-zeile--download ib-zeile--abgesetzt" href="#">
+    <span class="ib-zeile__text"><span class="ib-zeile__titel">Anfahrt / Lageplan Demenz-Heimat Villa Theresa</span><span class="ib-zeile__beschreibung">PDF</span></span>
+    <span class="ib-zeile__aktion"><span class="ib-tag">PDF</span><span class="ib-iconbtn" data-richtung="runter"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-runter"/></svg></span></span>
+  </a></li>
+  <li data-ib-item><a class="ib-zeile ib-zeile--link" href="#">
+    <span class="ib-zeile__text"><span class="ib-zeile__titel">Mitarbeiter/-in Hauswirtschaft 60–80 % (w/m)</span><span class="ib-zeile__beschreibung">Hotellerie</span></span>
+    <span class="ib-zeile__aktion"><span class="ib-iconbtn"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span></span>
+  </a></li>
+  <li data-ib-item class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Pension</span><span class="ib-zeile__beschreibung">pro Tag, Einzelzimmer</span></span><span class="ib-zeile__betrag">187.00</span></li>
+</ul>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Listenzeile</h3><p>Typ: <code>--download</code> | <code>--link</code> | Preis (<code>--ohne</code>). Fläche: Seite (Standard) | <code>--abgesetzt</code>.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Hover</td><td>Pfeil rückt 3 px (Download nach unten)</td><td>200 ms</td><td>ease-out</td></tr><tr><td>Scroll</td><td>Zeilen erscheinen nacheinander</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

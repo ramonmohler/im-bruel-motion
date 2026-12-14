@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Sektion «Bild und Text – Bild links»
+   Figma: Desktop 275:6232 · Mobile 275:6256 · Wide 294:10258
+   Aufbau
+     Desktop: Bild links 600 × 520 (48 % der Inhaltsbreite) · Text rechts (flex 1), Abstand 6xl (80 px)
+     Mobile:  Bild oben (280 px hoch), darunter Text, Abstand 2xl (32 px)
+     Text: Tag · H2 (Desktop mit Zeilenumbruch) · Body · Aufzählung · Button, Abstand l (20 px)
+   Bewegung
+     Bild: data-ib-reveal="links" (Desktop x −40 → 0, Mobile y 30 → 0) + Parallax im Rahmen
+     Titel: Zeilen aus Maske (data-ib-split) · Tag, Text, Punkte, Button: data-ib-stagger
+   ========================================================================== */
+.ib-s-btl__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); }
+.ib-s-btl__bild { height: 280px; }
+.ib-s-btl__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-l); }
+.ib-s-btl__titel br { display: none; }
+
+/* Aufzählung: Komponente «Aufzählung» (.ib-liste), Punkt hier 10 px wie in Figma */
+.ib-s-btl .ib-liste > li::before { width: 10px; height: 10px; margin-top: calc((var(--ib-body-lh) - 10px) / 2); }
+
+@media (min-width: 1024px) {
+  .ib-s-btl__inhalt { flex-direction: row; align-items: center; gap: var(--ib-abstand-6xl); }
+  .ib-s-btl__bild { flex: 0 0 48%; height: auto; aspect-ratio: 600 / 520; }
+  .ib-s-btl__text { flex: 1 1 0; min-width: 0; }
+  .ib-s-btl__titel br { display: inline; }
+}
