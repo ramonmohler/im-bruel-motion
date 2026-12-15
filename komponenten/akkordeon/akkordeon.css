@@ -3,6 +3,7 @@
    Zu:    creme, 1 px Rand gruen-dunkel-12, Icon-Button Primär M mit «+»
    Offen: gruen-dunkel, Text weiss, Icon «−»
    Bewegung: Höhe 0 → auto (GSAP, 450 ms power3.out), Antwort blendet mit 8 px ein.
+   Hover: keine Bewegung des Icons (nur Klick wechselt «+» zu «−»).
    ========================================================================== */
 .ib-akkordeon-liste { display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
 .ib-akkordeon {

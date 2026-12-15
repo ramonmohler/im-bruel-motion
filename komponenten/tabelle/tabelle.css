@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Tabelle (Preistabelle) – aus Figma «Preistabelle mit Text» (276:9964)
+   Fläche creme-warm, Radius l. Kopfzeile «Position | CHF» (Klein bold, gedämpft),
+   Zeilen = Listenzeile Typ Preis, Trennlinien gruen-dunkel-12, Fusszeile Klein.
+   Bewegung: Tabelle blendet ein (data-ib-reveal), Zeilen erscheinen nacheinander
+             (data-ib-stagger + data-ib-item), Beträge zählen optional hoch (data-ib-zahl).
+   Benötigt: listenzeile.css
+   ========================================================================== */
+.ib-tabelle {
+  padding: var(--ib-abstand-xl) var(--ib-abstand-l);
+  border-radius: var(--ib-radius-l); background: var(--ib-creme-warm);
+}
+.ib-tabelle__kopf {
+  display: flex; justify-content: space-between; gap: var(--ib-abstand-m);
+  padding-bottom: var(--ib-abstand-s); border-bottom: 1px solid var(--ib-gruen-dunkel-12);
+  font-size: var(--ib-klein); line-height: var(--ib-klein-lh); font-weight: var(--ib-bold); color: var(--ib-gruen-dunkel-75);
+}
+.ib-tabelle .ib-listenzeilen { gap: 0; }
+.ib-tabelle .ib-zeile--ohne { padding-block: var(--ib-abstand-m); }
+.ib-tabelle .ib-listenzeilen > li:last-child .ib-zeile--ohne { border-bottom: 0; }
+.ib-tabelle .ib-zeile__titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+.ib-tabelle .ib-zeile__betrag { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ib-tabelle__fuss {
+  padding-top: var(--ib-abstand-s); border-top: 1px solid var(--ib-gruen-dunkel-12);
+  font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel-75);
+}
+@media (min-width: 1024px) { .ib-tabelle { padding: var(--ib-abstand-2xl) var(--ib-abstand-3xl); } }

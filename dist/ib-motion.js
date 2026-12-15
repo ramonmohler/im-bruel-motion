@@ -1,4 +1,4 @@
-/* Im Brüel Motion – gebündelt 2026-12-14. Benötigt gsap, ScrollTrigger, SplitText 3.13 */
+/* Im Brüel Motion – gebündelt 2026-12-15. Benötigt gsap, ScrollTrigger, SplitText 3.13 */
 /**
  * Im Brüel – Motion-Library
  * ------------------------------------------------------------------------
@@ -29,6 +29,8 @@
  *   - Keine Schatten, keine Farbwechsel als Zustand (Figma DS v1.4).
  *   - prefers-reduced-motion: alles sichtbar, nur Deckkraft, kein Parallax.
  *   - Ohne GSAP funktioniert alles (Akkordeon, Tabs, Slider, Menü).
+ *   - Gegen Aufblitzen: <html class="ib-js"> im <head> setzen (siehe wordpress/functions-ib-motion.php);
+ *     base.css versteckt dann animierte Elemente, bis GSAP sie einblendet.
  */
 (function (global) {
   'use strict';
@@ -117,7 +119,7 @@
       if (!newI.length) newI = [newP];
       gsap.timeline({ onComplete: function () { busy = false; if (global.ScrollTrigger) ScrollTrigger.refresh(); } })
         .to(oldI, { autoAlpha: 0, y: -12, duration: 0.25, ease: 'power2.in', stagger: 0.04 })
-        .add(function () { oldP.hidden = true; gsap.set(oldI, { clearProps: 'opacity,visibility,transform' }); newP.hidden = false; })
+        .add(function () { oldP.hidden = true; gsap.set(oldI, { clearProps: 'transform', autoAlpha: 1 }); newP.hidden = false; })
         .fromTo(newI, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: IB.ease.out, stagger: 0.08 });
     }
 
@@ -231,13 +233,15 @@
   /* ===================================================================== */
   /* Hover-Timeline für Karten (nur Zeigegeräte)                             */
   /* ===================================================================== */
+  /* Hover animiert CSS-Variablen statt transform: so kommt er sich nie mit
+     Scroll-Reveal (y) oder Parallax (scale/yPercent) in die Quere.
+     base.css setzt: translate: 0 var(--ib-hy) · Bild scale: var(--ib-hs) · Pfeil translate: var(--ib-hx) 0 */
   function createHover(card) {
-    var img = card.querySelector('[data-ib-hover-bild]') || card.querySelector('.ib-bild > img');
-    var arrow = card.querySelector('[data-ib-hover-pfeil]');
-    var tl = gsap.timeline({ paused: true, defaults: { duration: IB.dur.move, ease: IB.ease.out } });
-    tl.to(card, { y: -6 }, 0);
-    if (img) tl.to(img, { scale: 1.06, duration: 0.8, ease: IB.ease.soft }, 0);
-    if (arrow) tl.to(arrow, { x: 6, ease: 'back.out(3)' }, 0);
+    gsap.set(card, { '--ib-hy': '0px', '--ib-hs': 1, '--ib-hx': '0px' });
+    var tl = gsap.timeline({ paused: true })
+      .to(card, { '--ib-hy': '-6px', duration: IB.dur.move, ease: IB.ease.out }, 0)
+      .to(card, { '--ib-hs': 1.06, duration: 0.8, ease: IB.ease.soft }, 0)
+      .to(card, { '--ib-hx': '6px', duration: IB.dur.move, ease: 'back.out(3)' }, 0);
     function enter() { tl.timeScale(1).play(); }
     function leave() { tl.timeScale(1.4).reverse(); }
     function focusIn() { if (card.matches(':focus-visible') || card.matches(':focus-within')) enter(); }
@@ -248,7 +252,7 @@
     return function () {
       card.removeEventListener('mouseenter', enter); card.removeEventListener('mouseleave', leave);
       card.removeEventListener('focusin', focusIn); card.removeEventListener('focusout', leave);
-      tl.kill(); gsap.set([card, img, arrow].filter(Boolean), { clearProps: 'transform' });
+      tl.kill(); gsap.set(card, { clearProps: '--ib-hy,--ib-hs,--ib-hx' });
     };
   }
 
@@ -295,6 +299,7 @@
       }
     });
 
+    if (!global.SplitText) gsap.set(q('[data-ib-split]'), { autoAlpha: 1 });
     if (global.SplitText) {
       gsap.registerPlugin(SplitText);
       q('[data-ib-split]').forEach(function (t) {
@@ -351,7 +356,7 @@
     mm.add({ isDesktop: '(min-width: 1024px)', canHover: '(hover: hover) and (pointer: fine)', reduceMotion: REDUCE }, function (ctx) {
       var c = ctx.conditions;
       if (c.reduceMotion || document.documentElement.classList.contains('ib-reduced')) {
-        gsap.set(root.querySelectorAll('[data-ib-reveal],[data-ib-item],[data-ib-split]'), { autoAlpha: 1 });
+        gsap.set(root.querySelectorAll('[data-ib-reveal],[data-ib-item],[data-ib-split],[data-ib-faecher] > *'), { autoAlpha: 1 });
         return;
       }
       return scrollAnimationen(root, c);

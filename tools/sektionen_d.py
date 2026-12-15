@@ -10,7 +10,7 @@ IMG = T + 'shared/img/'
 FOTO = IMG + 'foto/'
 TEAM = IMG + 'team/'
 K = T + 'komponenten/'
-PLATZ = '<div class="demo-platzhalter">↓ Scrollen</div>'
+PLATZ = ''
 
 
 def icon(name, cls='ib-icon', extra=''):

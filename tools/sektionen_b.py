@@ -24,7 +24,7 @@ def tabelle(rows):
     return f'<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr>{r}</table>'
 
 
-SCROLL = '<div class="demo-platzhalter">↓ Scrollen</div>'
+SCROLL = ''
 
 ZEILE_KOPF = ('Scroll (85 %)', 'Tag/Text gestaffelt y 48 → 0, Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)',
               '900 ms, versetzt 100 ms / 1.1 s, versetzt 120 ms', 'power3.out / power4.out')

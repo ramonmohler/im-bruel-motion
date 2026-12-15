@@ -1,7 +1,7 @@
 /**
  * Demo-Infrastruktur (nicht fürs Projekt nötig).
  * - «Nochmals»: Seite neu abspielen
- * - «Reduzierte Bewegung»: ?reduced=1 → html.ib-reduced
+ * - Bewegung reduziert testen: ?reduced=1 → html.ib-reduced (wie prefers-reduced-motion)
  * - «Code»: zeigt Markup (zwischen <!-- demo:start --> und <!-- demo:end -->),
  *   CSS, JS und PHP der Komponente – gelesen aus den echten Dateien.
  * Dateien pro Demo am <body>: data-css="a.css b.css" data-js="x.js" data-php="x.php"
@@ -9,6 +9,7 @@
 (function () {
   'use strict';
   var params = new URLSearchParams(location.search);
+  document.documentElement.classList.add('ib-js');
   if (params.get('reduced') === '1') document.documentElement.classList.add('ib-reduced');
   try { if (localStorage.getItem('ib-font') === 'lg') document.documentElement.classList.add('ib-font-lg'); } catch (e) {}
 
@@ -34,7 +35,6 @@
     var gruppe = body.getAttribute('data-demo-gruppe') || '';
     var figma = body.getAttribute('data-figma') || '';
     var tiefe = body.getAttribute('data-tiefe') || '../../';
-    var reduced = document.documentElement.classList.contains('ib-reduced');
 
     var bar = el('div', { class: 'demo-leiste', role: 'region', 'aria-label': 'Demo-Steuerung' });
     bar.innerHTML =
@@ -42,15 +42,10 @@
       '<span><small>' + gruppe + '</small>' + title + '</span></div>' +
       '<div class="demo-leiste__aktionen">' +
       '<button type="button" data-demo-nochmals>Nochmals</button>' +
-      '<label class="demo-schalter"><input type="checkbox" data-demo-reduced ' + (reduced ? 'checked' : '') + '> Reduzierte Bewegung</label>' +
       '<button type="button" class="is-primaer" data-demo-code aria-expanded="false">&lt;/&gt; Code</button></div>';
     body.appendChild(bar);
 
     bar.querySelector('[data-demo-nochmals]').addEventListener('click', function () { scrollTo(0, 0); location.reload(); });
-    bar.querySelector('[data-demo-reduced]').addEventListener('change', function (e) {
-      if (e.target.checked) params.set('reduced', '1'); else params.delete('reduced');
-      location.search = params.toString();
-    });
 
     var panel = el('aside', { class: 'demo-code', 'aria-label': 'Code und Notizen', hidden: '' });
     body.appendChild(panel);

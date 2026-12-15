@@ -49,12 +49,12 @@ seite('komponenten/button', 'Button', 'Atome', '257:956',
 <p>Stil: <code>--sekundaer</code>, <code>--ghost</code>, <code>--akzent</code> (Standard = Primär). Grösse: <code>--klein</code> (ohne Icon).
 Icon ist in Figma ein Boolean («Icon anzeigen») → im Markup einfach <code>.ib-btn__icon</code> weglassen.</p>
 {tabelle([
- ('Hover', 'Pfeil rückt 4 px nach rechts', '200 ms', 'ease-out (power3.out)'),
- ('Hover ohne Icon', 'Button hebt sich 1 px', '100 ms', 'ease-out'),
+ ('Hover', 'Pille wird rechts 4 px länger, Kreis mit Pfeil rückt 4 px mit', '200 ms', 'ease-out (power3.out)'),
+ ('Hover ohne Icon', 'Pille wächst links und rechts je 3 px', '200 ms', 'ease-out'),
  ('Gedrückt', 'scale(0.97)', '100 ms', 'ease-out'),
- ('Fokus (Tastatur)', '2 px Ring, Abstand 2 px + Pfeil wie Hover', '–', '–'),
+ ('Fokus (Tastatur)', '2 px Ring, Abstand 2 px + Pille wie Hover', '–', '–'),
  ('Deaktiviert', 'Deckkraft 40 %', '–', '–')])}
-<p>Reines CSS, kein JavaScript. Keine Schatten, keine Farbwechsel (Figma DS v1.4).</p>''')
+<p>Reines CSS, kein JavaScript. Die Fläche liegt auf <code>::before</code> – der Button selbst behält seine Grösse, nichts daneben verschiebt sich. Keine Schatten, keine Farbwechsel (Figma DS v1.4).</p>''')
 
 # ---------------------------------------------------------------- Icon-Button
 ib_rows = ''
@@ -76,14 +76,6 @@ Richtung des Hover-Ausschlags über <code>data-richtung="links|runter"</code>.</
 {tabelle([('Hover', 'Icon rückt 3 px in Pfeilrichtung', '200 ms', 'ease-out'), ('Gedrückt', 'scale(0.94)', '100 ms', 'ease-out')])}''')
 
 # ---------------------------------------------------------------- Tag + Pille + Aufzählung (Basis)
-seite('komponenten/tag', 'Tag', 'Atome', '257:964', css=['tag.css'], php=['tag.php'],
-      markup='''<div class="demo-reihe">
-<span class="ib-tag">Pflege</span>
-<span class="ib-tag ib-tag--highlight">Neu</span>
-<span class="ib-tag ib-tag--invers" style="outline:24px solid var(--ib-gruen-dunkel);margin-left:32px">Invers</span>
-</div>''',
-      notizen='<h3>Tag</h3><p>Ton: Hell (Standard), <code>--invers</code> (auf Dunkelgrün), <code>--highlight</code> (orange). Keine eigene Animation – erscheint mit dem Eltern-Element.</p>')
-
 seite('komponenten/kontakt-pille', 'Kontakt-Pille', 'Atome', '257:986',
       css=['kontakt-pille.css'], php=['kontakt-pille.php'],
       markup=f'''<div class="demo-reihe">
@@ -91,12 +83,11 @@ seite('komponenten/kontakt-pille', 'Kontakt-Pille', 'Atome', '257:986',
 <a class="ib-pille" href="tel:+41617563344">{icon("telefon")}<span>061 756 33 44</span></a>
 <a class="ib-pille ib-pille--weiss" href="mailto:sekretariat@az-imbruel.ch">{icon("mail")}<span>E-Mail</span></a>
 </div>''',
-      notizen=tabelle([('Hover', 'Icon wippt: scale 1.12, −6°', '450 ms', 'back.out'), ('Gedrückt', 'scale(0.97)', '100 ms', 'ease-out')]))
+      notizen=tabelle([('Hover', 'Icon skaliert auf 1.15 (keine Rotation)', '450 ms', 'back.out'), ('Gedrückt', 'scale(0.97)', '100 ms', 'ease-out')]))
 
 seite('komponenten/aufzaehlung', 'Aufzählung', 'Atome', '299:10394',
       css=['aufzaehlung.css'], php=['aufzaehlung.php'],
-      markup='''<div class="demo-platzhalter">↓ Scrollen</div>
-<ul class="ib-liste" role="list" data-ib-stagger>
+      markup='''<ul class="ib-liste" role="list" data-ib-stagger>
   <li data-ib-item>Fachliche, personelle und organisatorische Führung eines Wohnbereichs</li>
   <li data-ib-item>Wertschätzende Führung, Förderung und Entwicklung des Teams</li>
   <li data-ib-item>Sicherstellung einer hohen Pflege- und Betreuungsqualität</li>
@@ -151,7 +142,8 @@ seite('komponenten/akkordeon', 'Akkordeon', 'Moleküle', '258:811',
       notizen=f'''<h3>Akkordeon</h3><p>Eine Frage offen (Standard). Mehrere gleichzeitig: <code>data-ib-akkordeon="mehrere"</code>. Funktioniert ohne GSAP.</p>
 {tabelle([('Klick', 'Höhe 0 → auto', '450 ms (zu: 300 ms)', 'power3.out / power2.inOut'),
           ('', 'Antwort: y 8 → 0, einblenden', '400 ms, +100 ms', 'power3.out'),
-          ('', 'Fläche creme → dunkelgrün, «+» dreht zu «−»', '300 / 450 ms', 'CSS ease-out')])}''')
+          ('', 'Fläche creme → dunkelgrün, «+» dreht zu «−»', '300 / 450 ms', 'CSS ease-out'),
+          ('Hover', 'keine Bewegung', '–', '–')])}''')
 
 # ---------------------------------------------------------------- Listenzeile
 def zeile(titel, beschr, typ='link', flaeche=''):
@@ -174,11 +166,29 @@ seite('komponenten/listenzeile', 'Listenzeile', 'Moleküle', '258:859',
       notizen=f'''<h3>Listenzeile</h3><p>Typ: <code>--download</code> | <code>--link</code> | Preis (<code>--ohne</code>). Fläche: Seite (Standard) | <code>--abgesetzt</code>.</p>
 {tabelle([('Hover', 'Pfeil rückt 3 px (Download nach unten)', '200 ms', 'ease-out'), ('Scroll', 'Zeilen erscheinen nacheinander', '900 ms, versetzt 100 ms', 'power3.out')])}''')
 
+# ---------------------------------------------------------------- Tabelle
+seite('komponenten/tabelle', 'Tabelle', 'Moleküle', '276:9964',
+      css=['tabelle.css'], php=['tabelle.php'], extra_css=['../listenzeile/listenzeile.css'],
+      markup='''<div class="ib-tabelle" data-ib-reveal style="max-width:640px">
+  <div class="ib-tabelle__kopf" aria-hidden="true"><span>Position</span><span>CHF</span></div>
+  <ul class="ib-listenzeilen" role="list" data-ib-stagger aria-label="Eintritt, Austritt und Pauschalen (CHF)">
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Eintrittspauschale</span><span class="ib-zeile__beschreibung">Administrativer Aufwand, einmalig</span></span><span class="ib-zeile__betrag">400.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Kennzeichnung der Wäsche</span><span class="ib-zeile__beschreibung">obligatorisch, einmalig</span></span><span class="ib-zeile__betrag">80.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Vorauszahlung</span><span class="ib-zeile__beschreibung">unverzinslich, wird verrechnet</span></span><span class="ib-zeile__betrag">12’000.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Notfall-Eintritt</span><span class="ib-zeile__beschreibung">statt Eintrittspauschale, innert 3 Tagen</span></span><span class="ib-zeile__betrag">750.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Reservation bis 7 Tage</span><span class="ib-zeile__beschreibung">pro Tag, ab Bezugsbereitschaft des Zimmers</span></span><span class="ib-zeile__betrag">175.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Reservation ab 8. Tag</span><span class="ib-zeile__beschreibung">pro Tag, bis zum Eintrittstag</span></span><span class="ib-zeile__betrag">225.00</span></div></li>
+  </ul>
+  <p class="ib-tabelle__fuss">Hotellerietarif pro Person und Tag, zuzüglich Betreuung und Pflege.</p>
+</div>''',
+      notizen=f'''<h3>Tabelle</h3><p>Preistabelle aus Listenzeilen Typ Preis (Figma «Preistabelle mit Text»). Beträge aus Figma.</p>
+{tabelle([('Scroll (88 %)', 'Tabelle: y 48 → 0, einblenden', '1 s', 'power3.out'),
+          ('Scroll (85 %)', 'Zeilen erscheinen nacheinander', '900 ms, versetzt 100 ms', 'power3.out')])}''')
+
 # ---------------------------------------------------------------- Kennzahlen
 seite('komponenten/kennzahlen', 'Kennzahlen-Box', 'Moleküle', '258:884',
       css=['kennzahlen.css'], php=['kennzahlen.php'],
-      markup='''<div class="demo-platzhalter">↓ Scrollen</div>
-<div class="ib-kennzahlen" data-ib-reveal="scale">
+      markup='''<div class="ib-kennzahlen" data-ib-reveal="scale">
   <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="160">160</span><span class="ib-kennzahlen__bez">Mitarbeitende</span></div>
   <span class="ib-kennzahlen__trenner" aria-hidden="true"></span>
   <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="12">12</span><span class="ib-kennzahlen__bez">Nationen</span></div>
@@ -197,7 +207,6 @@ seite('komponenten/sektionskopf', 'Sektionskopf', 'Moleküle', '273:4711',
     <p class="ib-body ib-kopf__text" data-ib-item>Was gerade läuft im Brüel: Berichte aus dem Alltag, Anlässe und Neuigkeiten aus dem Haus.</p>
   </header>
 </section>
-<div class="demo-platzhalter">↓ Scrollen</div>
 <section class="ib-sektion" data-flaeche="creme-warm">
   <header class="ib-kopf" data-ib-stagger>
     <span class="ib-tag" data-ib-item>Unsere Haltung</span>
@@ -293,10 +302,10 @@ seite('komponenten/termin-zeile', 'Termin-Zeile', 'Moleküle', '299:10383',
           termin('[TT]', '[MON]', 'Candle-Light-Dinner für Bewohnende und Angehörige', '[Zeit] · Restaurant', 'Restaurant'),
           termin('[TT]', '[MON]', 'Geburtstagsausflug', '[Zeit] · [Treffpunkt]', 'Ausflug'),
           termin('[TT]', '[MON]', 'Gedenkfeier für die Bewohnenden', '[Zeit] · [Ort]', 'Gedenken')]) + '\n</ul></div>',
-      notizen=tabelle([('Scroll', 'Zeilen erscheinen nacheinander', '900 ms, versetzt 100 ms', 'power3.out'), ('Hover', 'Datum-Box kippt −4°, scale 1.04', '450 ms', 'back.out')]) + '<p>Mobile: Button ausgeblendet, ganze Zeile verlinken.</p>')
+      notizen=tabelle([('Scroll', 'Zeilen erscheinen nacheinander', '900 ms, versetzt 100 ms', 'power3.out'), ('Hover', 'Datum-Box skaliert auf 1.05 (keine Rotation)', '450 ms', 'back.out')]) + '<p>Mobile: Button ausgeblendet, ganze Zeile verlinken.</p>')
 
 # ---------------------------------------------------------------- Karte
-seite('komponenten/karte', 'Karte', 'Organismen', '266:4112',
+seite('komponenten/karte', 'Cards', 'Organismen', '266:4112',
       css=['karte.css'], php=['karte.php'], extra_css=['../tag/tag.css', '../kontakt-pille/kontakt-pille.css'],
       markup=f'''<div class="ib-raster ib-raster--3" data-ib-stagger>
   <a class="ib-karte ib-karte--text" href="#" data-ib-hover data-ib-item>
@@ -346,11 +355,11 @@ seite('komponenten/karte', 'Karte', 'Organismen', '266:4112',
     <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Jenny Palmer</h3><p class="ib-karte__funktion">[Funktion]</p></div>
   </article>
 </div>''',
-      notizen=f'''<h3>Karte</h3><p>Ein Bauteil, sechs Typen: <code>--text</code>, <code>--zitat</code>, <code>--bild</code>, <code>--merkmal</code>, <code>--kostenteil</code>, <code>--person</code>.
+      notizen=f'''<h3>Cards</h3><p>Ein Bauteil (Figma «Karte»), sechs Typen: <code>--text</code>, <code>--zitat</code>, <code>--bild</code>, <code>--merkmal</code>, <code>--kostenteil</code>, <code>--person</code>.
 Figma-Booleans («Link anzeigen», «Zusatz anzeigen», «E-Mail anzeigen», «Telefon anzeigen») = Teil im Markup weglassen. Karten mit Link sind <code>&lt;a&gt;</code> und bekommen <code>data-ib-hover</code>.</p>
 {tabelle([('Scroll', 'Karten erscheinen nacheinander', '900 ms, versetzt 100 ms', 'power3.out'),
           ('Hover (nur mit Link)', 'Karte y −6, Foto scale 1.06, Pfeil x 6', '450 / 800 ms', 'power3.out / back.out(3)'),
-          ('Hover Pille', 'Icon wippt', '450 ms', 'back.out')])}''')
+          ('Hover Pille', 'Icon skaliert', '450 ms', 'back.out')])}''')
 
 # ---------------------------------------------------------------- Header
 seite('komponenten/header', 'Header', 'Organismen', '263:2897',
@@ -382,7 +391,7 @@ seite('komponenten/header', 'Header', 'Organismen', '263:2897',
     </ul>
   </nav>
 </header>
-<div class="demo-platzhalter">Fenster schmaler als 1024 px ziehen → mobiles Menü</div>''',
+<p class="demo-hinweis">Fenster schmaler als 1024 px ziehen → mobiles Menü</p>''',
       notizen=f'''<h3>Header</h3>
 {tabelle([('Laden', 'Header gleitet von oben ein (y −24 → 0)', '800 ms, +200 ms', 'power3.out'),
           ('Hover Menü', 'Unterstrich wächst von links (scaleX)', '300 ms', 'ease-out'),
@@ -394,8 +403,7 @@ seite('komponenten/header', 'Header', 'Organismen', '263:2897',
 # ---------------------------------------------------------------- Footer
 seite('komponenten/footer', 'Footer', 'Organismen', '265:3174',
       css=['footer.css'], php=['footer.php'], buehne=False,
-      markup=f'''<div class="demo-platzhalter">↓ Scrollen</div>
-<footer class="ib-footer">
+      markup=f'''<footer class="ib-footer">
   <a class="ib-footer__logo" href="#" aria-label="Startseite" data-ib-reveal="fade"><img src="{IMG}logo-hell.svg" alt=""></a>
   <div class="ib-footer__inhalt">
     <p class="ib-lead" data-ib-reveal>Ein Zuhause seit Generationen.</p>

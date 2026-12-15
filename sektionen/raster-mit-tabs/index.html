@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raster mit Tabs – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../komponenten/tag/tag.css">
+<link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
+<link rel="stylesheet" href="../../komponenten/tabs/tabs.css">
+<link rel="stylesheet" href="../../komponenten/karte/karte.css">
+<link rel="stylesheet" href="../../komponenten/kontakt-pille/kontakt-pille.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="../../komponenten/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../komponenten/news-karte/news-karte.css">
+<link rel="stylesheet" href="angebotsraster-umschalter.css">
+<link rel="stylesheet" href="karten-raster-tabs-detail.css">
+<link rel="stylesheet" href="personen-tabs.css">
+<link rel="stylesheet" href="news-tabs.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Raster mit Tabs" data-demo-gruppe="Sektionen" data-figma="278:9294" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tabs/tabs.css ../../komponenten/karte/karte.css ../../komponenten/kontakt-pille/kontakt-pille.css ../../komponenten/button/button.css ../../komponenten/icon-button/icon-button.css ../../komponenten/news-karte/news-karte.css angebotsraster-umschalter.css karten-raster-tabs-detail.css personen-tabs.css news-tabs.css" data-js="" data-php="angebotsraster-umschalter.php karten-raster-tabs-detail.php personen-tabs.php news-tabs.php">
+<main>
+<!-- demo:start -->
+<p class="demo-variante">Variante 1: Angebote (Bildkacheln)</p>
+<section class="ib-sektion ib-s-angebote" data-flaeche="creme">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Unsere Angebote</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Für jede Lebenslage<br> der passende Platz.</h2>
+  </header>
+  <div class="ib-stack ib-stack--block" data-ib-tabs>
+    <div class="ib-tabs__liste" role="tablist" aria-label="Unsere Angebote" data-ib-reveal>
+      <span class="ib-tabs__indikator" data-ib-tab-indikator aria-hidden="true"></span>
+      <button class="ib-tabs__tab" type="button" role="tab" id="angebote-t0" aria-controls="angebote-p0" aria-selected="true">Leben &amp; Wohnen</button>
+      <button class="ib-tabs__tab" type="button" role="tab" id="angebote-t1" aria-controls="angebote-p1" aria-selected="false" tabindex="-1">Pflege &amp; Betreuung</button>
+    </div>
+    <div class="ib-s-angebote__raster" role="tabpanel" id="angebote-p0" aria-labelledby="angebote-t0" style="--ib-zeilen: 2" data-ib-stagger>
+      <a class="ib-karte ib-karte--bild ib-s-angebote__kachel" href="#" data-ib-hover data-ib-item>
+        <span class="ib-karte__foto"><img src="../../shared/img/foto/wohnen-pflege.jpg" alt="" loading="lazy" data-ib-hover-bild></span>
+        <h3 class="ib-s-angebote__titel">Wohnen &amp; Pflege</h3>
+        <p class="ib-karte__text">Zimmer, Alltag und Pflege rund um die Uhr.</p>
+      </a>
+      <a class="ib-karte ib-karte--bild ib-s-angebote__kachel" href="#" data-ib-hover data-ib-item>
+        <span class="ib-karte__foto"><img src="../../shared/img/foto/entlastungszimmer.jpg" alt="" loading="lazy" data-ib-hover-bild></span>
+        <h3 class="ib-s-angebote__titel">Entlastungszimmer</h3>
+        <p class="ib-karte__text">Einige Tage oder Wochen – auch kurzfristig.</p>
+      </a>
+      <a class="ib-karte ib-karte--bild ib-s-angebote__kachel" href="#" data-ib-hover data-ib-item>
+        <span class="ib-karte__foto"><img src="../../shared/img/foto/demenz-villa-theresa.jpg" alt="" loading="lazy" data-ib-hover-bild></span>
+        <h3 class="ib-s-angebote__titel">Demenz-Heimat Villa Theresa</h3>
+        <p class="ib-karte__text">Geborgenheit und Garten für Menschen mit Demenz.</p>
+      </a>
+      <a class="ib-karte ib-karte--bild ib-s-angebote__kachel" href="#" data-ib-hover data-ib-item>
+        <span class="ib-karte__foto"><img src="../../shared/img/foto/tageszentrum-taz.jpg" alt="" loading="lazy" data-ib-hover-bild></span>
+        <h3 class="ib-s-angebote__titel">Tageszentrum TAZ</h3>
+        <p class="ib-karte__text">Tagsüber begleitet, abends wieder zu Hause.</p>
+      </a>
+    </div>
+    <div class="ib-s-angebote__raster" role="tabpanel" id="angebote-p1" aria-labelledby="angebote-t1" style="--ib-zeilen: 2" data-ib-stagger hidden>
+      <a class="ib-karte ib-karte--bild ib-s-angebote__kachel" href="#" data-ib-hover data-ib-item>
+        <span class="ib-karte__foto"><img src="../../shared/img/foto/pflege-rund-um-die-uhr.jpg" alt="" loading="lazy" data-ib-hover-bild></span>
+        <h3 class="ib-s-angebote__titel">[Pflege rund um die Uhr]</h3>
+        <p class="ib-karte__text">[Kurzbeschreibung – Platzhalter]</p>
+      </a>
+      <a class="ib-karte ib-karte--bild ib-s-angebote__kachel" href="#" data-ib-hover data-ib-item>
+        <span class="ib-karte__foto"><img src="../../shared/img/foto/therapie-aktivierung.jpg" alt="" loading="lazy" data-ib-hover-bild></span>
+        <h3 class="ib-s-angebote__titel">[Therapie &amp; Aktivierung]</h3>
+        <p class="ib-karte__text">[Kurzbeschreibung – Platzhalter]</p>
+      </a>
+      <a class="ib-karte ib-karte--bild ib-s-angebote__kachel" href="#" data-ib-hover data-ib-item>
+        <span class="ib-karte__foto"><img src="../../shared/img/foto/beratung-angehoerige.jpg" alt="" loading="lazy" data-ib-hover-bild></span>
+        <h3 class="ib-s-angebote__titel">[Beratung für Angehörige]</h3>
+        <p class="ib-karte__text">[Kurzbeschreibung – Platzhalter]</p>
+      </a>
+      <a class="ib-karte ib-karte--bild ib-s-angebote__kachel" href="#" data-ib-hover data-ib-item>
+        <span class="ib-karte__foto"><img src="../../shared/img/foto/kultur-begegnung.jpg" alt="" loading="lazy" data-ib-hover-bild></span>
+        <h3 class="ib-s-angebote__titel">[Kultur &amp; Begegnung]</h3>
+        <p class="ib-karte__text">[Kurzbeschreibung – Platzhalter]</p>
+      </a>
+    </div>
+  </div>
+</section>
+<p class="demo-variante">Variante 2: Zimmer (Merkmal-Karten mit Detail)</p>
+<section class="ib-sektion ib-s-zimmer" data-flaeche="creme-warm">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Ihr Zimmer</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Hell, ruhig und<br class="ib-s-zimmer__umbruch"> ganz Ihres.</h2>
+  </header>
+  <div class="ib-stack ib-stack--block" data-ib-tabs>
+    <div class="ib-tabs__liste" role="tablist" aria-label="Ihr Zimmer" data-ib-reveal>
+      <span class="ib-tabs__indikator" data-ib-tab-indikator aria-hidden="true"></span>
+      <button class="ib-tabs__tab" type="button" role="tab" id="zimmer-t0" aria-controls="zimmer-p0" aria-selected="true">Haupthaus</button>
+      <button class="ib-tabs__tab" type="button" role="tab" id="zimmer-t1" aria-controls="zimmer-p1" aria-selected="false" tabindex="-1">Villa Theresa</button>
+    </div>
+    <div class="ib-s-zimmer__raster" role="tabpanel" id="zimmer-p0" aria-labelledby="zimmer-t0" data-ib-stagger>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Grosser Balkon</h3>
+        <p class="ib-karte__text">Die meisten Zimmer haben einen eigenen Balkon mit Blick ins Grüne.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Barrierefrei</h3>
+        <p class="ib-karte__text">Breite Türen, eigenes Bad und Notruf – sicher und selbstständig wohnen.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Eigene Möbel</h3>
+        <p class="ib-karte__text">Bringen Sie Ihren Lieblingssessel, Bilder und Erinnerungsstücke mit.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Reinigung &amp; Wäsche</h3>
+        <p class="ib-karte__text">Wir kümmern uns um Zimmerreinigung und Wäsche – im Tarif inbegriffen.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Frische Küche</h3>
+        <p class="ib-karte__text">Drei Mahlzeiten täglich, saisonal und regional aus unserer Küche.</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">Mitten in Aesch</h3>
+        <p class="ib-karte__text">Schnell im Ortskern oder in der Natur. Bus 65 direkt vor dem Haus.</p>
+      </div>
+    </div>
+    <div class="ib-s-zimmer__raster" role="tabpanel" id="zimmer-p1" aria-labelledby="zimmer-t1" data-ib-stagger hidden>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 1]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 2]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 3]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 4]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 5]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+      <div class="ib-karte ib-karte--merkmal" data-ib-item>
+        <h3 class="ib-karte__titel">[Merkmal 6]</h3>
+        <p class="ib-karte__text">[Text – Platzhalter]</p>
+      </div>
+    </div>
+  </div>
+  <p class="ib-s-zimmer__detail" data-ib-reveal>Ausstattungsdetails pro Zimmerkategorie bitte durch «Im Brüel» bestätigen lassen.</p>
+</section>
+<p class="demo-variante">Variante 3: Personen</p>
+<section class="ib-sektion ib-s-ptabs" data-flaeche="creme">
+<div class="ib-s-ptabs__inhalt">
+<header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+  <span class="ib-tag" data-ib-item>Team</span>
+  <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Menschen, die für Sie da sind.</h2>
+  <p class="ib-body ib-kopf__text" data-ib-item>Leitung, Pflege, Küche, Therapie und Verwaltung – lernen Sie die Gesichter hinter dem Brüel kennen.</p>
+</header>
+<div class="ib-stack ib-stack--block" data-ib-tabs>
+  <div class="ib-tabs__liste" role="tablist" aria-label="Bereich">
+    <span class="ib-tabs__indikator" data-ib-tab-indikator aria-hidden="true"></span>
+    <button class="ib-tabs__tab" role="tab" id="team-t0" aria-controls="team-p0" aria-selected="true">Geschäftsleitung</button>
+    <button class="ib-tabs__tab" role="tab" id="team-t1" aria-controls="team-p1" aria-selected="false" tabindex="-1">Pflege &amp; Betreuung</button>
+    <button class="ib-tabs__tab" role="tab" id="team-t2" aria-controls="team-p2" aria-selected="false" tabindex="-1">Hotellerie</button>
+    <button class="ib-tabs__tab" role="tab" id="team-t3" aria-controls="team-p3" aria-selected="false" tabindex="-1">Verwaltung</button>
+  </div>
+  <div role="tabpanel" id="team-p0" aria-labelledby="team-t0">
+  <div class="ib-s-ptabs__raster" data-ib-stagger>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/martin-vecchi.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Martin Vecchi</h3><p class="ib-karte__funktion">Geschäftsführer</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="mailto:martin.vecchi@az-imbruel.ch"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/franziska-laich.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Franziska Laich</h3><p class="ib-karte__funktion">Leitung Pflege &amp; Betreuung
+Mitglied der Geschäftsleitung</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="mailto:franziska.laich@az-imbruel.ch"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/roman-burkard.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Roman Burkard</h3><p class="ib-karte__funktion">Leitung Facilities &amp; Services
+Leitung Betriebsunterhalt
+Mitglied der Geschäftsleitung</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="mailto:roman.burkard@az-imbruel.ch"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/carolin-dabovic.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Carolin Dabovic</h3><p class="ib-karte__funktion">Leitung Verwaltung
+Mitglied der Geschäftsleitung</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="mailto:carolin.dabovic@az-imbruel.ch"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  </div>
+  </div>
+  <div role="tabpanel" id="team-p1" aria-labelledby="team-t1" hidden>
+  <div class="ib-s-ptabs__raster" data-ib-stagger>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/stephanie-gschwind.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Stephanie Gschwind</h3><p class="ib-karte__funktion">Fachentwicklung Pflege &amp; Betreuung</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="mailto:stephanie.gschwind@az-imbruel.ch"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/marion-gross.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Marion Gross</h3><p class="ib-karte__funktion">RAI-Expertin</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="mailto:rai@az-imbruel.ch"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/tomas-soutelo.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Tomás Soutelo</h3><p class="ib-karte__funktion">Leitung Wohnbereich Allegra EG
+Hygieneverantwortlicher Pflege &amp; Betreuung</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="mailto:tomas.soutelo@az-imbruel.ch"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/jessica-buchler.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">Jessica Büchler</h3><p class="ib-karte__funktion">Leitung Wohnbereich Allegra 1</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="mailto:jessica.buechler@az-imbruel.ch"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  </div>
+  </div>
+  <div role="tabpanel" id="team-p2" aria-labelledby="team-t2" hidden>
+  <div class="ib-s-ptabs__raster" data-ib-stagger>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/luca-gutekunst.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">[Name]</h3><p class="ib-karte__funktion">[Funktion Hotellerie]</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="#"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/maja-schroder.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">[Name]</h3><p class="ib-karte__funktion">[Funktion Hotellerie]</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="#"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/birgit-fiesel.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">[Name]</h3><p class="ib-karte__funktion">[Funktion Hotellerie]</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="#"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/angela-capafons.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">[Name]</h3><p class="ib-karte__funktion">[Funktion Hotellerie]</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="#"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  </div>
+  </div>
+  <div role="tabpanel" id="team-p3" aria-labelledby="team-t3" hidden>
+  <div class="ib-s-ptabs__raster" data-ib-stagger>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/claudia-gilgen.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">[Name]</h3><p class="ib-karte__funktion">[Funktion Verwaltung]</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="#"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/jenny-palmer.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">[Name]</h3><p class="ib-karte__funktion">[Funktion Verwaltung]</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="#"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  <article class="ib-karte ib-karte--person" data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/team/tabea-john.jpg" alt="" loading="lazy"></div>
+    <div class="ib-karte__text-gruppe"><h3 class="ib-karte__name">[Name]</h3><p class="ib-karte__funktion">[Funktion Verwaltung]</p></div>
+    <div class="ib-karte__kontakt"><a class="ib-pille" href="#"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#mail"/></svg><span>E-Mail</span></a></div>
+  </article>
+  </div>
+  </div>
+</div>
+<div class="ib-s-ptabs__aktion" data-ib-reveal>
+<a class="ib-btn" href="#">
+  <span>Ganzes Team kennenlernen</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+</div>
+</div>
+</section>
+<p class="demo-variante">Variante 4: News</p>
+<section class="ib-sektion ib-s-ntabs" data-flaeche="creme">
+<div class="ib-s-ntabs__inhalt">
+<header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+  <span class="ib-tag" data-ib-item>Aktuelles</span>
+  <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Was gerade los ist.</h2>
+</header>
+<div class="ib-stack ib-stack--block" data-ib-tabs>
+  <div class="ib-tabs__liste" role="tablist" aria-label="Kategorie">
+    <span class="ib-tabs__indikator" data-ib-tab-indikator aria-hidden="true"></span>
+    <button class="ib-tabs__tab" role="tab" id="aktuelles-t0" aria-controls="aktuelles-p0" aria-selected="true">News</button>
+    <button class="ib-tabs__tab" role="tab" id="aktuelles-t1" aria-controls="aktuelles-p1" aria-selected="false" tabindex="-1">Wochenpläne</button>
+    <button class="ib-tabs__tab" role="tab" id="aktuelles-t2" aria-controls="aktuelles-p2" aria-selected="false" tabindex="-1">Menüplan</button>
+  </div>
+  <div role="tabpanel" id="aktuelles-p0" aria-labelledby="aktuelles-t0">
+  <div class="ib-s-ntabs__raster" data-ib-stagger>
+  <article class="ib-news" data-ib-hover data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/foto/video-1.jpg" alt="" loading="lazy"></div>
+    <div class="ib-news__meta"><span class="ib-tag">Wochenplan · KW 50</span></div>
+    <h3 class="ib-news__titel"><a href="#">Therapie &amp; Kultur diese Woche</a></h3>
+    <p class="ib-news__teaser">Singgruppe, Kochgruppe, Circuittraining – das Programm im Haupthaus und in der Villa Theresa.</p>
+    <span class="ib-news__link" aria-hidden="true">Weiterlesen <span data-ib-hover-pfeil>→</span></span>
+  </article>
+  <article class="ib-news" data-ib-hover data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/foto/beratung-angehoerige.jpg" alt="" loading="lazy"></div>
+    <div class="ib-news__meta"><span class="ib-tag">Restaurant Harfe</span></div>
+    <h3 class="ib-news__titel"><a href="#">Menüplan der Woche</a></h3>
+    <p class="ib-news__teaser">Frische, saisonale Küche an sieben Tagen – auch für Gäste und Angehörige.</p>
+    <span class="ib-news__link" aria-hidden="true">Weiterlesen <span data-ib-hover-pfeil>→</span></span>
+  </article>
+  <article class="ib-news" data-ib-hover data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/foto/alltag-im-haus.jpg" alt="" loading="lazy"></div>
+    <div class="ib-news__meta"><span class="ib-tag">News</span></div>
+    <h3 class="ib-news__titel"><a href="#">Einblicke in den Alltag</a></h3>
+    <p class="ib-news__teaser">Kleine Geschichten und Neuigkeiten aus dem Brüel.</p>
+    <span class="ib-news__link" aria-hidden="true">Weiterlesen <span data-ib-hover-pfeil>→</span></span>
+  </article>
+  </div>
+  </div>
+  <div role="tabpanel" id="aktuelles-p1" aria-labelledby="aktuelles-t1" hidden>
+  <div class="ib-s-ntabs__raster" data-ib-stagger>
+  <article class="ib-news" data-ib-hover data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/foto/video-1.jpg" alt="" loading="lazy"></div>
+    <div class="ib-news__meta"><span class="ib-tag">Wochenplan · KW 50</span></div>
+    <h3 class="ib-news__titel"><a href="#">Therapie &amp; Kultur diese Woche</a></h3>
+    <p class="ib-news__teaser">Singgruppe, Kochgruppe, Circuittraining – das Programm im Haupthaus und in der Villa Theresa.</p>
+    <span class="ib-news__link" aria-hidden="true">Weiterlesen <span data-ib-hover-pfeil>→</span></span>
+  </article>
+  </div>
+  </div>
+  <div role="tabpanel" id="aktuelles-p2" aria-labelledby="aktuelles-t2" hidden>
+  <div class="ib-s-ntabs__raster" data-ib-stagger>
+  <article class="ib-news" data-ib-hover data-ib-item>
+    <div class="ib-bild"><img src="../../shared/img/foto/beratung-angehoerige.jpg" alt="" loading="lazy"></div>
+    <div class="ib-news__meta"><span class="ib-tag">Restaurant Harfe</span></div>
+    <h3 class="ib-news__titel"><a href="#">Menüplan der Woche</a></h3>
+    <p class="ib-news__teaser">Frische, saisonale Küche an sieben Tagen – auch für Gäste und Angehörige.</p>
+    <span class="ib-news__link" aria-hidden="true">Weiterlesen <span data-ib-hover-pfeil>→</span></span>
+  </article>
+  </div>
+  </div>
+</div>
+<div class="ib-s-ntabs__aktion" data-ib-reveal>
+<a class="ib-btn" href="#">
+  <span>Alle News &amp; Agenda</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+</div>
+</div>
+</section>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3 style="margin-top:24px">Variante 1: Angebote (Bildkacheln)</h3>
+<h3>Angebotsraster mit Umschalter</h3>
+<p>Sektionskopf, Umschalter (Komponente «Tabs», hier auf Grün-hell-Leiste) und Bildkacheln. Die Tabs filtern das Raster:
+jedes Tab-Panel ist ein eigenes Raster, die Kacheln (<code>data-ib-item</code>) wechseln gestaffelt.
+Reihenfolge spaltenweise (Desktop: links oben, links unten, rechts oben, rechts unten) – <code>--ib-zeilen</code> = Anzahl Zeilen.
+Inhalt Tab «Pflege &amp; Betreuung» ist in Figma nicht gestaltet → Platzhalter.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag/Text gestaffelt y 48 → 0, Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>900 ms, versetzt 100 ms / 1.1 s, versetzt 120 ms</td><td>power3.out / power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Umschalter von unten (y 48 → 0)</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten erscheinen nacheinander y 48 → 0 (Mobile: einzeln per Batch, y 32)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Klick / Pfeiltaste</td><td>Creme-Pille gleitet zum Tab (x + Breite)</td><td>450 ms</td><td>power3.inOut</td></tr><tr><td></td><td>alte Karten: y −12, ausblenden</td><td>250 ms, versetzt 40 ms</td><td>power2.in</td></tr><tr><td></td><td>neue Karten: y 24 → 0, einblenden</td><td>600 ms, versetzt 80 ms</td><td>power3.out</td></tr><tr><td>Hover</td><td>Kachel y −6, Foto scale 1.06</td><td>450 / 800 ms</td><td>power3.out / power2.out</td></tr></table>
+<p><code>prefers-reduced-motion</code> bzw. <code>?reduced=1</code>: alles sofort sichtbar, kein Parallax; Tabs wechseln ohne Animation.</p>
+<h3 style="margin-top:24px">Variante 2: Zimmer (Merkmal-Karten mit Detail)</h3>
+<h3>Karten-Raster mit Tabs und Detail</h3>
+<p>Sektionskopf, Tabs (Grün-hell-Leiste), Raster aus Merkmal-Karten (Komponente «Karte» Typ Merkmal, Creme auf Creme-warm) und eine
+Detailzeile darunter. Desktop 3 Spalten, mobil 1 Spalte (Abstand 12). Inhalt Tab «Villa Theresa» ist in Figma nicht gestaltet → Platzhalter.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag/Text gestaffelt y 48 → 0, Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>900 ms, versetzt 100 ms / 1.1 s, versetzt 120 ms</td><td>power3.out / power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Tabs und Detailzeile von unten (y 48 → 0)</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten erscheinen nacheinander y 48 → 0 (Mobile: einzeln per Batch, y 32)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Klick / Pfeiltaste</td><td>Creme-Pille gleitet zum Tab (x + Breite)</td><td>450 ms</td><td>power3.inOut</td></tr><tr><td></td><td>alte Karten: y −12, ausblenden</td><td>250 ms, versetzt 40 ms</td><td>power2.in</td></tr><tr><td></td><td>neue Karten: y 24 → 0, einblenden</td><td>600 ms, versetzt 80 ms</td><td>power3.out</td></tr></table>
+<p><code>prefers-reduced-motion</code> bzw. <code>?reduced=1</code>: alles sofort sichtbar, kein Parallax; Tabs wechseln ohne Animation.</p>
+<h3 style="margin-top:24px">Variante 3: Personen</h3>
+<h3>Personen – mit Tabs</h3>
+<p>Props: <code>tag</code>, <code>titel</code>, <code>text</code>, <code>bereiche</code> (je Tab: <code>titel</code> + <code>personen</code>), <code>button</code>, <code>flaeche</code>.
+Karten = Komponente Karte Typ Person (E-Mail/Telefon/Erreichbarkeit optional). Mehrzeilige Funktion mit Zeilenumbruch im Feld.
+Raster: Desktop 4 Spalten, Mobile 2 Spalten. Tab-Leiste in dieser Sektion gruen-hell (Figma), Mobile horizontal scrollbar.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Tag / Text: y 48 → 0, einblenden (<code>data-ib-stagger</code>)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Personenkarten nacheinander (Mobile: einzeln per Batch)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Klick / Pfeiltaste</td><td>Creme-Pille gleitet zum Tab (x + Breite)</td><td>450 ms</td><td>power3.inOut</td></tr><tr><td></td><td>alte Karten: y −12, ausblenden</td><td>250 ms, versetzt 40 ms</td><td>power2.in</td></tr><tr><td></td><td>neue Karten: y 24 → 0, einblenden</td><td>600 ms, versetzt 80 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Button: y 48 → 0, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Hover Pille</td><td>Mail-Icon wippt (scale 1.12, −6°)</td><td>450 ms</td><td>back.out</td></tr></table>
+<p>Porträts ohne Parallax: Figma verlangt das ganze, unbeschnittene Porträt (4:5). Inhalte «Hotellerie» und «Verwaltung» sind Platzhalter.</p>
+<h3 style="margin-top:24px">Variante 4: News</h3>
+<h3>News – mit Tabs</h3>
+<p>Props: <code>tag</code>, <code>titel</code>, <code>tabs</code> (je Tab Titel + Kategorie-Slug, leer = alle), <code>anzahl</code>, <code>button</code>.
+Karten = Komponente News-Karte (im Loop), in dieser Sektion mit Bild fester Höhe (260 / Mobile 220), Titel H3, Teaser Klein, ohne Datum.
+Desktop 3 Spalten, Mobile untereinander (Abstand 32).</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Tag / Text: y 48 → 0, einblenden (<code>data-ib-stagger</code>)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten nacheinander</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover</td><td>Karte y −6, Bild scale 1.06, Pfeil x 6</td><td>450 / 800 ms</td><td>power3.out / back.out(3)</td></tr><tr><td>Klick / Pfeiltaste</td><td>Creme-Pille gleitet zum Tab (x + Breite)</td><td>450 ms</td><td>power3.inOut</td></tr><tr><td></td><td>alte Karten: y −12, ausblenden</td><td>250 ms, versetzt 40 ms</td><td>power2.in</td></tr><tr><td></td><td>neue Karten: y 24 → 0, einblenden</td><td>600 ms, versetzt 80 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Button: y 48 → 0</td><td>1 s</td><td>power3.out</td></tr></table>
+<p>Inhalte der Tabs «Wochenpläne» und «Menüplan» in der Demo nur als Beispiel (je eine Karte).</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

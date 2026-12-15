@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Einstiegskarten – Im Brüel Motion</title>
+<title>Karten – Im Brüel Motion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
@@ -16,10 +16,9 @@
 <link rel="stylesheet" href="../../shared/css/demo.css">
 <script src="../../shared/js/demo.js"></script>
 </head>
-<body data-demo-titel="Einstiegskarten" data-demo-gruppe="Sektionen" data-figma="278:9126" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/karte/karte.css einstiegskarten.css" data-js="" data-php="einstiegskarten.php">
+<body data-demo-titel="Karten" data-demo-gruppe="Sektionen" data-figma="278:9126" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/karte/karte.css einstiegskarten.css" data-js="" data-php="einstiegskarten.php">
 <main>
 <!-- demo:start -->
-<div class="demo-platzhalter">↓ Scrollen</div>
 <section class="ib-sektion ib-s-einstieg" data-flaeche="creme-warm">
   <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
     <span class="ib-tag" data-ib-item>Unterstützung finden</span>
@@ -58,12 +57,11 @@
     </a>
   </div>
 </section>
-<div class="demo-platzhalter">↓ Scrollen</div>
 <!-- demo:end -->
 </main>
 
 <template data-demo-notizen>
-<h3>Einstiegskarten</h3>
+<h3>Karten</h3>
 <p>Frage als Titel und drei klickbare Einstiegskarten (Basis Karte Typ Text). Desktop: Titel + Text oben, «Mehr erfahren →» unten.
 Mobile: nur Titel + Pfeil in einer Zeile (Text und Link-Label ausgeblendet). Args: <code>tag</code>, <code>titel</code>, <code>karten[]</code> (titel, text, link, link_label), <code>flaeche</code>.</p>
 <table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag/Text gestaffelt y 48 → 0, Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>900 ms, versetzt 100 ms / 1.1 s, versetzt 120 ms</td><td>power3.out / power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten erscheinen nacheinander y 48 → 0 (Mobile: einzeln per Batch, y 32)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover (nur verlinkte Karten)</td><td>Karte y −6, Pfeil x 6 (Rückweg 1.4× schneller)</td><td>450 ms</td><td>power3.out / back.out(3)</td></tr></table>

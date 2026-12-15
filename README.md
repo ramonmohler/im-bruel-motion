@@ -15,7 +15,7 @@ shared/
   js/ib-motion.js     Motion-Kern: alle data-ib-*-Attribute (siehe unten)
   img/icons.svg       Icons aus Figma als SVG-Sprite (currentColor)
 komponenten/<name>/   index.html (Demo) · <name>.css · <name>.php · ggf. <name>.js
-sektionen/<name>/     dito, ganze Seitenbausteine
+sektionen/<name>/     dito, ganze Seitenbausteine (ähnliche Figma-Sektionen als Varianten auf einer Seite)
 grundlagen/           Token-Übersicht
 dist/                 gebündelt fürs Theme: ib-motion.css, ib-motion.js, icons.svg  (bash tools/build.sh)
 wordpress/            functions-ib-motion.php (Enqueue, ib_icon()), beispiel-seite.php (ACF Flexible Content)
@@ -64,8 +64,10 @@ Nach dynamischem Nachladen (AJAX, Filter): `IB.init(container)` und `ScrollTrigg
 
 - Animiert werden nur `transform` und `opacity` (Ausnahme: Akkordeon-Höhe).
 - Hover/Gedrückt = kurze CSS-Transitions (100–200 ms), Abläufe = GSAP (450–1100 ms, `power3.out`).
-- **Keine Schatten, keine Farbwechsel** als Zustand – nur Bewegung (Figma DS v1.4): Pfeil rückt 4 px, Gedrückt `scale(.97)`, Fokus 2-px-Ring, Deaktiviert 40 %.
-- `prefers-reduced-motion`: alles sofort sichtbar, kein Parallax/Scrub. In jeder Demo testbar mit «Reduzierte Bewegung» bzw. `?reduced=1`.
+- **Keine Schatten, keine Farbwechsel** als Zustand – nur Bewegung (Figma DS v1.4): Button-Pille wird 4 px länger und der Pfeil-Kreis rückt mit, Icons skalieren (keine Rotation), Gedrückt `scale(.97)`, Fokus 2-px-Ring, Deaktiviert 40 %.
+- `prefers-reduced-motion`: Wer im Betriebssystem «Bewegung reduzieren» eingestellt hat (z. B. bei Schwindel oder Migräne), sieht alles sofort, ohne Parallax/Scrub – Barrierefreiheit nach WCAG 2.3.3. Testbar mit `?reduced=1`.
+- Gegen Aufblitzen setzt das Theme `<html class="ib-js">` im `<head>` (siehe `functions-ib-motion.php`); animierte Elemente bleiben dann unsichtbar, bis GSAP sie einblendet.
+- Karten-Hover animiert CSS-Variablen (`--ib-hy`, `--ib-hs`, `--ib-hx`) statt `transform` – dadurch kollidiert er nie mit Scroll-Reveal oder Parallax.
 - Ohne GSAP bleibt alles bedienbar (Akkordeon, Tabs, Slider, Menü funktionieren nativ).
 - Breakpoints wie in Figma: Mobile < 1024 px, Desktop ≥ 1024 px, Wide ≥ 1920 px.
 - Sektionshintergrund pro Sektion: `data-flaeche="creme"` (Standard) oder `"creme-warm"` – entspricht der Figma-Variable `sektion/hintergrund`.
@@ -74,7 +76,7 @@ Nach dynamischem Nachladen (AJAX, Filter): `IB.init(container)` und `ScrollTrigg
 
 ```bash
 cd tools
-python3 komponenten.py && for f in sektionen_*.py; do python3 "$f"; done && python3 uebersicht.py
+python3 komponenten.py && for f in sektionen_?.py; do python3 "$f"; done && python3 kombi.py && python3 uebersicht.py
 ```
 
 Inhalte mit `[Platzhalter]` sind bewusst offen (Daten, Zitate, Funktionen) und vor dem Livegang zu ergänzen.

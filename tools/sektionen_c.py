@@ -58,7 +58,7 @@ def tabs(id_, label, eintraege):
             f'    <span class="ib-tabs__indikator" data-ib-tab-indikator aria-hidden="true"></span>{knoepfe}\n  </div>{panels}\n</div>')
 
 
-PLATZ = '<div class="demo-platzhalter">↓ Scrollen</div>'
+PLATZ = ''
 TABS_ROWS = [('Klick / Pfeiltaste', 'Creme-Pille gleitet zum Tab (x + Breite)', '450 ms', 'power3.inOut'),
              ('', 'alte Karten: y −12, ausblenden', '250 ms, versetzt 40 ms', 'power2.in'),
              ('', 'neue Karten: y 24 → 0, einblenden', '600 ms, versetzt 80 ms', 'power3.out')]

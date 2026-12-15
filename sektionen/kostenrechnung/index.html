@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kostenrechnung – mit Tabs – Im Brüel Motion</title>
+<title>Kostenrechnung – Im Brüel Motion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
@@ -13,14 +13,17 @@
 <link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
 <link rel="stylesheet" href="../../komponenten/tabs/tabs.css">
 <link rel="stylesheet" href="../../komponenten/karte/karte.css">
+<link rel="stylesheet" href="../../komponenten/button/button.css">
+<link rel="stylesheet" href="../../komponenten/icon-button/icon-button.css">
 <link rel="stylesheet" href="kostenrechnung-tabs.css">
+<link rel="stylesheet" href="kostenrechnung-aktionen.css">
 <link rel="stylesheet" href="../../shared/css/demo.css">
 <script src="../../shared/js/demo.js"></script>
 </head>
-<body data-demo-titel="Kostenrechnung – mit Tabs" data-demo-gruppe="Sektionen" data-figma="278:11407" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tabs/tabs.css ../../komponenten/karte/karte.css kostenrechnung-tabs.css" data-js="" data-php="kostenrechnung-tabs.php">
+<body data-demo-titel="Kostenrechnung" data-demo-gruppe="Sektionen" data-figma="278:11407" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tabs/tabs.css ../../komponenten/karte/karte.css ../../komponenten/button/button.css ../../komponenten/icon-button/icon-button.css kostenrechnung-tabs.css kostenrechnung-aktionen.css" data-js="" data-php="kostenrechnung-tabs.php kostenrechnung-aktionen.php">
 <main>
 <!-- demo:start -->
-<div class="demo-platzhalter">↓ Scrollen</div>
+<p class="demo-variante">Variante 1: Mit Tabs</p>
 <section class="ib-sektion ib-s-kostentabs" data-flaeche="creme-warm">
   <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
     <span class="ib-tag" data-ib-item>Tarife 2026</span>
@@ -69,16 +72,64 @@
   </div>
   </div>
 </section>
-<div class="demo-platzhalter">↓ Scrollen</div>
+<p class="demo-variante">Variante 2: Mit Aktionen</p>
+<section class="ib-sektion ib-s-kosten" data-flaeche="creme">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Was kostet es?</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Transparente Kosten – auf einen Blick.</h2>
+    <p class="ib-body ib-kopf__text" data-ib-item>Ein Platz im Brüel setzt sich aus drei Teilen zusammen. Wie hoch Ihr Anteil ist, hängt vom Pflegebedarf und von Ihrer finanziellen Situation ab.</p>
+  </header>
+  <div class="ib-s-kosten__uebersicht" data-ib-stagger>
+    <div class="ib-karte ib-karte--kostenteil" data-ib-item>
+      <span class="ib-tag">Teil 1</span>
+      <h3 class="ib-karte__titel">Pension</h3>
+      <p class="ib-karte__text">Zimmer, Mahlzeiten, Reinigung und Wäsche</p>
+    </div>
+    <span class="ib-s-kosten__zeichen" data-ib-reveal="scale" aria-hidden="true">+</span>
+    <div class="ib-karte ib-karte--kostenteil" data-ib-item>
+      <span class="ib-tag">Teil 2</span>
+      <h3 class="ib-karte__titel">Betreuung</h3>
+      <p class="ib-karte__text">Begleitung im Alltag, Aktivierung und Kultur</p>
+    </div>
+    <span class="ib-s-kosten__zeichen" data-ib-reveal="scale" aria-hidden="true">+</span>
+    <div class="ib-karte ib-karte--kostenteil" data-ib-item>
+      <span class="ib-tag">Teil 3</span>
+      <h3 class="ib-karte__titel">Pflege</h3>
+      <p class="ib-karte__text">Nach Pflegestufe – mitfinanziert durch Krankenkasse und Wohngemeinde</p>
+    </div>
+    <span class="ib-s-kosten__zeichen" data-ib-reveal="scale" aria-hidden="true">=</span>
+    <div class="ib-karte ib-karte--kostenteil ib-s-kosten__total" data-ib-item>
+      <span class="ib-tag ib-tag--invers">Total</span>
+      <h3 class="ib-karte__titel">Ihre Tagestaxe</h3>
+      <p class="ib-karte__text">Alle Beträge finden Sie im aktuellen Tarifblatt.</p>
+    </div>
+  </div>
+  <div class="ib-s-kosten__aktionen" data-ib-reveal>
+<a class="ib-btn" href="#">
+  <span>Tarifblatt 2026 (PDF)</span>
+  <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+</a>
+    <a class="ib-s-kosten__link" href="#">Finanzierung &amp; Unterstützung <span aria-hidden="true">→</span></a>
+  </div>
+</section>
 <!-- demo:end -->
 </main>
 
 <template data-demo-notizen>
+<h3 style="margin-top:24px">Variante 1: Mit Tabs</h3>
 <h3>Kostenrechnung – mit Tabs</h3>
 <p>Tabs = Tabs-Komponente (Leiste hier gruen-hell wie in Figma, Mobile mit Kurzlabels). Pro Tab drei Kostenteile + Total + Hinweis.
 Alle Beträge im Tab «Daueraufenthalt» stammen aus Figma. Für «Entlastungszimmer» und «Tageszentrum TAZ» enthält Figma keine Werte → <code>[Platzhalter]</code>.
 Bereich «CHF 220–243.–» = zwei Zahlen mit je <code>data-ib-zahl</code>.</p>
 <table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Kopf: Tag/Text nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Tab-Leiste blendet von unten ein</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Rechenzeichen: scale 0.94 → 1</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Beträge zählen von 0 hoch</td><td>1.8 s</td><td>power2.out</td></tr><tr><td>Klick Tab / Pfeiltaste</td><td>Indikator gleitet zum Tab</td><td>450 ms</td><td>power3.inOut</td></tr><tr><td></td><td>alte Karten y −12 aus, neue y 24 → 0 ein</td><td>250 / 600 ms, versetzt</td><td>power2.in / power3.out</td></tr></table>
+<h3 style="margin-top:24px">Variante 2: Mit Aktionen</h3>
+<h3>Kostenrechnung – mit Aktionen</h3>
+<p>Drei Kostenteile (Karte Typ «Kostenteil») + Total, dazwischen Rechenzeichen in der Schritt-Nummer (Ton Invers).
+Figma zeigt in den Zeichen den Platzhalter «1» – laut Beschreibung «Plus-/Gleich-Zeichen», daher «+ + =».
+<strong>Beträge:</strong> Figma enthält hier keine Beträge, deshalb zeigt die Demo keine Zahlen. Im PHP kann pro Teil
+<code>'betrag' =&gt; 187</code> (+ <code>praefix</code>/<code>suffix</code>) gesetzt werden – dann zählt der Betrag mit <code>data-ib-zahl</code> hoch.
+Tarife bitte aus dem Tarifblatt übernehmen, nicht schätzen.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Kopf: Tag/Text nacheinander, y 48 → 0</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Karten nacheinander, y 48 → 0 (Total zuletzt)</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Rechenzeichen: scale 0.94 → 1, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Betrag zählt von 0 hoch (nur wenn gesetzt)</td><td>1.8 s</td><td>power2.out</td></tr><tr><td>Scroll (88 %)</td><td>Aktionen blenden von unten ein</td><td>1 s</td><td>power3.out</td></tr><tr><td>Hover Textlink</td><td>Pfeil rückt 4 px</td><td>200 ms</td><td>ease-out (CSS)</td></tr></table>
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>

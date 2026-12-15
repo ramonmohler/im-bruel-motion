@@ -13,13 +13,14 @@
 <link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
 <link rel="stylesheet" href="../../komponenten/button/button.css">
 <link rel="stylesheet" href="bildreihe.css">
+<link rel="stylesheet" href="bildreihe-text.css">
 <link rel="stylesheet" href="../../shared/css/demo.css">
 <script src="../../shared/js/demo.js"></script>
 </head>
-<body data-demo-titel="Bildreihe" data-demo-gruppe="Sektionen" data-figma="278:9049" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/button/button.css bildreihe.css" data-js="" data-php="bildreihe.php">
+<body data-demo-titel="Bildreihe" data-demo-gruppe="Sektionen" data-figma="278:9049" data-tiefe="../../" data-css="../../komponenten/tag/tag.css ../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/button/button.css bildreihe.css bildreihe-text.css" data-js="" data-php="bildreihe.php bildreihe-text.php">
 <main>
 <!-- demo:start -->
-<div class="demo-platzhalter">↓ Scrollen</div>
+<p class="demo-variante">Variante 1: Bildreihe</p>
 <section class="ib-sektion ib-s-bildreihe" data-flaeche="creme">
   <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
     <span class="ib-tag" data-ib-item>Warum Im Brüel</span>
@@ -39,15 +40,72 @@
   </a>
   </div>
 </section>
-<div class="demo-platzhalter">↓ Scrollen</div>
+<p class="demo-variante">Variante 2: Bildreihe mit Text</p>
+<section class="ib-sektion ib-s-tagesablauf" data-flaeche="creme">
+  <header class="ib-kopf ib-kopf--zentriert" data-ib-stagger>
+    <span class="ib-tag" data-ib-item>Ein Tag im Brüel</span>
+    <h2 class="ib-h2 ib-kopf__titel" data-ib-split>Der Tag gehört Ihnen.</h2>
+    <p class="ib-body ib-kopf__text" data-ib-woerter>Frühstück in Ruhe, am Vormittag Gedächtnistraining oder Singgruppe, nachmittags Besuch der Enkel – jeder Tag richtet sich nach Ihren Wünschen.</p>
+  </header>
+  <div class="ib-s-tagesablauf__reihe" data-ib-faecher>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--klein">
+      <div class="ib-bild"><img src="../../shared/img/foto/demenz-villa-theresa.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">08.00</span>
+        <span class="ib-s-tagesablauf__text">Frühstück in Ruhe</span>
+      </figcaption>
+    </figure>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--mittel">
+      <div class="ib-bild"><img src="../../shared/img/foto/therapie-aktivierung.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">10.00</span>
+        <span class="ib-s-tagesablauf__text">Spiel &amp; Aktivierung</span>
+      </figcaption>
+    </figure>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--gross">
+      <div class="ib-bild"><img src="../../shared/img/foto/alltag-im-haus.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">12.00</span>
+        <span class="ib-s-tagesablauf__text">Mittag im Restaurant Harfe</span>
+      </figcaption>
+    </figure>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--mittel">
+      <div class="ib-bild"><img src="../../shared/img/foto/kultur-begegnung.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">15.00</span>
+        <span class="ib-s-tagesablauf__text">Kultur &amp; Begegnung</span>
+      </figcaption>
+    </figure>
+    <figure class="ib-s-tagesablauf__eintrag ib-s-tagesablauf__eintrag--klein">
+      <div class="ib-bild"><img src="../../shared/img/foto/warum.jpg" alt="" loading="lazy" data-ib-parallax></div>
+      <figcaption class="ib-s-tagesablauf__unterschrift">
+        <span class="ib-s-tagesablauf__zeit">18.00</span>
+        <span class="ib-s-tagesablauf__text">Spaziergang am Abend</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div data-ib-reveal>
+  <a class="ib-btn" href="#">
+    <span>Geschichten aus dem Alltag</span>
+    <span class="ib-btn__icon"><svg class="ib-icon" aria-hidden="true"><use href="../../shared/img/icons.svg#pfeil-rechts"/></svg></span>
+  </a>
+  </div>
+</section>
 <!-- demo:end -->
 </main>
 
 <template data-demo-notizen>
+<h3 style="margin-top:24px">Variante 1: Bildreihe</h3>
 <h3>Bildreihe</h3>
 <p>Sektionskopf, fünf Bilder symmetrisch gestaffelt (klein – mittel – gross – mittel – klein) und Button. Mobil nur die drei mittleren Bilder
 (die äusseren sind ausgeblendet und werden vom Fächer ignoriert). Args: <code>tag</code>, <code>titel</code>, <code>bilder</code> (5 IDs), <code>button</code>.</p>
 <table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag/Text gestaffelt y 48 → 0, Titelzeilen gleiten aus der Maske (<code>data-ib-split</code>)</td><td>900 ms, versetzt 100 ms / 1.1 s, versetzt 120 ms</td><td>power3.out / power4.out</td></tr><tr><td>Scroll (85 %)</td><td>Bildreihe fächert von der Mitte auf: y 60, scale 0.85, Drehung (i − Mitte) × 4° → 0</td><td>1 s, versetzt 80 ms ab Mitte</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild bewegt sich im Rahmen (yPercent −6 → 6, scale 1.15)</td><td>an Scroll gekoppelt</td><td>none</td></tr><tr><td>Scroll (88 %)</td><td>Button von unten (y 48 → 0)</td><td>1 s</td><td>power3.out</td></tr><tr><td>Hover Button</td><td>Pfeil rückt 4 px</td><td>200 ms</td><td>ease-out</td></tr></table>
+<p><code>prefers-reduced-motion</code> bzw. <code>?reduced=1</code>: alles sofort sichtbar, kein Parallax; Tabs wechseln ohne Animation.</p>
+<h3 style="margin-top:24px">Variante 2: Bildreihe mit Text</h3>
+<h3>Bildreihe mit Text</h3>
+<p>Sektionskopf mit Einleitungstext, fünf Bilder mit Bildunterschrift (Zeit + Beschreibung) und optionaler Button.
+Figma-Booleans «Bild anzeigen», «Bild-Container anzeigen», «Button anzeigen» → Teile im Markup weglassen. Mobil nur die drei mittleren Einträge.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (85 %)</td><td>Tag y 48 → 0, Titelzeilen aus der Maske</td><td>900 ms / 1.1 s</td><td>power3.out / power4.out</td></tr><tr><td>Scroll (scrub, 80 % → 45 %)</td><td>Einleitungstext hellt Wort für Wort auf (Deckkraft 0.15 → 1, <code>data-ib-woerter</code>)</td><td>an Scroll gekoppelt</td><td>none</td></tr><tr><td>Scroll (85 %)</td><td>Bildreihe fächert von der Mitte auf: y 60, scale 0.85, Drehung (i − Mitte) × 4° → 0</td><td>1 s, versetzt 80 ms ab Mitte</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild bewegt sich im Rahmen (yPercent −6 → 6, scale 1.15)</td><td>an Scroll gekoppelt</td><td>none</td></tr><tr><td>Scroll (88 %)</td><td>Button von unten (y 48 → 0)</td><td>1 s</td><td>power3.out</td></tr></table>
 <p><code>prefers-reduced-motion</code> bzw. <code>?reduced=1</code>: alles sofort sichtbar, kein Parallax; Tabs wechseln ohne Animation.</p>
 </template>
 

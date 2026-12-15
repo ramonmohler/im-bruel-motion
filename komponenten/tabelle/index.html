@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabelle – Im Brüel Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/css/tokens.css">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../listenzeile/listenzeile.css">
+<link rel="stylesheet" href="tabelle.css">
+<link rel="stylesheet" href="../../shared/css/demo.css">
+<script src="../../shared/js/demo.js"></script>
+</head>
+<body data-demo-titel="Tabelle" data-demo-gruppe="Moleküle" data-figma="276:9964" data-tiefe="../../" data-css="../listenzeile/listenzeile.css tabelle.css" data-js="" data-php="tabelle.php">
+<main class="demo-buehne">
+<!-- demo:start -->
+<div class="ib-tabelle" data-ib-reveal style="max-width:640px">
+  <div class="ib-tabelle__kopf" aria-hidden="true"><span>Position</span><span>CHF</span></div>
+  <ul class="ib-listenzeilen" role="list" data-ib-stagger aria-label="Eintritt, Austritt und Pauschalen (CHF)">
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Eintrittspauschale</span><span class="ib-zeile__beschreibung">Administrativer Aufwand, einmalig</span></span><span class="ib-zeile__betrag">400.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Kennzeichnung der Wäsche</span><span class="ib-zeile__beschreibung">obligatorisch, einmalig</span></span><span class="ib-zeile__betrag">80.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Vorauszahlung</span><span class="ib-zeile__beschreibung">unverzinslich, wird verrechnet</span></span><span class="ib-zeile__betrag">12’000.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Notfall-Eintritt</span><span class="ib-zeile__beschreibung">statt Eintrittspauschale, innert 3 Tagen</span></span><span class="ib-zeile__betrag">750.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Reservation bis 7 Tage</span><span class="ib-zeile__beschreibung">pro Tag, ab Bezugsbereitschaft des Zimmers</span></span><span class="ib-zeile__betrag">175.00</span></div></li>
+    <li data-ib-item><div class="ib-zeile ib-zeile--ohne"><span class="ib-zeile__text"><span class="ib-zeile__titel">Reservation ab 8. Tag</span><span class="ib-zeile__beschreibung">pro Tag, bis zum Eintrittstag</span></span><span class="ib-zeile__betrag">225.00</span></div></li>
+  </ul>
+  <p class="ib-tabelle__fuss">Hotellerietarif pro Person und Tag, zuzüglich Betreuung und Pflege.</p>
+</div>
+<!-- demo:end -->
+</main>
+
+<template data-demo-notizen>
+<h3>Tabelle</h3><p>Preistabelle aus Listenzeilen Typ Preis (Figma «Preistabelle mit Text»). Beträge aus Figma.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll (88 %)</td><td>Tabelle: y 48 → 0, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Zeilen erscheinen nacheinander</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr></table>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../shared/js/ib-motion.js"></script>
+
+
+</body>
+</html>

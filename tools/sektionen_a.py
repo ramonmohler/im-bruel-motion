@@ -8,7 +8,7 @@ T = '../../'
 IMG = T + 'shared/img/'
 FOTO = IMG + 'foto/'
 K = T + 'komponenten/'
-PLATZ = '<div class="demo-platzhalter">↓ Scrollen</div>'
+PLATZ = ''
 
 
 def icon(name, cls='ib-icon', extra=''):
@@ -94,8 +94,8 @@ KENNZ = '''<div class="ib-kennzahlen" data-ib-reveal="scale">
           <div class="ib-kennzahlen__item"><span class="ib-kennzahl ib-kennzahlen__zahl" data-ib-zahl="7">7</span><span class="ib-kennzahlen__bez">Lehrberufe</span></div>
         </div>'''
 
-seite('sektionen/seiteneinstieg', 'Seiteneinstieg', 'Sektionen', '276:5841',
-      css=['seiteneinstieg.css'], php=['seiteneinstieg.php'],
+seite('sektionen/hero-2nd-level', 'Hero 2nd Level', 'Sektionen', '276:5841',
+      css=['hero-2nd-level.css'], php=['hero-2nd-level.php'],
       extra_css=[K + 'sektionskopf/sektionskopf.css', TAG, K + 'kennzahlen/kennzahlen.css'], buehne=False,
       markup=f'''
 <section class="ib-sektion ib-s-einstieg" data-flaeche="creme">
@@ -114,30 +114,16 @@ seite('sektionen/seiteneinstieg', 'Seiteneinstieg', 'Sektionen', '276:5841',
         {KENNZ}
     </div>
   </div>
-  <!-- Variante «Bild mit Karte» -->
-  <div class="ib-s-einstieg__medien">
-    <div class="ib-s-einstieg__bildkarte" data-ib-reveal="scale">
-      <div class="ib-bild">
-        <img src="{FOTO}hero.jpg" alt="Bewohner und Pfleger spielen Schach" data-ib-parallax>
-      </div>
-      <div class="ib-s-einstieg__karte">
-        <p class="ib-s-einstieg__karte-titel">3 Zimmer <em>frei</em></p>
-        <p class="ib-s-einstieg__karte-text">Entlastungszimmer für einige Tage oder Wochen – jetzt anfragen.</p>
-        <p class="ib-s-einstieg__stand">Stand heute</p>
-      </div>
-    </div>
-  </div>
 </section>
 {PLATZ}''',
       notizen=f'''
-<h3>Seiteneinstieg</h3>
-<p>Seitentitel (Sektionskopf Typ Seitentitel, zentriert) mit Lead; darunter wahlweise <strong>Bild</strong> (optional mit Kennzahlen-Box)
-oder <strong>Bild mit Karte</strong> – PHP-Prop <code>medien</code> = <code>bild | bild-karte | keine</code>, Kennzahlen über <code>kennzahlen</code> (leer = aus).
-Die Demo zeigt beide Varianten untereinander (wie die Figma-Desktop-Vorlage). Kennzahlen: Desktop «Breit» im Bild unten zentriert, Mobile «Kompakt» unter dem Bild.</p>
+<h3>Hero 2nd Level</h3>
+<p>Einstieg für Unterseiten: Seitentitel (Sektionskopf Typ Seitentitel, zentriert) mit Lead, darunter ein Bild, optional mit Kennzahlen-Box
+(PHP-Prop <code>kennzahlen</code>, leer = aus; <code>medien</code> = <code>bild | keine</code>). Kennzahlen: Desktop «Breit» im Bild unten zentriert, Mobile «Kompakt» unter dem Bild.</p>
 {tabelle([
  ('Laden (+0.3 s)', 'Titelzeilen aus der Maske (<code>data-ib-split="sofort"</code>)', '1.1 s, versetzt 120 ms', 'power4.out'),
  ('Scroll (88 %)', 'Lead: y 48 → 0, einblenden', '1 s', 'power3.out'),
- ('Scroll (88 %)', 'Bild / Bild mit Karte: scale 0.94 → 1, y 24 → 0', '1 s', 'power3.out'),
+ ('Scroll (88 %)', 'Bild: scale 0.94 → 1, y 24 → 0', '1 s', 'power3.out'),
  Z_PARALLAX,
  ('Scroll (88 %)', 'Kennzahlen-Box: scale 0.94 → 1', '1 s', 'power3.out'),
  ('Scroll (85 %)', 'Zahlen zählen von 0 hoch (<code>data-ib-zahl</code>)', '1.8 s', 'power2.out')])}''')

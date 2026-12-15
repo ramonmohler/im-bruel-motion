@@ -80,6 +80,19 @@ button { cursor: pointer; }
 .ib-icon { width: 16px; height: 16px; flex: none; }
 .ib-icon--l { width: 20px; height: 20px; }
 
+/* ---------- Bewegung: Vorab-Ausblenden + Hover-Variablen ---------- */
+/* html.ib-js wird im <head> gesetzt. Bis GSAP läuft, sind animierte Elemente unsichtbar (kein Aufblitzen).
+   Ohne GSAP (html.ib-ohne-gsap) oder bei reduzierter Bewegung bleibt alles sichtbar. */
+html.ib-js:not(.ib-ohne-gsap):not(.ib-reduced) :is([data-ib-reveal], [data-ib-split], [data-ib-stagger] [data-ib-item], [data-ib-faecher] > *) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html.ib-js :is([data-ib-reveal], [data-ib-split], [data-ib-stagger] [data-ib-item], [data-ib-faecher] > *) { visibility: visible !important; }
+}
+/* Karten-Hover (ib-motion.js animiert nur diese Variablen).
+   !important, weil GSAP bei animierten Elementen translate/scale: none inline setzt. */
+[data-ib-hover] { translate: 0 var(--ib-hy, 0px) !important; }
+[data-ib-hover] :is([data-ib-hover-bild], .ib-bild > img) { scale: var(--ib-hs, 1) !important; }
+[data-ib-hover] [data-ib-hover-pfeil] { display: inline-block; translate: var(--ib-hx, 0px) 0 !important; }
+
 /* ---------- Bewegung reduzieren ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }

@@ -8,7 +8,6 @@ KOMPONENTEN = [
     ('Atome', [
         ('button', 'Button', 'Primär, Sekundär, Ghost, Akzent · Gross/Klein', 'Pfeil rückt, Press-Scale'),
         ('icon-button', 'Icon-Button', 'S/M/L · Primär, Hell, Dezent, Transparent', 'Icon rückt in Pfeilrichtung'),
-        ('tag', 'Tag', 'Hell, Invers, Highlight', '–'),
         ('tabs', 'Tabs', 'Weisse Leiste, aktive Creme-Pille', 'Indikator gleitet, Panels wechseln gestaffelt'),
         ('kontakt-pille', 'Kontakt-Pille', 'E-Mail / Telefon · Hell/Weiss', 'Icon wippt'),
         ('aufzaehlung', 'Aufzählung', 'Punkt gruen-hell + Body', 'Punkte gestaffelt'),
@@ -16,6 +15,7 @@ KOMPONENTEN = [
     ('Moleküle', [
         ('akkordeon', 'Akkordeon', 'Zu / Offen, eine Frage offen', 'Höhe auf auto, Icon dreht'),
         ('listenzeile', 'Listenzeile', 'Download, Link, Preis', 'Zeilen gestaffelt, Pfeil rückt'),
+        ('tabelle', 'Tabelle', 'Preistabelle mit Kopf- und Fusszeile', 'Zeilen gestaffelt'),
         ('kennzahlen', 'Kennzahlen-Box', 'Breit / Kompakt', 'Zahlen zählen hoch'),
         ('sektionskopf', 'Sektionskopf', 'Sektion / Seitentitel · zentriert/links', 'Titelzeilen aus der Maske'),
         ('formular', 'Formular', 'Feld, Auswahl, Textfeld, Checkbox, Radio, Meldung', 'Häkchen zeichnet sich, Fehler schüttelt'),
@@ -23,7 +23,7 @@ KOMPONENTEN = [
         ('termin-zeile', 'Termin-Zeile', 'Datum-Box, Inhalt, Button', 'Datum kippt beim Hover'),
     ]),
     ('Organismen', [
-        ('karte', 'Karte', 'Text, Zitat, Bild, Merkmal, Kostenteil, Person', 'Anheben, Bild-Zoom, Pfeil'),
+        ('karte', 'Cards', 'Text, Zitat, Bild, Merkmal, Kostenteil, Person', 'Anheben, Bild-Zoom, Pfeil'),
         ('header', 'Header', 'Desktop-Menü, mobiles Menü, Schriftgrösse', 'Einblenden, Menü gestaffelt'),
         ('footer', 'Footer', 'Logo, Lead, drei Spalten', 'Spalten gestaffelt'),
     ]),
@@ -31,20 +31,15 @@ KOMPONENTEN = [
 
 
 def sektionen():
-    out = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'tools', 'sektionen_*.json'))):
-        try:
-            out += json.load(open(f))
-        except Exception as e:  # noqa
-            print('Übersprungen:', f, e)
-    return [s for s in out if os.path.exists(os.path.join(ROOT, 'sektionen', s['slug'], 'index.html'))]
+    p = os.path.join(ROOT, 'tools', 'sektionen.json')
+    out = json.load(open(p)) if os.path.exists(p) else []
+    return [x for x in out if os.path.exists(os.path.join(ROOT, 'sektionen', x['slug'], 'index.html'))]
 
 
-def kachel(href, titel, text, bewegung):
+def kachel(href, titel, text, bewegung=''):
     return f'''      <a class="ux-kachel" href="{href}" data-ib-hover data-ib-item>
         <span class="ux-kachel__titel">{titel}</span>
         <span class="ux-kachel__text">{text}</span>
-        <span class="ux-kachel__bewegung">{bewegung}</span>
         <span class="ux-kachel__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
       </a>'''
 
@@ -61,7 +56,7 @@ def index():
     </section>
 '''
     sek = sektionen()
-    sek_tiles = '\n'.join(kachel(f'sektionen/{s["slug"]}/index.html', s['titel'], s.get('beschreibung', ''), s.get('bewegung', '')) for s in sek)
+    sek_tiles = '\n'.join(kachel(f'sektionen/{s["slug"]}/index.html', s['titel'], s.get('beschreibung', '')) for s in sek)
     anzahl = sum(len(i) for _, i in KOMPONENTEN)
     html = f'''<!doctype html>
 <html lang="de-CH">
@@ -70,6 +65,7 @@ def index():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Im Brüel Motion – GSAP-Komponenten-Library</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
+<script>document.documentElement.classList.add('ib-js');if(new URLSearchParams(location.search).get('reduced')==='1')document.documentElement.classList.add('ib-reduced')</script>
 <link rel="stylesheet" href="shared/css/tokens.css">
 <link rel="stylesheet" href="shared/css/base.css">
 <link rel="stylesheet" href="komponenten/tag/tag.css">
@@ -85,13 +81,18 @@ def index():
   .ux-gruppe {{ display:flex; flex-direction:column; gap:var(--ib-abstand-m); }}
   .ux-gruppe__titel {{ color:var(--ib-gruen-dunkel-75); }}
   .ux-raster {{ display:grid; gap:var(--ib-abstand-m); grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }}
-  .ux-kachel {{ position:relative; display:flex; flex-direction:column; gap:var(--ib-abstand-2xs); min-height:160px; padding:var(--ib-abstand-l) var(--ib-abstand-l) var(--ib-abstand-3xl);
+  .ux-kachel {{ position:relative; display:flex; flex-direction:column; gap:var(--ib-abstand-2xs); min-height:150px; padding:var(--ib-abstand-l) var(--ib-abstand-l) var(--ib-abstand-3xl);
                border-radius:var(--ib-radius-m); background:var(--ib-weiss); text-decoration:none; border:1px solid var(--ib-gruen-dunkel-12); }}
   [data-flaeche="creme-warm"] .ux-kachel {{ background:var(--ib-creme); }}
   .ux-kachel__titel {{ font-size:var(--ib-h4); line-height:var(--ib-h4-lh); font-weight:700; }}
   .ux-kachel__text {{ font-size:var(--ib-klein); line-height:var(--ib-klein-lh); color:var(--ib-gruen-dunkel-75); }}
-  .ux-kachel__bewegung {{ font-size:12px; letter-spacing:1px; text-transform:uppercase; margin-top:auto; padding-top:var(--ib-abstand-s); }}
   .ux-kachel__pfeil {{ position:absolute; right:var(--ib-abstand-l); bottom:var(--ib-abstand-l); display:inline-block; }}
+  .ux-teaser {{ position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--ib-raum-gruppe);
+               padding:var(--ib-raum-karte-innen); padding-right:calc(var(--ib-raum-karte-innen) + 32px); border-radius:var(--ib-radius-l); background:var(--ib-weiss); text-decoration:none; }}
+  .ux-teaser__text {{ display:flex; flex-direction:column; gap:var(--ib-abstand-xs); max-width:620px; }}
+  .ux-teaser__farben {{ display:flex; }}
+  .ux-teaser__farben i {{ width:56px; height:56px; border-radius:50%; margin-left:-12px; border:3px solid var(--ib-weiss); }}
+  .ux-teaser__pfeil {{ position:absolute; right:var(--ib-raum-karte-innen); bottom:var(--ib-raum-karte-innen); font-size:var(--ib-h4); }}
   .ux-fuss {{ font-size:var(--ib-klein); color:var(--ib-gruen-dunkel-75); }}
 </style>
 </head>
@@ -101,27 +102,26 @@ def index():
     <header class="ux-kopf" data-ib-stagger>
       <img src="shared/img/logo-dunkel.svg" alt="Alterszentrum Im Brüel" width="140" data-ib-item>
       <h1 class="ib-display" data-ib-split="sofort">Im Brüel Motion</h1>
-      <p class="ib-lead" data-ib-item>Alle Komponenten und Sektionen aus dem Figma-Design-System – 1:1 als HTML/CSS umgesetzt, mit den GSAP-Animationen aus dem Prototyp. Jede Seite zeigt die Bewegung live; «&lt;/&gt; Code» öffnet Markup, CSS, JavaScript und das WordPress-Template.</p>
+      <p class="ib-lead" data-ib-item>Alle Komponenten und Sektionen aus dem Figma-Design-System – 1:1 als HTML/CSS umgesetzt, mit den GSAP-Animationen aus dem Prototyp. Jede Seite zeigt die Bewegung live; «&lt;/&gt; Code» öffnet Markup, CSS, JavaScript und das WordPress-Template. Einrichtung im Theme: siehe README im Repo.</p>
       <div class="ux-fakten" data-ib-item>
         <span class="ib-tag">GSAP 3.13 + ScrollTrigger + SplitText</span>
         <span class="ib-tag">{anzahl} Komponenten</span>
         <span class="ib-tag">{len(sek)} Sektionen</span>
         <span class="ib-tag">WordPress-Template-Parts</span>
-        <span class="ib-tag">prefers-reduced-motion</span>
       </div>
     </header>
   </section>
 
   <section class="ib-sektion" data-flaeche="creme-warm">
-    <div class="ib-stack ib-stack--gruppe">
-      <h2 class="ib-h3" data-ib-reveal>So wird es eingesetzt</h2>
-      <div class="ux-schritte" data-ib-stagger>
-        <div class="ux-schritt" data-ib-item><strong>Dateien ins Theme</strong><span><code>dist/ib-motion.css</code>, <code>dist/ib-motion.js</code> und <code>dist/icons.svg</code> nach <code>assets/ib-motion/</code>, die <code>*.php</code> nach <code>template-parts/</code>.</span></div>
-        <div class="ux-schritt" data-ib-item><strong>Einbinden</strong><span><code>wordpress/functions-ib-motion.php</code> in die <code>functions.php</code> laden – lädt GSAP, Schrift, Library und stellt <code>ib_icon()</code> bereit.</span></div>
-        <div class="ux-schritt" data-ib-item><strong>Markup verwenden</strong><span>Bewegung steckt in <code>data-ib-*</code>-Attributen. Keine seitenspezifischen Skripte nötig – siehe README und die Notizen jeder Demo.</span></div>
-      </div>
-      <p class="ux-fuss" data-ib-reveal>Grundlagen (Farben, Schrift, Abstände, Bewegungs-Tokens): <a href="grundlagen/index.html">Grundlagen ansehen →</a></p>
-    </div>
+    <a class="ux-teaser" href="grundlagen/index.html" data-ib-hover data-ib-reveal>
+      <span class="ux-teaser__text">
+        <span class="ib-overline">Grundlagen</span>
+        <span class="ib-h3">Farben, Schrift, Abstände und Bewegung</span>
+        <span class="ib-body ib-gedaempft">Alle Tokens aus den Figma-Variablen – die Basis für jede Komponente.</span>
+      </span>
+      <span class="ux-teaser__farben" aria-hidden="true"><i style="background:var(--ib-gruen-dunkel)"></i><i style="background:var(--ib-gruen-hell)"></i><i style="background:var(--ib-koralle)"></i><i style="background:var(--ib-orange)"></i><i style="background:var(--ib-creme)"></i></span>
+      <span class="ux-teaser__pfeil" data-ib-hover-pfeil aria-hidden="true">→</span>
+    </a>
   </section>
 
   <section class="ib-sektion">
@@ -141,13 +141,12 @@ def index():
   </section>
 
   <section class="ib-sektion">
-    <p class="ux-fuss">Vorlage für die Umsetzung der Website Alterszentrum «Im Brüel», Aesch. Inhalte mit [Platzhalter] sind noch zu ergänzen. Bewegung reduziert testen: <a href="?reduced=1">?reduced=1</a> an jede URL hängen.</p>
+    <p class="ux-fuss">Vorlage für die Umsetzung der Website Alterszentrum «Im Brüel», Aesch. Inhalte mit [Platzhalter] sind noch zu ergänzen.</p>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script>if(new URLSearchParams(location.search).get('reduced')==='1')document.documentElement.classList.add('ib-reduced')</script>
 <script src="shared/js/ib-motion.js"></script>
 </body>
 </html>

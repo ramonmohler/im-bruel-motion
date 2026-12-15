@@ -35,9 +35,9 @@ add_action( 'wp_enqueue_scripts', function () {
   wp_enqueue_script( 'ib-motion', $uri . 'ib-motion.js', [ 'gsap', 'gsap-st', 'gsap-split' ], $ver, [ 'in_footer' => true, 'strategy' => 'defer' ] );
 } );
 
-/* Schriftgrösse vor dem ersten Paint setzen (kein Springen) */
+/* Vor dem ersten Paint: ib-js (Vorab-Ausblenden animierter Elemente) und Schriftgrösse setzen */
 add_action( 'wp_head', function () {
-  echo "<script>try{if(localStorage.getItem('ib-font')==='lg')document.documentElement.classList.add('ib-font-lg')}catch(e){}</script>\n";
+  echo "<script>document.documentElement.classList.add('ib-js');try{if(localStorage.getItem('ib-font')==='lg')document.documentElement.classList.add('ib-font-lg')}catch(e){}</script>\n";
 }, 1 );
 
 /* Menü-Position für den Header */

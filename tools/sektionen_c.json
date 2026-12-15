@@ -1,9 +1,0 @@
-[
-  {"slug": "personen-tabs", "titel": "Personen – mit Tabs", "beschreibung": "Sektionskopf, Tab-Leiste nach Bereich und Personenkarten (Desktop 4, Mobile 2 Spalten) mit Button.", "bewegung": "Titel aus Maske, Karten gestaffelt, Pille gleitet beim Tab-Wechsel"},
-  {"slug": "personen-raster", "titel": "Personen – Raster", "beschreibung": "Gruppentitel mit Anzahl und Raster aus Personenkarten (Karten 2–10 optional).", "bewegung": "Titel aus Maske, Karten gestaffelt"},
-  {"slug": "news-tabs", "titel": "News – mit Tabs", "beschreibung": "Sektionskopf, Filter-Tabs News/Wochenpläne/Menüplan, drei News-Karten und Button.", "bewegung": "Karten gestaffelt, Hover-Anheben, Panel-Wechsel gestaffelt"},
-  {"slug": "faq-ansprechpersonen", "titel": "FAQ mit Ansprechpersonen", "beschreibung": "Akkordeon mit häufigen Fragen links, Ansprechpersonen als Personenkarten rechts.", "bewegung": "Akkordeon Höhe auf auto, Personen gestaffelt"},
-  {"slug": "video-slider", "titel": "Video-Slider", "beschreibung": "Team-Videos als Scroll-Snap-Slider mit Play-Button, Bildunterschrift, Pfeilen und Punkten.", "bewegung": "Slider scale-in, Parallax im Video-Still, Punkte wachsen"},
-  {"slug": "zwei-spalten-text-button", "titel": "Zwei Spalten – Text mit Button", "beschreibung": "Zwei gleich breite Blöcke Feedback (dunkelgrün) und Spenden (Foto mit Verlauf) mit Button.", "bewegung": "Blöcke von links/rechts, Foto-Parallax"},
-  {"slug": "sprungnavigation", "titel": "Sprungnavigation", "beschreibung": "Pillen-Leiste mit Anker-Links zu Abschnitten der Seite, optional sticky.", "bewegung": "Scrollspy: Creme-Pille gleitet zum aktiven Abschnitt"}
-]

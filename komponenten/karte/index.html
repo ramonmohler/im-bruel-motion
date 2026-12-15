@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karte – Im Brüel Motion</title>
+<title>Cards – Im Brüel Motion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../../shared/css/demo.css">
 <script src="../../shared/js/demo.js"></script>
 </head>
-<body data-demo-titel="Karte" data-demo-gruppe="Organismen" data-figma="266:4112" data-tiefe="../../" data-css="../tag/tag.css ../kontakt-pille/kontakt-pille.css karte.css" data-js="" data-php="karte.php">
+<body data-demo-titel="Cards" data-demo-gruppe="Organismen" data-figma="266:4112" data-tiefe="../../" data-css="../tag/tag.css ../kontakt-pille/kontakt-pille.css karte.css" data-js="" data-php="karte.php">
 <main class="demo-buehne">
 <!-- demo:start -->
 <div class="ib-raster ib-raster--3" data-ib-stagger>
@@ -70,9 +70,9 @@
 </main>
 
 <template data-demo-notizen>
-<h3>Karte</h3><p>Ein Bauteil, sechs Typen: <code>--text</code>, <code>--zitat</code>, <code>--bild</code>, <code>--merkmal</code>, <code>--kostenteil</code>, <code>--person</code>.
+<h3>Cards</h3><p>Ein Bauteil (Figma «Karte»), sechs Typen: <code>--text</code>, <code>--zitat</code>, <code>--bild</code>, <code>--merkmal</code>, <code>--kostenteil</code>, <code>--person</code>.
 Figma-Booleans («Link anzeigen», «Zusatz anzeigen», «E-Mail anzeigen», «Telefon anzeigen») = Teil im Markup weglassen. Karten mit Link sind <code>&lt;a&gt;</code> und bekommen <code>data-ib-hover</code>.</p>
-<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll</td><td>Karten erscheinen nacheinander</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover (nur mit Link)</td><td>Karte y −6, Foto scale 1.06, Pfeil x 6</td><td>450 / 800 ms</td><td>power3.out / back.out(3)</td></tr><tr><td>Hover Pille</td><td>Icon wippt</td><td>450 ms</td><td>back.out</td></tr></table>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Scroll</td><td>Karten erscheinen nacheinander</td><td>900 ms, versetzt 100 ms</td><td>power3.out</td></tr><tr><td>Hover (nur mit Link)</td><td>Karte y −6, Foto scale 1.06, Pfeil x 6</td><td>450 / 800 ms</td><td>power3.out / back.out(3)</td></tr><tr><td>Hover Pille</td><td>Icon skaliert</td><td>450 ms</td><td>back.out</td></tr></table>
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>

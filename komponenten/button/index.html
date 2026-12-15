@@ -62,8 +62,8 @@
 <h3>Button</h3>
 <p>Stil: <code>--sekundaer</code>, <code>--ghost</code>, <code>--akzent</code> (Standard = Primär). Grösse: <code>--klein</code> (ohne Icon).
 Icon ist in Figma ein Boolean («Icon anzeigen») → im Markup einfach <code>.ib-btn__icon</code> weglassen.</p>
-<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Hover</td><td>Pfeil rückt 4 px nach rechts</td><td>200 ms</td><td>ease-out (power3.out)</td></tr><tr><td>Hover ohne Icon</td><td>Button hebt sich 1 px</td><td>100 ms</td><td>ease-out</td></tr><tr><td>Gedrückt</td><td>scale(0.97)</td><td>100 ms</td><td>ease-out</td></tr><tr><td>Fokus (Tastatur)</td><td>2 px Ring, Abstand 2 px + Pfeil wie Hover</td><td>–</td><td>–</td></tr><tr><td>Deaktiviert</td><td>Deckkraft 40 %</td><td>–</td><td>–</td></tr></table>
-<p>Reines CSS, kein JavaScript. Keine Schatten, keine Farbwechsel (Figma DS v1.4).</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Hover</td><td>Pille wird rechts 4 px länger, Kreis mit Pfeil rückt 4 px mit</td><td>200 ms</td><td>ease-out (power3.out)</td></tr><tr><td>Hover ohne Icon</td><td>Pille wächst links und rechts je 3 px</td><td>200 ms</td><td>ease-out</td></tr><tr><td>Gedrückt</td><td>scale(0.97)</td><td>100 ms</td><td>ease-out</td></tr><tr><td>Fokus (Tastatur)</td><td>2 px Ring, Abstand 2 px + Pille wie Hover</td><td>–</td><td>–</td></tr><tr><td>Deaktiviert</td><td>Deckkraft 40 %</td><td>–</td><td>–</td></tr></table>
+<p>Reines CSS, kein JavaScript. Die Fläche liegt auf <code>::before</code> – der Button selbst behält seine Grösse, nichts daneben verschiebt sich. Keine Schatten, keine Farbwechsel (Figma DS v1.4).</p>
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>

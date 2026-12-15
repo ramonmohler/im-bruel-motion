@@ -1,4 +1,4 @@
-/* Im Brüel Motion – gebündelt 2026-12-14. Quelle: shared/, komponenten/, sektionen/ */
+/* Im Brüel Motion – gebündelt 2026-12-15. Quelle: shared/, komponenten/, sektionen/ */
 /* ==========================================================================
    Im Brüel – Design Tokens
    1:1 aus Figma (Datei «Im Brüel», Seite «🚀 Design System», Variablen).
@@ -240,6 +240,19 @@ button { cursor: pointer; }
 .ib-icon { width: 16px; height: 16px; flex: none; }
 .ib-icon--l { width: 20px; height: 20px; }
 
+/* ---------- Bewegung: Vorab-Ausblenden + Hover-Variablen ---------- */
+/* html.ib-js wird im <head> gesetzt. Bis GSAP läuft, sind animierte Elemente unsichtbar (kein Aufblitzen).
+   Ohne GSAP (html.ib-ohne-gsap) oder bei reduzierter Bewegung bleibt alles sichtbar. */
+html.ib-js:not(.ib-ohne-gsap):not(.ib-reduced) :is([data-ib-reveal], [data-ib-split], [data-ib-stagger] [data-ib-item], [data-ib-faecher] > *) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html.ib-js :is([data-ib-reveal], [data-ib-split], [data-ib-stagger] [data-ib-item], [data-ib-faecher] > *) { visibility: visible !important; }
+}
+/* Karten-Hover (ib-motion.js animiert nur diese Variablen).
+   !important, weil GSAP bei animierten Elementen translate/scale: none inline setzt. */
+[data-ib-hover] { translate: 0 var(--ib-hy, 0px) !important; }
+[data-ib-hover] :is([data-ib-hover-bild], .ib-bild > img) { scale: var(--ib-hs, 1) !important; }
+[data-ib-hover] [data-ib-hover-pfeil] { display: inline-block; translate: var(--ib-hx, 0px) 0 !important; }
+
 /* ---------- Bewegung reduzieren ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -252,6 +265,7 @@ html.ib-reduced *, html.ib-reduced *::before, html.ib-reduced *::after { transit
    Zu:    creme, 1 px Rand gruen-dunkel-12, Icon-Button Primär M mit «+»
    Offen: gruen-dunkel, Text weiss, Icon «−»
    Bewegung: Höhe 0 → auto (GSAP, 450 ms power3.out), Antwort blendet mit 8 px ein.
+   Hover: keine Bewegung des Icons (nur Klick wechselt «+» zu «−»).
    ========================================================================== */
 .ib-akkordeon-liste { display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
 .ib-akkordeon {
@@ -288,8 +302,10 @@ html.ib-reduced *, html.ib-reduced *::before, html.ib-reduced *::after { transit
    Button – Figma «Button» (257:956)
    Stil: Primär | Sekundär | Ghost | Akzent · Grösse: Gross | Klein
    Zustände ohne Schatten und ohne Farbwechsel (Figma DS v1.4):
-     Hover     → Pfeil rückt 4 px nach rechts (200 ms, ease-out)
-                 ohne Icon: Button hebt sich 1 px
+     Hover     → die Pille wird rechts 4 px länger, der Kreis mit dem Pfeil
+                 rückt mit (200 ms, ease-out). Ohne Icon: Pille wächst je 3 px links/rechts.
+                 Die Fläche ist ein ::before – der Button selbst bleibt gleich gross,
+                 nichts daneben verschiebt sich.
      Gedrückt  → scale(0.97), 100 ms
      Fokus     → 2 px Ring aussen (outline-offset 2 px)
      Deaktiviert → 40 % Deckkraft
@@ -298,38 +314,48 @@ html.ib-reduced *, html.ib-reduced *::before, html.ib-reduced *::after { transit
   --ib-btn-bg: var(--ib-gruen-hell);
   --ib-btn-fg: var(--ib-gruen-dunkel);
   --ib-btn-bd: transparent;
+  --ib-btn-wachsen: 0px;
+  position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ib-abstand-s);
   min-height: 48px;
   padding: var(--ib-abstand-xs) var(--ib-abstand-xs) var(--ib-abstand-xs) var(--ib-abstand-l);
-  border: 2px solid var(--ib-btn-bd);
-  border-radius: var(--ib-radius-voll);
-  background: var(--ib-btn-bg);
+  border: 0; border-radius: var(--ib-radius-voll);
+  background: none;
   color: var(--ib-btn-fg);
   font-size: var(--ib-label); line-height: var(--ib-label-lh); font-weight: var(--ib-bold); letter-spacing: 0.2px;
   text-decoration: none; white-space: nowrap;
   transition: transform var(--ib-dur-press) var(--ib-ease-out);
 }
-.ib-btn--sekundaer { --ib-btn-bg: transparent; --ib-btn-bd: var(--ib-gruen-dunkel); }
+/* Fläche der Pille */
+.ib-btn::before {
+  content: ""; position: absolute; z-index: -1;
+  top: 0; bottom: 0; left: 0; right: calc(-1 * var(--ib-btn-wachsen));
+  border-radius: inherit;
+  background: var(--ib-btn-bg);
+  box-shadow: inset 0 0 0 2px var(--ib-btn-bd);
+  transition: right var(--ib-dur-hover) var(--ib-ease-out), left var(--ib-dur-hover) var(--ib-ease-out);
+}
+.ib-btn--sekundaer { --ib-btn-bd: var(--ib-gruen-dunkel); }
+.ib-btn--sekundaer::before { background: transparent; }
 .ib-btn--ghost     { --ib-btn-bg: var(--ib-gruen-dunkel-12); }
 .ib-btn--akzent    { --ib-btn-bg: var(--ib-koralle); --ib-btn-fg: var(--ib-weiss); }
 .ib-btn--klein     { min-height: 36px; padding: 0 var(--ib-abstand-m); }
-/* Rand 2 px bei Sekundär ist Teil der Box: Padding ausgleichen */
-.ib-btn:not(.ib-btn--sekundaer) { border-width: 0; }
 
 .ib-btn__icon {
   display: grid; place-items: center; flex: none;
   width: 32px; height: 32px; border-radius: var(--ib-radius-voll);
   background: var(--ib-weiss); color: var(--ib-gruen-dunkel);
+  transition: transform var(--ib-dur-hover) var(--ib-ease-out);
 }
-.ib-btn__icon .ib-icon { transition: transform var(--ib-dur-hover) var(--ib-ease-out); }
 
 @media (hover: hover) and (pointer: fine) {
-  .ib-btn:hover .ib-btn__icon .ib-icon { transform: translateX(4px); }
-  .ib-btn:not(:has(.ib-btn__icon)):hover { transform: translateY(-1px); }
+  .ib-btn:hover { --ib-btn-wachsen: 4px; }
+  .ib-btn:hover .ib-btn__icon { transform: translateX(4px); }
+  .ib-btn:not(:has(.ib-btn__icon)):hover::before { left: -3px; right: -3px; }
 }
-.ib-btn:focus-visible .ib-btn__icon .ib-icon { transform: translateX(4px); }
+.ib-btn:focus-visible { --ib-btn-wachsen: 4px; outline: 2px solid var(--ib-gruen-dunkel); outline-offset: 2px; }
+.ib-btn:focus-visible .ib-btn__icon { transform: translateX(4px); }
 .ib-btn:active { transform: scale(0.97); }
-.ib-btn:focus-visible { outline: 2px solid var(--ib-gruen-dunkel); outline-offset: 2px; }
 .ib-btn[disabled], .ib-btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
 
 /* ---- komponenten/footer/footer.css ---- */
@@ -501,7 +527,7 @@ select.ib-feld__input {
 .ib-iconbtn .ib-icon { transition: transform var(--ib-dur-hover) var(--ib-ease-out); }
 /* Richtung über data-richtung: rechts (Standard) | links | runter */
 @media (hover: hover) and (pointer: fine) {
-  .ib-iconbtn:hover .ib-icon, a:hover > .ib-iconbtn .ib-icon, [data-ib-hover]:hover .ib-iconbtn .ib-icon { transform: translateX(3px); }
+  .ib-iconbtn:not([aria-hidden]):hover .ib-icon, a:hover > .ib-iconbtn .ib-icon, [data-ib-hover]:hover .ib-iconbtn .ib-icon { transform: translateX(3px); }
   .ib-iconbtn[data-richtung="links"]:hover .ib-icon { transform: translateX(-3px); }
   .ib-iconbtn[data-richtung="runter"]:hover .ib-icon, a:hover > .ib-iconbtn[data-richtung="runter"] .ib-icon { transform: translateY(3px); }
 }
@@ -586,7 +612,7 @@ a.ib-karte::after { content: ""; position: absolute; inset: 0; border-radius: in
 
 /* ---- komponenten/kontakt-pille/kontakt-pille.css ---- */
 /* Kontakt-Pille – Figma «Kontakt-Pille» (257:986) · Ton: Hell | Weiss
-   Hover: Icon wippt (scale 1.12, −6°, back.out) – wie Karten-Icons im Prototyp */
+   Hover: Icon skaliert leicht (scale 1.15, back.out) – keine Rotation */
 .ib-pille {
   display: inline-flex; align-items: center; gap: var(--ib-abstand-xs);
   min-height: 36px; padding: 0 var(--ib-abstand-m) 0 var(--ib-abstand-s);
@@ -595,7 +621,8 @@ a.ib-karte::after { content: ""; position: absolute; inset: 0; border-radius: in
 }
 .ib-pille--weiss { background: var(--ib-weiss); }
 .ib-pille .ib-icon { transition: transform var(--ib-dur-move) var(--ib-ease-back); }
-@media (hover: hover) and (pointer: fine) { .ib-pille:hover .ib-icon { transform: scale(1.12) rotate(-6deg); } }
+@media (hover: hover) and (pointer: fine) { .ib-pille:hover .ib-icon { transform: scale(1.15); } }
+.ib-pille { transition: transform var(--ib-dur-press) var(--ib-ease-out); }
 .ib-pille:active { transform: scale(0.97); }
 
 /* ---- komponenten/listenzeile/listenzeile.css ---- */
@@ -657,6 +684,35 @@ a.ib-zeile:active { transform: scale(0.99); }
 .ib-kopf__breadcrumb a { text-decoration: none; }
 .ib-kopf__breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* ---- komponenten/tabelle/tabelle.css ---- */
+/* ==========================================================================
+   Tabelle (Preistabelle) – aus Figma «Preistabelle mit Text» (276:9964)
+   Fläche creme-warm, Radius l. Kopfzeile «Position | CHF» (Klein bold, gedämpft),
+   Zeilen = Listenzeile Typ Preis, Trennlinien gruen-dunkel-12, Fusszeile Klein.
+   Bewegung: Tabelle blendet ein (data-ib-reveal), Zeilen erscheinen nacheinander
+             (data-ib-stagger + data-ib-item), Beträge zählen optional hoch (data-ib-zahl).
+   Benötigt: listenzeile.css
+   ========================================================================== */
+.ib-tabelle {
+  padding: var(--ib-abstand-xl) var(--ib-abstand-l);
+  border-radius: var(--ib-radius-l); background: var(--ib-creme-warm);
+}
+.ib-tabelle__kopf {
+  display: flex; justify-content: space-between; gap: var(--ib-abstand-m);
+  padding-bottom: var(--ib-abstand-s); border-bottom: 1px solid var(--ib-gruen-dunkel-12);
+  font-size: var(--ib-klein); line-height: var(--ib-klein-lh); font-weight: var(--ib-bold); color: var(--ib-gruen-dunkel-75);
+}
+.ib-tabelle .ib-listenzeilen { gap: 0; }
+.ib-tabelle .ib-zeile--ohne { padding-block: var(--ib-abstand-m); }
+.ib-tabelle .ib-listenzeilen > li:last-child .ib-zeile--ohne { border-bottom: 0; }
+.ib-tabelle .ib-zeile__titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+.ib-tabelle .ib-zeile__betrag { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ib-tabelle__fuss {
+  padding-top: var(--ib-abstand-s); border-top: 1px solid var(--ib-gruen-dunkel-12);
+  font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel-75);
+}
+@media (min-width: 1024px) { .ib-tabelle { padding: var(--ib-abstand-2xl) var(--ib-abstand-3xl); } }
+
 /* ---- komponenten/tabs/tabs.css ---- */
 /* ==========================================================================
    Tabs – Figma «Tab» (257:972), Aktiv = Creme-Pille in weisser Leiste.
@@ -698,7 +754,7 @@ a.ib-zeile:active { transform: scale(0.99); }
    Termin-Zeile – Figma «Termin-Zeile» (299:10383)
    Datum-Box 80×88 gruen-dunkel (Tag Kennzahl gruen-hell, Monat Label weiss),
    Inhalt (Tag, Titel H4, Meta), Button Sekundär Klein «Details».
-   Bewegung: Liste gestaffelt (data-ib-stagger), Datum-Box kippt beim Hover leicht.
+   Bewegung: Liste gestaffelt (data-ib-stagger), Datum-Box skaliert beim Hover leicht (keine Rotation).
    ========================================================================== */
 .ib-termine { display: flex; flex-direction: column; gap: var(--ib-abstand-s); padding: 0; margin: 0; list-style: none; }
 .ib-termin {
@@ -715,54 +771,8 @@ a.ib-zeile:active { transform: scale(0.99); }
 .ib-termin__monat { color: var(--ib-weiss); }
 .ib-termin__inhalt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-xs); align-items: flex-start; }
 .ib-termin__meta { color: var(--ib-gruen-dunkel-75); }
-@media (hover: hover) and (pointer: fine) { .ib-termin:hover .ib-termin__datum { transform: rotate(-4deg) scale(1.04); } }
+@media (hover: hover) and (pointer: fine) { .ib-termin:hover .ib-termin__datum { transform: scale(1.05); } }
 @media (max-width: 1023px) { .ib-termin { align-items: flex-start; } .ib-termin .ib-btn { display: none; } .ib-termin__datum { width: 64px; height: 72px; } }
-
-/* ---- sektionen/angebotsraster-umschalter/angebotsraster-umschalter.css ---- */
-/* ==========================================================================
-   Sektion «Angebotsraster mit Umschalter»
-   Figma: Desktop 278:9294 · Mobile 278:9323 · Wide 294:9971
-   Aufbau: Sektionskopf (Tag, H2 zweizeilig) · Umschalter (Komponente «Tabs» auf
-           Grün-hell-Leiste, Creme-Pille) · Raster aus Bildkacheln (Foto mit Verlauf,
-           Titel + Kurztext unten, Basis .ib-karte--bild).
-     Desktop: 2 Spalten, Abstand 16, Kachel 272 px hoch, Titel Body Bold, Text Klein.
-              Reihenfolge spaltenweise (links: 1, 2 · rechts: 3, 4) = wie Mobile.
-     Mobile:  1 Spalte, Abstand 12, Kachel 190 px hoch, Titel H4, Text Body,
-              Umschalter volle Breite, beide Tabs gleich breit.
-   Bewegung: Kopf gestaffelt + Titel aus Maske, Umschalter von unten (data-ib-reveal),
-             Kacheln gestaffelt (data-ib-stagger). Tab-Wechsel (ib-motion Tabs):
-             Pille gleitet, alte Kacheln y −12 + ausblenden (versetzt 40 ms),
-             neue Kacheln y 24 → 0 (versetzt 80 ms). Hover: Kachel hebt sich, Foto zoomt.
-   Benötigt: tabs.css, karte.css, tag.css, sektionskopf.css
-   ========================================================================== */
-.ib-s-angebote { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
-.ib-s-angebote [data-ib-tabs] { align-items: center; }
-
-/* Umschalter: Leiste grün-hell statt weiss (Figma) */
-.ib-s-angebote .ib-tabs__liste { display: flex; width: 100%; gap: var(--ib-abstand-s); background: var(--ib-gruen-hell); }
-.ib-s-angebote .ib-tabs__tab { flex: 1 1 0; }
-
-.ib-s-angebote__raster { display: grid; gap: var(--ib-abstand-s); width: 100%; }
-.ib-s-angebote__raster[hidden] { display: none; }
-
-.ib-s-angebote__kachel.ib-karte--bild { min-height: 0; height: 190px; padding: var(--ib-abstand-xl); gap: 0; color: var(--ib-creme); }
-.ib-s-angebote__titel { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); color: var(--ib-weiss); }
-.ib-s-angebote__kachel .ib-karte__text { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
-.ib-s-angebote__kachel .ib-karte__foto::after { background: linear-gradient(180deg, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.7) 100%); }
-
-@media (min-width: 1024px) {
-  .ib-s-angebote .ib-tabs__liste { display: inline-flex; width: auto; }
-  .ib-s-angebote .ib-tabs__tab { flex: none; }
-  .ib-s-angebote__raster {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(var(--ib-zeilen, 2), auto);
-    grid-auto-flow: column;
-    gap: var(--ib-abstand-m);
-  }
-  .ib-s-angebote__kachel.ib-karte--bild { height: 272px; }
-  .ib-s-angebote__titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
-  .ib-s-angebote__kachel .ib-karte__text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
-}
 
 /* ---- sektionen/bild-mit-karte-kompakt/bild-mit-karte-kompakt.css ---- */
 /* ==========================================================================
@@ -873,60 +883,6 @@ a.ib-zeile:active { transform: scale(0.99); }
   .ib-s-bmk__punkt-text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
 }
 
-/* ---- sektionen/bild-text-links/bild-text-links.css ---- */
-/* ==========================================================================
-   Sektion «Bild und Text – Bild links»
-   Figma: Desktop 275:6232 · Mobile 275:6256 · Wide 294:10258
-   Aufbau
-     Desktop: Bild links 600 × 520 (48 % der Inhaltsbreite) · Text rechts (flex 1), Abstand 6xl (80 px)
-     Mobile:  Bild oben (280 px hoch), darunter Text, Abstand 2xl (32 px)
-     Text: Tag · H2 (Desktop mit Zeilenumbruch) · Body · Aufzählung · Button, Abstand l (20 px)
-   Bewegung
-     Bild: data-ib-reveal="links" (Desktop x −40 → 0, Mobile y 30 → 0) + Parallax im Rahmen
-     Titel: Zeilen aus Maske (data-ib-split) · Tag, Text, Punkte, Button: data-ib-stagger
-   ========================================================================== */
-.ib-s-btl__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); }
-.ib-s-btl__bild { height: 280px; }
-.ib-s-btl__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-l); }
-.ib-s-btl__titel br { display: none; }
-
-/* Aufzählung: Komponente «Aufzählung» (.ib-liste), Punkt hier 10 px wie in Figma */
-.ib-s-btl .ib-liste > li::before { width: 10px; height: 10px; margin-top: calc((var(--ib-body-lh) - 10px) / 2); }
-
-@media (min-width: 1024px) {
-  .ib-s-btl__inhalt { flex-direction: row; align-items: center; gap: var(--ib-abstand-6xl); }
-  .ib-s-btl__bild { flex: 0 0 48%; height: auto; aspect-ratio: 600 / 520; }
-  .ib-s-btl__text { flex: 1 1 0; min-width: 0; }
-  .ib-s-btl__titel br { display: inline; }
-}
-
-/* ---- sektionen/bild-text-rechts/bild-text-rechts.css ---- */
-/* ==========================================================================
-   Sektion «Bild und Text – Bild rechts»
-   Figma: Desktop 275:6015 · Mobile 275:6039 · Wide 294:9704
-   Aufbau
-     Desktop: Text links (flex 1) · Bild rechts 600 × 580 (48 % der Inhaltsbreite), Abstand 6xl (80 px)
-     Mobile:  Bild oben (300 px hoch), darunter Text, Abstand 2xl (32 px)
-     Text: Tag · H2 (Desktop mit Zeilenumbruch) · Body · Aufzählung · Button, Abstand xl (24 px)
-   Bewegung
-     Bild: data-ib-reveal="rechts" (Desktop x 40 → 0, Mobile y 30 → 0) + Parallax im Rahmen
-     Titel: Zeilen aus Maske (data-ib-split) · Tag, Text, Punkte, Button: data-ib-stagger
-   ========================================================================== */
-.ib-s-btr__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); }
-.ib-s-btr__bild { height: 300px; }
-.ib-s-btr__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-xl); }
-.ib-s-btr__titel br { display: none; }
-
-/* Aufzählung: Komponente «Aufzählung» (.ib-liste), Punkt hier 10 px wie in Figma */
-.ib-s-btr .ib-liste > li::before { width: 10px; height: 10px; margin-top: calc((var(--ib-body-lh) - 10px) / 2); }
-
-@media (min-width: 1024px) {
-  .ib-s-btr__inhalt { flex-direction: row-reverse; align-items: center; gap: var(--ib-abstand-6xl); }
-  .ib-s-btr__bild { flex: 0 0 48%; height: auto; aspect-ratio: 600 / 580; }
-  .ib-s-btr__text { flex: 1 1 0; min-width: 0; }
-  .ib-s-btr__titel br { display: inline; }
-}
-
 /* ---- sektionen/bild-text-telefon/bild-text-telefon.css ---- */
 /* ==========================================================================
    Sektion «Bild und Text – Bild links mit Telefon»
@@ -987,7 +943,61 @@ a.ib-zeile:active { transform: scale(0.99); }
   .ib-s-btt__titel br { display: inline; }
 }
 
-/* ---- sektionen/bildreihe-text/bildreihe-text.css ---- */
+/* ---- sektionen/bild-und-text/bild-text-links.css ---- */
+/* ==========================================================================
+   Sektion «Bild und Text – Bild links»
+   Figma: Desktop 275:6232 · Mobile 275:6256 · Wide 294:10258
+   Aufbau
+     Desktop: Bild links 600 × 520 (48 % der Inhaltsbreite) · Text rechts (flex 1), Abstand 6xl (80 px)
+     Mobile:  Bild oben (280 px hoch), darunter Text, Abstand 2xl (32 px)
+     Text: Tag · H2 (Desktop mit Zeilenumbruch) · Body · Aufzählung · Button, Abstand l (20 px)
+   Bewegung
+     Bild: data-ib-reveal="links" (Desktop x −40 → 0, Mobile y 30 → 0) + Parallax im Rahmen
+     Titel: Zeilen aus Maske (data-ib-split) · Tag, Text, Punkte, Button: data-ib-stagger
+   ========================================================================== */
+.ib-s-btl__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); }
+.ib-s-btl__bild { height: 280px; }
+.ib-s-btl__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-l); }
+.ib-s-btl__titel br { display: none; }
+
+/* Aufzählung: Komponente «Aufzählung» (.ib-liste), Punkt hier 10 px wie in Figma */
+.ib-s-btl .ib-liste > li::before { width: 10px; height: 10px; margin-top: calc((var(--ib-body-lh) - 10px) / 2); }
+
+@media (min-width: 1024px) {
+  .ib-s-btl__inhalt { flex-direction: row; align-items: center; gap: var(--ib-abstand-6xl); }
+  .ib-s-btl__bild { flex: 0 0 48%; height: auto; aspect-ratio: 600 / 520; }
+  .ib-s-btl__text { flex: 1 1 0; min-width: 0; }
+  .ib-s-btl__titel br { display: inline; }
+}
+
+/* ---- sektionen/bild-und-text/bild-text-rechts.css ---- */
+/* ==========================================================================
+   Sektion «Bild und Text – Bild rechts»
+   Figma: Desktop 275:6015 · Mobile 275:6039 · Wide 294:9704
+   Aufbau
+     Desktop: Text links (flex 1) · Bild rechts 600 × 580 (48 % der Inhaltsbreite), Abstand 6xl (80 px)
+     Mobile:  Bild oben (300 px hoch), darunter Text, Abstand 2xl (32 px)
+     Text: Tag · H2 (Desktop mit Zeilenumbruch) · Body · Aufzählung · Button, Abstand xl (24 px)
+   Bewegung
+     Bild: data-ib-reveal="rechts" (Desktop x 40 → 0, Mobile y 30 → 0) + Parallax im Rahmen
+     Titel: Zeilen aus Maske (data-ib-split) · Tag, Text, Punkte, Button: data-ib-stagger
+   ========================================================================== */
+.ib-s-btr__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); }
+.ib-s-btr__bild { height: 300px; }
+.ib-s-btr__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-xl); }
+.ib-s-btr__titel br { display: none; }
+
+/* Aufzählung: Komponente «Aufzählung» (.ib-liste), Punkt hier 10 px wie in Figma */
+.ib-s-btr .ib-liste > li::before { width: 10px; height: 10px; margin-top: calc((var(--ib-body-lh) - 10px) / 2); }
+
+@media (min-width: 1024px) {
+  .ib-s-btr__inhalt { flex-direction: row-reverse; align-items: center; gap: var(--ib-abstand-6xl); }
+  .ib-s-btr__bild { flex: 0 0 48%; height: auto; aspect-ratio: 600 / 580; }
+  .ib-s-btr__text { flex: 1 1 0; min-width: 0; }
+  .ib-s-btr__titel br { display: inline; }
+}
+
+/* ---- sektionen/bildreihe/bildreihe-text.css ---- */
 /* ==========================================================================
    Sektion «Bildreihe mit Text»
    Figma: Desktop 275:5155 · Mobile 275:5184 · Wide 294:10164
@@ -1056,62 +1066,74 @@ a.ib-zeile:active { transform: scale(0.99); }
   .ib-s-bildreihe__bild--gross { width: 260px; height: 300px; }
 }
 
-/* ---- sektionen/einstiegskarten/einstiegskarten.css ---- */
+/* ---- sektionen/hero-2nd-level/hero-2nd-level.css ---- */
 /* ==========================================================================
-   Sektion «Einstiegskarten»
-   Figma: Desktop 278:9126 · Mobile 278:9141 · Wide 294:9935
-   Aufbau: Tag + Frage als H2 (zentriert), darunter drei klickbare Karten
-           (Basis: Karte Typ Text, .ib-karte--text).
-     Desktop: drei Karten nebeneinander, Titel + Text oben, «Mehr erfahren →» unten.
-     Mobile:  Karten untereinander, nur Titel + Pfeil-Icon (20 px) in einer Zeile,
-              Padding 24, Text und Link-Label ausgeblendet.
-   Bewegung: Kopf gestaffelt + Titel aus Maske, Karten gestaffelt (data-ib-stagger),
-             Hover: Karte hebt sich, Pfeil rückt (data-ib-hover).
-   Benötigt: karte.css, tag.css, sektionskopf.css
+   Sektion «Hero 2nd Level (Figma «Seiteneinstieg»)»
+   Figma: Desktop 276:5841 · Mobile 276:5822 · Wide 294:10228
+   Aufbau (zentriert, Abstand --ib-raum-block)
+     ├ Sektionskopf Typ Seitentitel (h1 Display, ohne Label/Text)
+     ├ Lead (Desktop: Text/Lead · Mobile: Headline/H4), max. --ib-text-max
+     └ Medien – Variante (Figma-Booleans):
+        · «Bild»          Bild 520 px (Mobile 240 px); Kennzahlen-Box Breit im Bild
+                          unten zentriert (Desktop) bzw. Kompakt unter dem Bild (Mobile)
+        · «Bild mit Karte» Bild 480 px, Verlauf 50 % → Schwarz 40 %, Info-Karte rechts unten
+   Bewegung
+     Titel: Zeilen aus Maske sofort (data-ib-split="sofort"); Lead: data-ib-reveal
+     Bild: data-ib-reveal="scale" + Parallax im Rahmen (data-ib-parallax)
+     Kennzahlen: Komponente (Box scale-in, Zahlen zählen hoch)
+     Bild mit Karte: Gruppe data-ib-reveal="scale" (Karte behält ihre 95 % Deckkraft)
    ========================================================================== */
-.ib-s-einstieg { display: flex; flex-direction: column; gap: var(--ib-abstand-m); }
+.ib-s-einstieg { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
 
-.ib-s-einstieg__karten { display: grid; gap: var(--ib-abstand-m); }
-
-.ib-s-einstieg__karte.ib-karte--text { flex-direction: row; align-items: center; gap: var(--ib-abstand-s); padding: var(--ib-abstand-xl); }
-.ib-s-einstieg__inhalt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
-.ib-s-einstieg__karte .ib-karte__text,
-.ib-s-einstieg__link-text { display: none; }
-.ib-s-einstieg__karte .ib-karte__link { margin-top: 0; color: var(--ib-creme); }
-.ib-s-einstieg__karte .ib-karte__link .ib-icon { width: 20px; height: 20px; }
-
-@media (min-width: 1024px) {
-  .ib-s-einstieg { gap: var(--ib-abstand-3xl); }
-  .ib-s-einstieg .ib-kopf { gap: var(--ib-abstand-3xl); }
-  .ib-s-einstieg__karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-abstand-xl); }
-  .ib-s-einstieg__karte.ib-karte--text { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--ib-abstand-3xl); padding: var(--ib-abstand-4xl); }
-  .ib-s-einstieg__inhalt { flex: none; width: 100%; }
-  .ib-s-einstieg__karte .ib-karte__text,
-  .ib-s-einstieg__link-text { display: block; }
-  .ib-s-einstieg__karte .ib-karte__link .ib-icon { width: 16px; height: 16px; }
+.ib-s-einstieg__kopf { width: 100%; }
+.ib-s-einstieg__lead {
+  max-width: var(--ib-text-max); text-align: center;
+  font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold);
 }
 
-/* ---- sektionen/faq-ansprechpersonen/faq-ansprechpersonen.css ---- */
-/* ==========================================================================
-   Sektion «FAQ mit Ansprechpersonen»
-   Figma: Desktop 276:6294 · Mobile 278:7867 · Wide 294:10099
-   Aufbau: zwei Spalten (Desktop 612 : 506, Abstand 130 bei 1248 Inhalt)
-           links  Sektionskopf links (Tag «Häufige Fragen», H2) + Akkordeon (5 Fragen, erste offen)
-           rechts Sektionskopf links (Tag «Ihre Ansprechpersonen», H2) + 2 Personenkarten nebeneinander
-           Mobile: untereinander (Abstand 80), Personenkarten volle Breite (Abstand 24).
-           Fläche creme-warm.
-   Bewegung: Köpfe gestaffelt + Titel aus Maske, Akkordeon blendet von unten ein,
-             Personen gestaffelt; Akkordeon über data-ib-akkordeon (Höhe auf auto).
-   Benötigt: sektionskopf, tag, akkordeon, icon-button, karte, kontakt-pille
-   ========================================================================== */
-.ib-s-faq__raster { display: grid; gap: var(--ib-abstand-6xl); }
-.ib-s-faq__spalte { display: flex; flex-direction: column; gap: var(--ib-abstand-2xl); min-width: 0; }
-.ib-s-faq__personen { display: grid; gap: var(--ib-abstand-xl); }
+.ib-s-einstieg__medien { width: 100%; display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-einstieg__bildgruppe { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-einstieg__bild { height: 240px; }
+
+/* Kennzahlen (Mobile = Layout Kompakt, volle Breite unter dem Bild) */
+.ib-s-einstieg .ib-kennzahlen { display: flex; align-self: stretch; }
+
+/* Bild mit Karte */
+.ib-s-einstieg__bildkarte { position: relative; display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
+.ib-s-einstieg__bildkarte .ib-bild { height: 240px; }
+.ib-s-einstieg__bildkarte .ib-bild::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.4) 100%);
+}
+.ib-s-einstieg__karte {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-s);
+  padding: var(--ib-abstand-l); border-radius: var(--ib-radius-m);
+  background: var(--ib-creme-warm); color: var(--ib-gruen-dunkel); text-decoration: none;
+}
+.ib-s-einstieg__karte-titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); font-weight: var(--ib-bold); }
+.ib-s-einstieg__karte-titel em { font-style: normal; color: var(--ib-gruen-hell); }
+.ib-s-einstieg__karte-text,
+.ib-s-einstieg__stand { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+.ib-s-einstieg__stand { display: flex; align-items: center; gap: var(--ib-abstand-xs); }
+.ib-s-einstieg__stand::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--ib-gruen-hell); }
 
 @media (min-width: 1024px) {
-  /* 130 px ist kein Token: als Anteil der Inhaltsbreite (130 / 1248), skaliert damit auch auf Wide */
-  .ib-s-faq__raster { grid-template-columns: minmax(0, 612fr) minmax(0, 506fr); column-gap: calc(100% * 130 / 1248); }
-  .ib-s-faq__personen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ib-s-einstieg__lead { font-size: var(--ib-lead); line-height: var(--ib-lead-lh); font-weight: var(--ib-regular); }
+
+  /* Bild mit Kennzahlen-Box Breit, im Bild unten zentriert (Abstand unten 2xl) */
+  .ib-s-einstieg__bildgruppe { position: relative; display: block; }
+  .ib-s-einstieg__bild { height: 520px; }
+  .ib-s-einstieg .ib-kennzahlen {
+    display: inline-flex; position: absolute; left: 0; right: 0; bottom: var(--ib-abstand-2xl);
+    width: max-content; margin-inline: auto;
+  }
+
+  .ib-s-einstieg__bildkarte { display: block; }
+  .ib-s-einstieg__bildkarte .ib-bild { height: 480px; }
+  .ib-s-einstieg__karte {
+    position: absolute; right: 46px; bottom: 30px; width: 260px;
+    background: var(--ib-creme); opacity: 0.95;
+  }
 }
 
 /* ---- sektionen/hero-text-karte/hero-text-karte.css ---- */
@@ -1184,80 +1206,42 @@ a.ib-zeile:active { transform: scale(0.99); }
   }
 }
 
-/* ---- sektionen/karten-nur-text/karten-nur-text.css ---- */
+/* ---- sektionen/karten/einstiegskarten.css ---- */
 /* ==========================================================================
-   Sektion «Karten – nur Text»
-   Figma: Desktop 276:7157 · Mobile 276:7175 · Wide 294:10282
-   Aufbau: Sektionskopf (Tag, H2 mit festem Umbruch auf Desktop, Text) +
-           drei Textkarten ohne Bild und ohne Link (Karte Typ Text, «Link anzeigen» aus).
-     Desktop: drei Spalten, Abstand 24, Karte Padding 48 / Radius 24.
-     Mobile:  untereinander, Abstand 12, Karte Padding 24 / Radius 16.
-   Bewegung: Kopf gestaffelt + Titel aus Maske, Karten gestaffelt. Kein Hover (kein Link).
+   Sektion «Einstiegskarten»
+   Figma: Desktop 278:9126 · Mobile 278:9141 · Wide 294:9935
+   Aufbau: Tag + Frage als H2 (zentriert), darunter drei klickbare Karten
+           (Basis: Karte Typ Text, .ib-karte--text).
+     Desktop: drei Karten nebeneinander, Titel + Text oben, «Mehr erfahren →» unten.
+     Mobile:  Karten untereinander, nur Titel + Pfeil-Icon (20 px) in einer Zeile,
+              Padding 24, Text und Link-Label ausgeblendet.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Karten gestaffelt (data-ib-stagger),
+             Hover: Karte hebt sich, Pfeil rückt (data-ib-hover).
    Benötigt: karte.css, tag.css, sektionskopf.css
    ========================================================================== */
-.ib-s-nurtext { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
-.ib-s-nurtext__umbruch { display: none; }
-.ib-s-nurtext__karten { display: grid; gap: var(--ib-abstand-s); }
-.ib-s-nurtext .ib-karte--text { padding: var(--ib-abstand-xl); border-radius: var(--ib-radius-m); }
+.ib-s-einstieg { display: flex; flex-direction: column; gap: var(--ib-abstand-m); }
+
+.ib-s-einstieg__karten { display: grid; gap: var(--ib-abstand-m); }
+
+.ib-s-einstieg__karte.ib-karte--text { flex-direction: row; align-items: center; gap: var(--ib-abstand-s); padding: var(--ib-abstand-xl); }
+.ib-s-einstieg__inhalt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
+.ib-s-einstieg__karte .ib-karte__text,
+.ib-s-einstieg__link-text { display: none; }
+.ib-s-einstieg__karte .ib-karte__link { margin-top: 0; color: var(--ib-creme); }
+.ib-s-einstieg__karte .ib-karte__link .ib-icon { width: 20px; height: 20px; }
 
 @media (min-width: 1024px) {
-  .ib-s-nurtext__umbruch { display: inline; }
-  .ib-s-nurtext__karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-abstand-xl); }
-  .ib-s-nurtext .ib-karte--text { padding: var(--ib-abstand-4xl); border-radius: var(--ib-radius-l); }
+  .ib-s-einstieg { gap: var(--ib-abstand-3xl); }
+  .ib-s-einstieg .ib-kopf { gap: var(--ib-abstand-3xl); }
+  .ib-s-einstieg__karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-abstand-xl); }
+  .ib-s-einstieg__karte.ib-karte--text { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--ib-abstand-3xl); padding: var(--ib-abstand-4xl); }
+  .ib-s-einstieg__inhalt { flex: none; width: 100%; }
+  .ib-s-einstieg__karte .ib-karte__text,
+  .ib-s-einstieg__link-text { display: block; }
+  .ib-s-einstieg__karte .ib-karte__link .ib-icon { width: 16px; height: 16px; }
 }
 
-/* ---- sektionen/karten-raster-tabs-detail/karten-raster-tabs-detail.css ---- */
-/* ==========================================================================
-   Sektion «Karten-Raster mit Tabs und Detail»
-   Figma: Desktop 278:11234 · Mobile 278:11279 · Wide 294:10066
-   Aufbau: Sektionskopf (Tag, H2 – Desktop mit festem Umbruch) · Tabs (Komponente «Tabs»
-           auf Grün-hell-Leiste) · Raster aus Merkmal-Karten (Karte Typ Merkmal, Creme auf
-           Creme-warm) · Detailzeile (Klein, gedämpft, zentriert, max. Textbreite).
-     Desktop: 3 Spalten, Abstand 24 (Zeilen und Spalten).
-     Mobile:  1 Spalte, Abstand 12; Detailzeile in Body-Grösse.
-   Bewegung: Kopf gestaffelt + Titel aus Maske, Tabs + Detailzeile von unten
-             (data-ib-reveal), Karten gestaffelt. Tab-Wechsel über ib-motion Tabs
-             (Pille gleitet, Karten wechseln gestaffelt).
-   Benötigt: tabs.css, karte.css, tag.css, sektionskopf.css
-   ========================================================================== */
-.ib-s-zimmer { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
-.ib-s-zimmer__umbruch { display: none; }
-.ib-s-zimmer [data-ib-tabs] { align-items: center; }
-.ib-s-zimmer .ib-tabs__liste { gap: var(--ib-abstand-s); background: var(--ib-gruen-hell); }
-
-.ib-s-zimmer__raster { display: grid; gap: var(--ib-abstand-s); width: 100%; }
-.ib-s-zimmer__raster[hidden] { display: none; }
-
-.ib-s-zimmer__detail {
-  align-self: center; max-width: var(--ib-text-max); text-align: center;
-  font-size: var(--ib-body); line-height: var(--ib-body-lh); color: var(--ib-gruen-dunkel-75);
-}
-
-@media (min-width: 1024px) {
-  .ib-s-zimmer__umbruch { display: inline; }
-  .ib-s-zimmer__raster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-abstand-xl); }
-  .ib-s-zimmer__detail { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
-}
-
-/* ---- sektionen/karten-reihe/karten-reihe.css ---- */
-/* ==========================================================================
-   Sektion «Karten – Reihe»
-   Figma: Desktop 276:7118 · Mobile 276:7139 · Wide 294:10276
-   Aufbau: Sektionskopf (Tag, H2, Text, zentriert) + drei Karten (Komponente «Karte»,
-           Typ pro Instanz wählbar; im Figma-Beispiel Typ Text mit Link).
-     Desktop: drei Spalten, Abstand 24 · Mobile: untereinander, Abstand 12.
-   Bewegung: Kopf gestaffelt + Titel aus Maske, Karten gestaffelt,
-             verlinkte Karten mit Hover (hebt sich, Pfeil rückt).
-   Benötigt: karte.css, tag.css, sektionskopf.css
-   ========================================================================== */
-.ib-s-kartenreihe { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
-.ib-s-kartenreihe__karten { display: grid; gap: var(--ib-abstand-s); }
-
-@media (min-width: 1024px) {
-  .ib-s-kartenreihe__karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-abstand-xl); }
-}
-
-/* ---- sektionen/kostenrechnung-aktionen/kostenrechnung-aktionen.css ---- */
+/* ---- sektionen/kostenrechnung/kostenrechnung-aktionen.css ---- */
 /* ==========================================================================
    Sektion «Kostenrechnung – mit Aktionen»
    Figma: Desktop 278:8257 · Mobile 278:8299 · Wide 294:9841
@@ -1314,7 +1298,7 @@ a.ib-zeile:active { transform: scale(0.99); }
   .ib-s-kosten__link { font-size: var(--ib-label); line-height: var(--ib-label-lh); letter-spacing: 0.2px; }
 }
 
-/* ---- sektionen/kostenrechnung-tabs/kostenrechnung-tabs.css ---- */
+/* ---- sektionen/kostenrechnung/kostenrechnung-tabs.css ---- */
 /* ==========================================================================
    Sektion «Kostenrechnung – mit Tabs»
    Figma: Desktop 278:11407 · Mobile 278:11450 · Wide 294:10081
@@ -1369,59 +1353,115 @@ a.ib-zeile:active { transform: scale(0.99); }
   .ib-s-kostentabs__hinweis { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
 }
 
-/* ---- sektionen/liste-zwei-spalten/liste-zwei-spalten.css ---- */
+/* ---- sektionen/personen-raster/personen-raster.css ---- */
 /* ==========================================================================
-   Sektion «Liste – zwei Spalten» (Component Set, Typ: Mit Tabs | Einfach)
-   Figma: Desktop 283:10344 · Mobile 283:10345 · Wide 294:9734
-   Aufbau: Sektionskopf (Tag, H2) → optional Tab-Leiste (gruen-hell, aktive Pille creme)
-           → zwei Spalten Listenzeilen (Abstand 12 px) → optional Button unter Spalte 1
-           → optional Ansprechperson (Karte Typ Person, 300 px breit, Bild 300 × 345).
-           Typ «Mit Tabs» (Fläche creme): Spalte 1 = Links (Listenzeile Link, Fläche abgesetzt),
-             Spalte 2 = Downloads, Person rechts; Spaltenabstand 64 px.
-           Typ «Einfach» (Fläche creme-warm): zwei Spalten Downloads, Abstand 24 px.
-           Mobile: alles untereinander, Tab-Labels gekürzt.
-   Bewegung: Kopf gestaffelt + Titel aus Maske; Tab-Leiste blendet ein; Zeilen je Spalte
-             nacheinander (data-ib-stagger); Person von rechts (Desktop) mit Parallax;
-             Tab-Wechsel filtert Spalte 1 (Indikator gleitet, Zeilen gestaffelt).
-             Hover Listenzeile: Pfeil rückt 3 px (Download nach unten) – aus der Komponente.
-   Benötigt: tag.css, sektionskopf.css, tabs.css, listenzeile.css, icon-button.css,
-             button.css, karte.css
+   Sektion «Personen – Raster»
+   Figma: Desktop 278:9918 · Mobile 278:10034 · Wide 294:10244
+   Aufbau: Kopf (Gruppentitel H2 links + Anzahl als Overline) → Raster aus
+           Personenkarten (Karte Typ Person). Desktop 4 Spalten (Zeile 48 /
+           Spalte 24), Mobile 2 Spalten (Zeile 32 / Spalte 12). Karten 2–10
+           sind in Figma ein-/ausblendbar → im Template einfach die Liste kürzen.
+   Bewegung: Titelzeilen aus der Maske (data-ib-split), Anzahl blendet ein,
+             Karten gestaffelt (data-ib-stagger, Mobile per Batch).
+   Benötigt: karte, kontakt-pille
    ========================================================================== */
-.ib-s-liste2 { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
-.ib-s-liste2 > .ib-kopf, .ib-s-liste2__bereich { width: 100%; }
-.ib-s-liste2__bereich { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
+.ib-s-praster__kopf {
+  display: flex; flex-direction: column; gap: var(--ib-abstand-xs);
+  margin-bottom: var(--ib-raum-block);
+}
+.ib-s-praster__anzahl { color: var(--ib-gruen-dunkel-75); }
 
-/* Tab-Leiste in Figma gruen-hell statt weiss */
-.ib-s-liste2 .ib-tabs__liste { gap: var(--ib-abstand-s); background: var(--ib-gruen-hell); }
-.ib-s-liste2__lang { display: none; }
-
-.ib-s-liste2__inhalt { display: flex; flex-direction: column; gap: var(--ib-abstand-s); width: 100%; }
-.ib-s-liste2__spalte { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-s); min-width: 0; }
-.ib-s-liste2__spalte > * { align-self: stretch; }
-.ib-s-liste2__spalte > .ib-s-liste2__button { align-self: flex-start; margin-top: var(--ib-abstand-xs); }
-.ib-s-liste2 .ib-listenzeilen { gap: var(--ib-abstand-s); }
-.ib-s-liste2 [role="tabpanel"][hidden] { display: none; }
-
-/* Ansprechperson (Karte Typ Person): Bild 300 × 345, Name Body bold, Rest Klein */
-.ib-s-liste2__person { margin-top: var(--ib-abstand-xl); gap: var(--ib-abstand-xs); }
-.ib-s-liste2__person .ib-bild { aspect-ratio: 300 / 345; border-radius: var(--ib-radius-bild); }
-.ib-s-liste2__person .ib-karte__text-gruppe { gap: var(--ib-abstand-3xs); padding-top: var(--ib-abstand-xs); }
-.ib-s-liste2__person .ib-karte__name { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
-.ib-s-liste2__person .ib-karte__funktion,
-.ib-s-liste2__person .ib-karte__zusatz { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel); }
+.ib-s-praster__raster {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ib-abstand-2xl) var(--ib-abstand-s);
+}
+.ib-s-praster .ib-karte__funktion { white-space: pre-line; }
 
 @media (min-width: 1024px) {
-  .ib-s-liste2__lang { display: inline; }
-  .ib-s-liste2__kurz { display: none; }
-  .ib-s-liste2__inhalt { flex-direction: row; align-items: flex-start; gap: var(--ib-abstand-5xl); }
-  .ib-s-liste2--einfach .ib-s-liste2__inhalt { gap: var(--ib-abstand-xl); }
-  .ib-s-liste2__spalte { flex: 1 1 0; }
-  .ib-s-liste2__person { flex: 0 0 24%; margin-top: 0; }
+  .ib-s-praster__kopf { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--ib-abstand-m); }
+  .ib-s-praster__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ib-abstand-4xl) var(--ib-raum-raster-gap); }
 }
-.ib-s-liste2__person a { color: inherit; text-decoration: none; }
-.ib-s-liste2__person a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---- sektionen/news-tabs/news-tabs.css ---- */
+/* ---- sektionen/raster-mit-tabs/angebotsraster-umschalter.css ---- */
+/* ==========================================================================
+   Sektion «Angebotsraster mit Umschalter»
+   Figma: Desktop 278:9294 · Mobile 278:9323 · Wide 294:9971
+   Aufbau: Sektionskopf (Tag, H2 zweizeilig) · Umschalter (Komponente «Tabs» auf
+           Grün-hell-Leiste, Creme-Pille) · Raster aus Bildkacheln (Foto mit Verlauf,
+           Titel + Kurztext unten, Basis .ib-karte--bild).
+     Desktop: 2 Spalten, Abstand 16, Kachel 272 px hoch, Titel Body Bold, Text Klein.
+              Reihenfolge spaltenweise (links: 1, 2 · rechts: 3, 4) = wie Mobile.
+     Mobile:  1 Spalte, Abstand 12, Kachel 190 px hoch, Titel H4, Text Body,
+              Umschalter volle Breite, beide Tabs gleich breit.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Umschalter von unten (data-ib-reveal),
+             Kacheln gestaffelt (data-ib-stagger). Tab-Wechsel (ib-motion Tabs):
+             Pille gleitet, alte Kacheln y −12 + ausblenden (versetzt 40 ms),
+             neue Kacheln y 24 → 0 (versetzt 80 ms). Hover: Kachel hebt sich, Foto zoomt.
+   Benötigt: tabs.css, karte.css, tag.css, sektionskopf.css
+   ========================================================================== */
+.ib-s-angebote { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-angebote [data-ib-tabs] { align-items: center; }
+
+/* Umschalter: Leiste grün-hell statt weiss (Figma) */
+.ib-s-angebote .ib-tabs__liste { display: flex; width: 100%; gap: var(--ib-abstand-s); background: var(--ib-gruen-hell); }
+.ib-s-angebote .ib-tabs__tab { flex: 1 1 0; }
+
+.ib-s-angebote__raster { display: grid; gap: var(--ib-abstand-s); width: 100%; }
+.ib-s-angebote__raster[hidden] { display: none; }
+
+.ib-s-angebote__kachel.ib-karte--bild { min-height: 0; height: 190px; padding: var(--ib-abstand-xl); gap: 0; color: var(--ib-creme); }
+.ib-s-angebote__titel { font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold); color: var(--ib-weiss); }
+.ib-s-angebote__kachel .ib-karte__text { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+.ib-s-angebote__kachel .ib-karte__foto::after { background: linear-gradient(180deg, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.7) 100%); }
+
+@media (min-width: 1024px) {
+  .ib-s-angebote .ib-tabs__liste { display: inline-flex; width: auto; }
+  .ib-s-angebote .ib-tabs__tab { flex: none; }
+  .ib-s-angebote__raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--ib-zeilen, 2), auto);
+    grid-auto-flow: column;
+    gap: var(--ib-abstand-m);
+  }
+  .ib-s-angebote__kachel.ib-karte--bild { height: 272px; }
+  .ib-s-angebote__titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
+  .ib-s-angebote__kachel .ib-karte__text { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+}
+
+/* ---- sektionen/raster-mit-tabs/karten-raster-tabs-detail.css ---- */
+/* ==========================================================================
+   Sektion «Karten-Raster mit Tabs und Detail»
+   Figma: Desktop 278:11234 · Mobile 278:11279 · Wide 294:10066
+   Aufbau: Sektionskopf (Tag, H2 – Desktop mit festem Umbruch) · Tabs (Komponente «Tabs»
+           auf Grün-hell-Leiste) · Raster aus Merkmal-Karten (Karte Typ Merkmal, Creme auf
+           Creme-warm) · Detailzeile (Klein, gedämpft, zentriert, max. Textbreite).
+     Desktop: 3 Spalten, Abstand 24 (Zeilen und Spalten).
+     Mobile:  1 Spalte, Abstand 12; Detailzeile in Body-Grösse.
+   Bewegung: Kopf gestaffelt + Titel aus Maske, Tabs + Detailzeile von unten
+             (data-ib-reveal), Karten gestaffelt. Tab-Wechsel über ib-motion Tabs
+             (Pille gleitet, Karten wechseln gestaffelt).
+   Benötigt: tabs.css, karte.css, tag.css, sektionskopf.css
+   ========================================================================== */
+.ib-s-zimmer { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
+.ib-s-zimmer__umbruch { display: none; }
+.ib-s-zimmer [data-ib-tabs] { align-items: center; }
+.ib-s-zimmer .ib-tabs__liste { gap: var(--ib-abstand-s); background: var(--ib-gruen-hell); }
+
+.ib-s-zimmer__raster { display: grid; gap: var(--ib-abstand-s); width: 100%; }
+.ib-s-zimmer__raster[hidden] { display: none; }
+
+.ib-s-zimmer__detail {
+  align-self: center; max-width: var(--ib-text-max); text-align: center;
+  font-size: var(--ib-body); line-height: var(--ib-body-lh); color: var(--ib-gruen-dunkel-75);
+}
+
+@media (min-width: 1024px) {
+  .ib-s-zimmer__umbruch { display: inline; }
+  .ib-s-zimmer__raster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ib-abstand-xl); }
+  .ib-s-zimmer__detail { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
+}
+
+/* ---- sektionen/raster-mit-tabs/news-tabs.css ---- */
 /* ==========================================================================
    Sektion «News – mit Tabs»
    Figma: Desktop 278:8090 · Mobile 278:8132 · Wide 294:9815
@@ -1459,36 +1499,7 @@ a.ib-zeile:active { transform: scale(0.99); }
   .ib-s-ntabs .ib-news .ib-bild { height: 260px; }
 }
 
-/* ---- sektionen/personen-raster/personen-raster.css ---- */
-/* ==========================================================================
-   Sektion «Personen – Raster»
-   Figma: Desktop 278:9918 · Mobile 278:10034 · Wide 294:10244
-   Aufbau: Kopf (Gruppentitel H2 links + Anzahl als Overline) → Raster aus
-           Personenkarten (Karte Typ Person). Desktop 4 Spalten (Zeile 48 /
-           Spalte 24), Mobile 2 Spalten (Zeile 32 / Spalte 12). Karten 2–10
-           sind in Figma ein-/ausblendbar → im Template einfach die Liste kürzen.
-   Bewegung: Titelzeilen aus der Maske (data-ib-split), Anzahl blendet ein,
-             Karten gestaffelt (data-ib-stagger, Mobile per Batch).
-   Benötigt: karte, kontakt-pille
-   ========================================================================== */
-.ib-s-praster__kopf {
-  display: flex; flex-direction: column; gap: var(--ib-abstand-xs);
-  margin-bottom: var(--ib-raum-block);
-}
-.ib-s-praster__anzahl { color: var(--ib-gruen-dunkel-75); }
-
-.ib-s-praster__raster {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--ib-abstand-2xl) var(--ib-abstand-s);
-}
-.ib-s-praster .ib-karte__funktion { white-space: pre-line; }
-
-@media (min-width: 1024px) {
-  .ib-s-praster__kopf { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--ib-abstand-m); }
-  .ib-s-praster__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ib-abstand-4xl) var(--ib-raum-raster-gap); }
-}
-
-/* ---- sektionen/personen-tabs/personen-tabs.css ---- */
+/* ---- sektionen/raster-mit-tabs/personen-tabs.css ---- */
 /* ==========================================================================
    Sektion «Personen – mit Tabs»
    Figma: Desktop 278:8616 · Mobile 278:8684 · Wide 294:9885
@@ -1521,51 +1532,6 @@ a.ib-zeile:active { transform: scale(0.99); }
 
 @media (min-width: 1024px) {
   .ib-s-ptabs__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ib-raum-raster-gap); }
-}
-
-/* ---- sektionen/preistabelle-text/preistabelle-text.css ---- */
-/* ==========================================================================
-   Sektion «Preistabelle mit Text»
-   Figma: Desktop 276:9964 · Mobile 276:10042 · Wide 294:10193
-   Aufbau: links Text (Tag, H2, Body, Button), rechts Preistabelle (creme-warm,
-           Radius 24, Innenabstand 32/40): Kopfzeile «Position | CHF» (Klein bold,
-           gedämpft), Zeilen = Listenzeile Typ Preis (Titel, Beschreibung, Betrag H4),
-           Trennlinien gruen-dunkel-12, Fusszeile (Klein, gedämpft).
-           Desktop: Text flexibel | Tabelle 640 px, Abstand 80 px. Mobile: untereinander.
-   Abweichungen: Der Desktop-Rahmen in Figma nutzt Mobile-Werte (Seitenrand 24, H2 32 px)
-           → hier gelten die Desktop-Tokens. Die Fusszeile steht in Figma zwischen
-           Zeile 5 und 6 (Reihenfolge-Fehler) → hier am Tabellenende.
-   Bewegung: Text gestaffelt + Titel aus Maske; Tabelle gleitet von rechts herein
-             (Desktop, Mobile von unten), Zeilen erscheinen nacheinander.
-   Benötigt: tag.css, button.css, icon-button.css, listenzeile.css
-   ========================================================================== */
-.ib-s-preise__inhalt { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
-.ib-s-preise__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ib-abstand-l); min-width: 0; }
-
-.ib-s-preise__tabelle {
-  padding: var(--ib-abstand-xl) var(--ib-abstand-l);
-  border-radius: var(--ib-radius-l); background: var(--ib-creme-warm);
-}
-.ib-s-preise__kopfzeile {
-  display: flex; justify-content: space-between; gap: var(--ib-abstand-m);
-  padding-bottom: var(--ib-abstand-s); border-bottom: 1px solid var(--ib-gruen-dunkel-12);
-  font-size: var(--ib-klein); line-height: var(--ib-klein-lh); font-weight: var(--ib-bold); color: var(--ib-gruen-dunkel-75);
-}
-/* Listenzeilen Typ Preis: ohne Abstand dazwischen, Linie unter jeder Zeile ausser der letzten */
-.ib-s-preise .ib-listenzeilen { gap: 0; }
-.ib-s-preise .ib-zeile--ohne { padding-block: var(--ib-abstand-m); }
-.ib-s-preise .ib-listenzeilen > li:last-child .ib-zeile--ohne { border-bottom: 0; }
-.ib-s-preise .ib-zeile__titel { font-size: var(--ib-body); line-height: var(--ib-body-lh); }
-.ib-s-preise .ib-zeile__betrag { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ib-s-preise__fuss {
-  padding-top: var(--ib-abstand-s); border-top: 1px solid var(--ib-gruen-dunkel-12);
-  font-size: var(--ib-klein); line-height: var(--ib-klein-lh); color: var(--ib-gruen-dunkel-75);
-}
-
-@media (min-width: 1024px) {
-  .ib-s-preise__inhalt { flex-direction: row; align-items: flex-start; gap: var(--ib-abstand-6xl); }
-  .ib-s-preise__text { flex: 1 1 0; }
-  .ib-s-preise__tabelle { flex: 0 0 51.3%; padding: var(--ib-abstand-2xl) var(--ib-abstand-3xl); }
 }
 
 /* ---- sektionen/schritt/schritt.css ---- */
@@ -1650,76 +1616,6 @@ a.ib-zeile:active { transform: scale(0.99); }
   .ib-s-schritte__titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); }
   .ib-s-schritte__beschreibung { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
   .ib-s-schritte__nummer { left: var(--ib-abstand-m); top: var(--ib-abstand-m); width: 44px; height: 44px; }
-}
-
-/* ---- sektionen/seiteneinstieg/seiteneinstieg.css ---- */
-/* ==========================================================================
-   Sektion «Seiteneinstieg»
-   Figma: Desktop 276:5841 · Mobile 276:5822 · Wide 294:10228
-   Aufbau (zentriert, Abstand --ib-raum-block)
-     ├ Sektionskopf Typ Seitentitel (h1 Display, ohne Label/Text)
-     ├ Lead (Desktop: Text/Lead · Mobile: Headline/H4), max. --ib-text-max
-     └ Medien – Variante (Figma-Booleans):
-        · «Bild»          Bild 520 px (Mobile 240 px); Kennzahlen-Box Breit im Bild
-                          unten zentriert (Desktop) bzw. Kompakt unter dem Bild (Mobile)
-        · «Bild mit Karte» Bild 480 px, Verlauf 50 % → Schwarz 40 %, Info-Karte rechts unten
-   Bewegung
-     Titel: Zeilen aus Maske sofort (data-ib-split="sofort"); Lead: data-ib-reveal
-     Bild: data-ib-reveal="scale" + Parallax im Rahmen (data-ib-parallax)
-     Kennzahlen: Komponente (Box scale-in, Zahlen zählen hoch)
-     Bild mit Karte: Gruppe data-ib-reveal="scale" (Karte behält ihre 95 % Deckkraft)
-   ========================================================================== */
-.ib-s-einstieg { display: flex; flex-direction: column; align-items: center; gap: var(--ib-raum-block); }
-
-.ib-s-einstieg__kopf { width: 100%; }
-.ib-s-einstieg__lead {
-  max-width: var(--ib-text-max); text-align: center;
-  font-size: var(--ib-h4); line-height: var(--ib-h4-lh); font-weight: var(--ib-bold);
-}
-
-.ib-s-einstieg__medien { width: 100%; display: flex; flex-direction: column; gap: var(--ib-raum-block); }
-.ib-s-einstieg__bildgruppe { display: flex; flex-direction: column; gap: var(--ib-raum-block); }
-.ib-s-einstieg__bild { height: 240px; }
-
-/* Kennzahlen (Mobile = Layout Kompakt, volle Breite unter dem Bild) */
-.ib-s-einstieg .ib-kennzahlen { display: flex; align-self: stretch; }
-
-/* Bild mit Karte */
-.ib-s-einstieg__bildkarte { position: relative; display: flex; flex-direction: column; gap: var(--ib-abstand-s); }
-.ib-s-einstieg__bildkarte .ib-bild { height: 240px; }
-.ib-s-einstieg__bildkarte .ib-bild::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.4) 100%);
-}
-.ib-s-einstieg__karte {
-  display: flex; flex-direction: column; gap: var(--ib-abstand-s);
-  padding: var(--ib-abstand-l); border-radius: var(--ib-radius-m);
-  background: var(--ib-creme-warm); color: var(--ib-gruen-dunkel); text-decoration: none;
-}
-.ib-s-einstieg__karte-titel { font-size: var(--ib-h3); line-height: var(--ib-h3-lh); font-weight: var(--ib-bold); }
-.ib-s-einstieg__karte-titel em { font-style: normal; color: var(--ib-gruen-hell); }
-.ib-s-einstieg__karte-text,
-.ib-s-einstieg__stand { font-size: var(--ib-klein); line-height: var(--ib-klein-lh); }
-.ib-s-einstieg__stand { display: flex; align-items: center; gap: var(--ib-abstand-xs); }
-.ib-s-einstieg__stand::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--ib-gruen-hell); }
-
-@media (min-width: 1024px) {
-  .ib-s-einstieg__lead { font-size: var(--ib-lead); line-height: var(--ib-lead-lh); font-weight: var(--ib-regular); }
-
-  /* Bild mit Kennzahlen-Box Breit, im Bild unten zentriert (Abstand unten 2xl) */
-  .ib-s-einstieg__bildgruppe { position: relative; display: block; }
-  .ib-s-einstieg__bild { height: 520px; }
-  .ib-s-einstieg .ib-kennzahlen {
-    display: inline-flex; position: absolute; left: 0; right: 0; bottom: var(--ib-abstand-2xl);
-    width: max-content; margin-inline: auto;
-  }
-
-  .ib-s-einstieg__bildkarte { display: block; }
-  .ib-s-einstieg__bildkarte .ib-bild { height: 480px; }
-  .ib-s-einstieg__karte {
-    position: absolute; right: 46px; bottom: 30px; width: 260px;
-    background: var(--ib-creme); opacity: 0.95;
-  }
 }
 
 /* ---- sektionen/sprungnavigation/sprungnavigation.css ---- */

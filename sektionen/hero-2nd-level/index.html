@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seiteneinstieg – Im Brüel Motion</title>
+<title>Hero 2nd Level – Im Brüel Motion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap">
@@ -12,11 +12,11 @@
 <link rel="stylesheet" href="../../komponenten/sektionskopf/sektionskopf.css">
 <link rel="stylesheet" href="../../komponenten/tag/tag.css">
 <link rel="stylesheet" href="../../komponenten/kennzahlen/kennzahlen.css">
-<link rel="stylesheet" href="seiteneinstieg.css">
+<link rel="stylesheet" href="hero-2nd-level.css">
 <link rel="stylesheet" href="../../shared/css/demo.css">
 <script src="../../shared/js/demo.js"></script>
 </head>
-<body data-demo-titel="Seiteneinstieg" data-demo-gruppe="Sektionen" data-figma="276:5841" data-tiefe="../../" data-css="../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tag/tag.css ../../komponenten/kennzahlen/kennzahlen.css seiteneinstieg.css" data-js="" data-php="seiteneinstieg.php">
+<body data-demo-titel="Hero 2nd Level" data-demo-gruppe="Sektionen" data-figma="276:5841" data-tiefe="../../" data-css="../../komponenten/sektionskopf/sektionskopf.css ../../komponenten/tag/tag.css ../../komponenten/kennzahlen/kennzahlen.css hero-2nd-level.css" data-js="" data-php="hero-2nd-level.php">
 <main>
 <!-- demo:start -->
 <section class="ib-sektion ib-s-einstieg" data-flaeche="creme">
@@ -41,30 +41,15 @@
         </div>
     </div>
   </div>
-  <!-- Variante «Bild mit Karte» -->
-  <div class="ib-s-einstieg__medien">
-    <div class="ib-s-einstieg__bildkarte" data-ib-reveal="scale">
-      <div class="ib-bild">
-        <img src="../../shared/img/foto/hero.jpg" alt="Bewohner und Pfleger spielen Schach" data-ib-parallax>
-      </div>
-      <div class="ib-s-einstieg__karte">
-        <p class="ib-s-einstieg__karte-titel">3 Zimmer <em>frei</em></p>
-        <p class="ib-s-einstieg__karte-text">Entlastungszimmer für einige Tage oder Wochen – jetzt anfragen.</p>
-        <p class="ib-s-einstieg__stand">Stand heute</p>
-      </div>
-    </div>
-  </div>
 </section>
-<div class="demo-platzhalter">↓ Scrollen</div>
 <!-- demo:end -->
 </main>
 
 <template data-demo-notizen>
-<h3>Seiteneinstieg</h3>
-<p>Seitentitel (Sektionskopf Typ Seitentitel, zentriert) mit Lead; darunter wahlweise <strong>Bild</strong> (optional mit Kennzahlen-Box)
-oder <strong>Bild mit Karte</strong> – PHP-Prop <code>medien</code> = <code>bild | bild-karte | keine</code>, Kennzahlen über <code>kennzahlen</code> (leer = aus).
-Die Demo zeigt beide Varianten untereinander (wie die Figma-Desktop-Vorlage). Kennzahlen: Desktop «Breit» im Bild unten zentriert, Mobile «Kompakt» unter dem Bild.</p>
-<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Laden (+0.3 s)</td><td>Titelzeilen aus der Maske (<code>data-ib-split="sofort"</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Lead: y 48 → 0, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Bild / Bild mit Karte: scale 0.94 → 1, y 24 → 0</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild im Rahmen: scale 1.15, yPercent −6 → 6 (<code>data-ib-parallax</code>)</td><td>an Scroll gekoppelt</td><td>linear</td></tr><tr><td>Scroll (88 %)</td><td>Kennzahlen-Box: scale 0.94 → 1</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Zahlen zählen von 0 hoch (<code>data-ib-zahl</code>)</td><td>1.8 s</td><td>power2.out</td></tr></table>
+<h3>Hero 2nd Level</h3>
+<p>Einstieg für Unterseiten: Seitentitel (Sektionskopf Typ Seitentitel, zentriert) mit Lead, darunter ein Bild, optional mit Kennzahlen-Box
+(PHP-Prop <code>kennzahlen</code>, leer = aus; <code>medien</code> = <code>bild | keine</code>). Kennzahlen: Desktop «Breit» im Bild unten zentriert, Mobile «Kompakt» unter dem Bild.</p>
+<table><tr><th>Auslöser</th><th>Was passiert</th><th>Dauer</th><th>Easing</th></tr><tr><td>Laden (+0.3 s)</td><td>Titelzeilen aus der Maske (<code>data-ib-split="sofort"</code>)</td><td>1.1 s, versetzt 120 ms</td><td>power4.out</td></tr><tr><td>Scroll (88 %)</td><td>Lead: y 48 → 0, einblenden</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (88 %)</td><td>Bild: scale 0.94 → 1, y 24 → 0</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (scrub)</td><td>Bild im Rahmen: scale 1.15, yPercent −6 → 6 (<code>data-ib-parallax</code>)</td><td>an Scroll gekoppelt</td><td>linear</td></tr><tr><td>Scroll (88 %)</td><td>Kennzahlen-Box: scale 0.94 → 1</td><td>1 s</td><td>power3.out</td></tr><tr><td>Scroll (85 %)</td><td>Zahlen zählen von 0 hoch (<code>data-ib-zahl</code>)</td><td>1.8 s</td><td>power2.out</td></tr></table>
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>

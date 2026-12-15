@@ -45,3 +45,9 @@ body { padding-bottom: 96px; }
 .demo-notizen code { background: #2b2d2f; padding: 1px 5px; border-radius: 4px; }
 .demo-notizen__figma { color: #888; font-size: 12px; }
 @media (max-width: 700px) { .demo-leiste { border-radius: 20px; } }
+.demo-hinweis { padding: 48px max(24px, (100% - 1248px) / 2); color: var(--ib-gruen-dunkel-75); font-size: 14px; }
+.demo-variante {
+  margin: 0; padding: 14px max(24px, (100% - 1248px) / 2);
+  background: var(--ib-gruen-dunkel); color: var(--ib-creme);
+  font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
+}

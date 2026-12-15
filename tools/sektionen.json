@@ -1,0 +1,87 @@
+[
+ {
+  "slug": "hero-text-karte",
+  "titel": "Hero",
+  "beschreibung": "Startseiten-Hero: Bild, Titel, Button und Info-Karte."
+ },
+ {
+  "slug": "hero-2nd-level",
+  "titel": "Hero 2nd Level",
+  "beschreibung": "Einstieg für Unterseiten: Seitentitel, Lead, Bild mit Kennzahlen."
+ },
+ {
+  "slug": "bild-und-text",
+  "titel": "Bild und Text",
+  "beschreibung": "Bild und Text nebeneinander – Bild links oder rechts."
+ },
+ {
+  "slug": "bild-text-telefon",
+  "titel": "Bild und Text mit Telefon",
+  "beschreibung": "Dunkle Sektion mit Bild und Telefonnummer."
+ },
+ {
+  "slug": "bild-mit-karte",
+  "titel": "Bild mit Karte",
+  "beschreibung": "Grosses Bild mit überlappender Karte."
+ },
+ {
+  "slug": "bild-mit-karte-kompakt",
+  "titel": "Bild mit Karte – kompakt",
+  "beschreibung": "Kompakte Variante mit Karte im Bild."
+ },
+ {
+  "slug": "karten",
+  "titel": "Karten",
+  "beschreibung": "Drei Textkarten mit Link in einer Reihe."
+ },
+ {
+  "slug": "raster-mit-tabs",
+  "titel": "Raster mit Tabs",
+  "beschreibung": "Tabs filtern ein Raster: Angebote, Zimmer, Personen oder News."
+ },
+ {
+  "slug": "bildreihe",
+  "titel": "Bildreihe",
+  "beschreibung": "Bildreihe, die sich auffächert – optional mit Text und Bildunterschriften."
+ },
+ {
+  "slug": "personen-raster",
+  "titel": "Personen – Raster",
+  "beschreibung": "Team als Raster aus Personen-Karten."
+ },
+ {
+  "slug": "video-slider",
+  "titel": "Video-Slider",
+  "beschreibung": "Videos als Slider mit Pfeilen und Punkten."
+ },
+ {
+  "slug": "zwei-spalten-text-button",
+  "titel": "Zwei Spalten – Text mit Button",
+  "beschreibung": "Zwei Blöcke nebeneinander, z. B. Feedback und Spenden."
+ },
+ {
+  "slug": "sprungnavigation",
+  "titel": "Sprungnavigation",
+  "beschreibung": "Anker-Pillen, die beim Scrollen den aktiven Abschnitt zeigen."
+ },
+ {
+  "slug": "schritte-reihe-bild",
+  "titel": "Schritte – Reihe mit Bild",
+  "beschreibung": "Vier Schritte mit Bild und Nummer."
+ },
+ {
+  "slug": "schritt",
+  "titel": "Schritt",
+  "beschreibung": "Ein Schritt ausführlich, Bild links oder rechts."
+ },
+ {
+  "slug": "zeitstrahl",
+  "titel": "Zeitstrahl",
+  "beschreibung": "Tagesablauf mit Zeitstrahl und wechselnder Karte."
+ },
+ {
+  "slug": "kostenrechnung",
+  "titel": "Kostenrechnung",
+  "beschreibung": "Kostenteile, die sich zum Tagestarif addieren – mit Tabs oder Aktionen."
+ }
+]
